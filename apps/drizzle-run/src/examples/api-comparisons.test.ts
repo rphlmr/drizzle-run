@@ -24,29 +24,32 @@ async function getSqlDisplays(example: string, step?: string) {
 }
 
 describe("SQL-like and RQB comparison results", () => {
-  it.each(["postgresql", "sqlite"])("should return identical displays through both APIs on %s", async (dialect) => {
-    const comparisons = embeds.filter(({ example }) =>
-      [`pagination-apis-${dialect}`, `helper-apis-${dialect}`].includes(example.slug),
-    );
-
-    expect(comparisons).toHaveLength(8);
-
-    for (const embed of comparisons) {
-      const recording = await loadOfficialRecording(embed);
-
-      if (!recording?.sides) {
-        throw new Error(`Missing current two-side recording: ${embed.recordingPath}`);
-      }
-
-      const [sql, rqb] = recording.sides.map((result) =>
-        Object.fromEntries(result.displays.map(({ label, values }) => [label, values])),
+  it.each(["postgresql", "sqlite", "mysql"])(
+    "should return identical displays through both APIs on %s",
+    async (dialect) => {
+      const comparisons = embeds.filter(({ example }) =>
+        [`pagination-apis-${dialect}`, `helper-apis-${dialect}`].includes(example.slug),
       );
 
-      expect(rqb, embed.recordingPath).toEqual(sql);
-    }
-  });
+      expect(comparisons).toHaveLength(8);
 
-  it.each(["postgresql", "sqlite"])(
+      for (const embed of comparisons) {
+        const recording = await loadOfficialRecording(embed);
+
+        if (!recording?.sides) {
+          throw new Error(`Missing current two-side recording: ${embed.recordingPath}`);
+        }
+
+        const [sql, rqb] = recording.sides.map((result) =>
+          Object.fromEntries(result.displays.map(({ label, values }) => [label, values])),
+        );
+
+        expect(rqb, embed.recordingPath).toEqual(sql);
+      }
+    },
+  );
+
+  it.each(["postgresql", "sqlite", "mysql"])(
     "should demonstrate offset shifts and preserve cursor ties on %s",
     async (dialect) => {
       const shifted = await getSqlDisplays(`pagination-apis-${dialect}`, "02-shift");
@@ -69,14 +72,17 @@ describe("SQL-like and RQB comparison results", () => {
     },
   );
 
-  it.each(["postgresql", "sqlite"])("should preserve null text and boolean profile values on %s", async (dialect) => {
-    const displays = await getSqlDisplays(`helper-apis-${dialect}`, "02-authors");
+  it.each(["postgresql", "sqlite", "mysql"])(
+    "should preserve null text and boolean profile values on %s",
+    async (dialect) => {
+      const displays = await getSqlDisplays(`helper-apis-${dialect}`, "02-authors");
 
-    expect(displays.Profiles).toEqual([
-      serializeValue([
-        { profile: { id: 1, displayName: "Ada", bio: "Writes about SQL", active: true } },
-        { profile: { id: 2, displayName: "Grace", bio: null, active: false } },
-      ]),
-    ]);
-  });
+      expect(displays.Profiles).toEqual([
+        serializeValue([
+          { profile: { id: 1, displayName: "Ada", bio: "Writes about SQL", active: true } },
+          { profile: { id: 2, displayName: "Grace", bio: null, active: false } },
+        ]),
+      ]);
+    },
+  );
 });

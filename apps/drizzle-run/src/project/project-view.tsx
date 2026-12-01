@@ -365,10 +365,12 @@ export function ProjectView(props: ProjectViewProps) {
               highlightedDisplays={highlightedDisplays}
               runPicker={aside === undefined && !compact}
               views={compact ? embedViews : undefined}
-              queryPlans={runOptions.plansSettings}
+              queryPlans={dialect === "mysql" ? undefined : runOptions.plansSettings}
               chatRuns={workspace.chat !== undefined && workspace.chatOpen}
               settings={
-                compact ? undefined : { flag: runOptions.queryPlans, dialect, onChange: runOptions.setQueryPlans }
+                compact || dialect === "mysql"
+                  ? undefined
+                  : { flag: runOptions.queryPlans, dialect, onChange: runOptions.setQueryPlans }
               }
               tab={workspace.outputTab}
               onTabChange={workspace.setOutputTab}

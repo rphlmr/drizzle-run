@@ -18,6 +18,10 @@ export function makeSdkManifest({
   }
   const table = dialect === "postgresql" ? "pgTable" : "sqliteTable";
   const core = dialect === "postgresql" ? "pg-core" : "sqlite-core";
+  const schema =
+    dialect === "mysql"
+      ? 'import { int, mysqlTable, varchar } from "drizzle-orm/mysql-core"; export const users = mysqlTable("users", { id: int().primaryKey(), name: varchar({ length: 64 }).notNull() });'
+      : `import { ${table}, integer, text } from "drizzle-orm/${core}"; export const users = ${table}("users", { id: integer("id").primaryKey(), name: text("name").notNull() });`;
   return parseRunManifest({
     kind: "drizzle-run",
     manifestVersion: 1,
@@ -26,8 +30,7 @@ export function makeSdkManifest({
     randomSeed: 42,
     entrypoints: { schema: "schema.ts", seed: "seed.ts", run: "query.ts" },
     files: {
-      "schema.ts": `import { ${table}, integer, text } from "drizzle-orm/${core}";
-export const users = ${table}("users", { id: integer("id").primaryKey(), name: text("name").notNull() });`,
+      "schema.ts": schema,
       "seed.ts":
         'import { db, schema } from "@drizzle-run/runtime/context"; await db.insert(schema.users).values({ id: 1, name: "Ada" });',
       "query.ts":

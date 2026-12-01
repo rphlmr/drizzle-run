@@ -363,7 +363,7 @@ export async function executeWorkerRun({
     async schema() {
       await evaluate("globalThis.__schema = await __project.evaluateSchema();", "runtime:schema");
 
-      if (queryPlans) {
+      if (queryPlans && manifest.target.dialect !== "mysql") {
         schemaKeys = parseSchemaTableKeys(
           evaluateValue(`(() => {
           const orm = kitProbe.modules["drizzle-orm"];
@@ -381,7 +381,7 @@ export async function executeWorkerRun({
       }
     },
     async sql() {
-      await evaluate("globalThis.__sql = await kitProbe.generateSql(__schema, 'postgresql');", "runtime:sql");
+      await evaluate("globalThis.__sql = await kitProbe.generateSql(__schema);", "runtime:sql");
       sql = z.array(z.string()).parse(evaluateValue("__sql"));
       if (sql.some((statement) => /\bPOLICY\b|ROW LEVEL SECURITY/i.test(statement))) {
         emit({
@@ -408,6 +408,11 @@ export async function executeWorkerRun({
 
       if (manifest.target.dialect === "sqlite") {
         await evaluate("await __runContext.client.batch(__sql, 'write');", "runtime:bootstrap");
+      } else if (manifest.target.dialect === "mysql") {
+        await evaluate(
+          "for (const statement of __sql) await __runContext.client.query(statement);",
+          "runtime:bootstrap",
+        );
       } else {
         if (sql.some((statement) => /\bvector\s*\(/i.test(statement))) {
           await database.call("pg.enable-vector", undefined);
@@ -474,6 +479,19 @@ export async function executeWorkerRun({
     },
     async plan() {
       if (!queryPlans) {
+        return;
+      }
+
+      if (manifest.target.dialect === "mysql") {
+        emit({
+          kind: "event",
+          type: "diagnostic",
+          payload: {
+            severity: "info",
+            code: "QUERY_PLANS_UNAVAILABLE",
+            message: "Query plans are unavailable for MySQL.",
+          },
+        });
         return;
       }
 

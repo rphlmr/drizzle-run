@@ -58,6 +58,7 @@ type Dialect = RunManifestTarget["dialect"];
 const databases: readonly { dialect: Dialect; label: string }[] = [
   { dialect: "postgresql", label: "PostgreSQL" },
   { dialect: "sqlite", label: "SQLite" },
+  { dialect: "mysql", label: "MySQL" },
 ];
 
 const DialectSchema = z.literal(databases.map((item) => item.dialect));

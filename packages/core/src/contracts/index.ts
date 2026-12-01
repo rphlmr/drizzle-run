@@ -13,6 +13,7 @@ export type {
 export type {
   DatabaseColumnDescription,
   DatabaseDescription,
+  MysqlDatabaseDescription,
   DatabaseForeignKeyDescription,
   DatabaseIndexDescription,
   DatabaseTableDescription,

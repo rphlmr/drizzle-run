@@ -137,12 +137,12 @@ export const communityListings = snakeCase.table(
     topic: text({ enum: communityTopics }).notNull(),
     // A side-by-side share lists both sides: the first side's database and pair here, the second's in second_*, all
     // NULL for one version.
-    dialect: text({ enum: ["postgresql", "sqlite"] }).notNull(),
+    dialect: text({ enum: ["postgresql", "sqlite", "mysql"] }).notNull(),
     ormVersion: text().notNull(),
     kitVersion: text().notNull(),
     // Each side's guestFlavor is indexed separately from its ORM and Kit versions.
     guestFlavor: text({ enum: GUEST_FLAVORS }).notNull(),
-    secondDialect: text({ enum: ["postgresql", "sqlite"] }),
+    secondDialect: text({ enum: ["postgresql", "sqlite", "mysql"] }),
     secondOrmVersion: text(),
     secondKitVersion: text(),
     secondGuestFlavor: text({ enum: GUEST_FLAVORS }),
@@ -163,10 +163,10 @@ export const communityListings = snakeCase.table(
       sql`${table.description} IS NULL OR length(${table.description}) BETWEEN 1 AND 140`,
     ),
     check("community_listings_topic", sql`${table.topic} IN ('playground', 'bug-repros')`),
-    check("community_listings_dialect", sql`${table.dialect} IN ('postgresql', 'sqlite')`),
+    check("community_listings_dialect", sql`${table.dialect} IN ('postgresql', 'sqlite', 'mysql')`),
     check(
       "community_listings_second_dialect",
-      sql`${table.secondDialect} IS NULL OR ${table.secondDialect} IN ('postgresql', 'sqlite')`,
+      sql`${table.secondDialect} IS NULL OR ${table.secondDialect} IN ('postgresql', 'sqlite', 'mysql')`,
     ),
     check("community_listings_guest_flavor", sql`${table.guestFlavor} IN ('slim', 'effect')`),
     check(

@@ -1,0 +1,786 @@
+{
+  "recordingVersion": 1,
+  "snapshotDigest": "9519848d4efc0efc1bab0d2058667aeea174c3bfe55f4902f1f9660783313ee4",
+  "recordedAt": "2026-12-01T08:41:32.236Z",
+  "result": {
+    "version": 1,
+    "target": {
+      "dialect": "mysql"
+    },
+    "tuple": {
+      "id": "mysql-wasm__orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "target": {
+        "dialect": "mysql"
+      },
+      "ormVersion": "1.0.0-rc.6",
+      "kitVersion": "1.0.0-rc.6"
+    },
+    "random": {
+      "effectiveSeed": 1115866121,
+      "source": "generated",
+      "derivation": "crypto-u32-v1",
+      "generator": "mulberry32-v1"
+    },
+    "phases": [
+      {
+        "phase": "validate",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:27.953Z",
+        "durationMs": 0.05500000715255737
+      },
+      {
+        "phase": "resolve",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:27.953Z",
+        "durationMs": 0.004999995231628418
+      },
+      {
+        "phase": "load_artifacts",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:28.207Z",
+        "durationMs": 484.63499999046326
+      },
+      {
+        "phase": "compile",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:28.025Z",
+        "durationMs": 181.25
+      },
+      {
+        "phase": "evaluate_schema",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:28.692Z",
+        "durationMs": 39.68000000715256
+      },
+      {
+        "phase": "generate_bootstrap",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:28.732Z",
+        "durationMs": 2.865000009536743
+      },
+      {
+        "phase": "apply_bootstrap",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:28.736Z",
+        "durationMs": 2341.314999997616
+      },
+      {
+        "phase": "seed",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:31.077Z",
+        "durationMs": 5.894999980926514
+      },
+      {
+        "phase": "run",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:31.084Z",
+        "durationMs": 46.14999997615814
+      },
+      {
+        "phase": "inspect",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:31.129Z",
+        "durationMs": 19.564999997615814
+      },
+      {
+        "phase": "plan",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:31.149Z",
+        "durationMs": 0.07000002264976501
+      },
+      {
+        "phase": "cleanup",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:31.149Z",
+        "durationMs": 862.669999986887
+      }
+    ],
+    "diagnostics": [],
+    "sql": [
+      {
+        "sequence": 1,
+        "phase": "bootstrap",
+        "origin": "kit",
+        "kind": "generated",
+        "sql": "CREATE TABLE `products` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`category` varchar(255) NOT NULL,\n\t`price_cents` int NOT NULL\n);\n",
+        "parameters": [],
+        "outcome": "succeeded"
+      },
+      {
+        "sequence": 2,
+        "phase": "bootstrap",
+        "origin": "adapter",
+        "kind": "executed",
+        "sql": "CREATE TABLE `products` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`category` varchar(255) NOT NULL,\n\t`price_cents` int NOT NULL\n);\n",
+        "parameters": [],
+        "outcome": "succeeded",
+        "durationMs": 2340
+      },
+      {
+        "sequence": 3,
+        "phase": "seed",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "insert into `products` (`id`, `name`, `category`, `price_cents`) values (?, ?, ?, ?), (?, ?, ?, ?), (?, ?, ?, ?), (?, ?, ?, ?)",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 1
+          },
+          {
+            "type": "primitive",
+            "value": "SQL handbook"
+          },
+          {
+            "type": "primitive",
+            "value": "books"
+          },
+          {
+            "type": "primitive",
+            "value": 2500
+          },
+          {
+            "type": "primitive",
+            "value": 2
+          },
+          {
+            "type": "primitive",
+            "value": "Pocket notes"
+          },
+          {
+            "type": "primitive",
+            "value": "books"
+          },
+          {
+            "type": "primitive",
+            "value": 800
+          },
+          {
+            "type": "primitive",
+            "value": 3
+          },
+          {
+            "type": "primitive",
+            "value": "Query notebook"
+          },
+          {
+            "type": "primitive",
+            "value": "books"
+          },
+          {
+            "type": "primitive",
+            "value": 1200
+          },
+          {
+            "type": "primitive",
+            "value": 4
+          },
+          {
+            "type": "primitive",
+            "value": "Debugging kit"
+          },
+          {
+            "type": "primitive",
+            "value": "tools"
+          },
+          {
+            "type": "primitive",
+            "value": 4500
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "seed.ts",
+        "line": 5,
+        "durationMs": 4.999755859375
+      },
+      {
+        "sequence": 4,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "select `id`, `name`, `category`, `price_cents` from `products` where ((`products`.`category` = ?) and (`products`.`price_cents` >= ?)) order by `products`.`price_cents`, `products`.`id` limit ?",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": "books"
+          },
+          {
+            "type": "primitive",
+            "value": 1000
+          },
+          {
+            "type": "primitive",
+            "value": 1
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 7,
+        "durationMs": 8.999755859375
+      },
+      {
+        "sequence": 5,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "select `id`, `name`, `category`, `price_cents` from `products` where ((`products`.`category` = ?) and (`products`.`price_cents` >= ?)) order by `products`.`price_cents`, `products`.`id` limit ?",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": "books"
+          },
+          {
+            "type": "primitive",
+            "value": 1000
+          },
+          {
+            "type": "primitive",
+            "value": 2
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 7,
+        "durationMs": 1
+      },
+      {
+        "sequence": 6,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "select `id`, `name`, `category`, `price_cents` from `products` where ((`products`.`category` = ?) and (`products`.`price_cents` >= ?)) order by `products`.`price_cents`, `products`.`id` limit ?",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": "tools"
+          },
+          {
+            "type": "primitive",
+            "value": 1000
+          },
+          {
+            "type": "primitive",
+            "value": 2
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 7,
+        "durationMs": 2
+      }
+    ],
+    "logs": [],
+    "value": {
+      "type": "undefined"
+    },
+    "displays": [
+      {
+        "label": "First book at or above 1000 cents",
+        "values": [
+          {
+            "type": "array",
+            "value": [
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 3
+                  },
+                  "name": {
+                    "type": "primitive",
+                    "value": "Query notebook"
+                  },
+                  "category": {
+                    "type": "primitive",
+                    "value": "books"
+                  },
+                  "priceCents": {
+                    "type": "primitive",
+                    "value": 1200
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": "query.ts",
+        "line": 20
+      },
+      {
+        "label": "Two books at or above 1000 cents",
+        "values": [
+          {
+            "type": "array",
+            "value": [
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 3
+                  },
+                  "name": {
+                    "type": "primitive",
+                    "value": "Query notebook"
+                  },
+                  "category": {
+                    "type": "primitive",
+                    "value": "books"
+                  },
+                  "priceCents": {
+                    "type": "primitive",
+                    "value": 1200
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 1
+                  },
+                  "name": {
+                    "type": "primitive",
+                    "value": "SQL handbook"
+                  },
+                  "category": {
+                    "type": "primitive",
+                    "value": "books"
+                  },
+                  "priceCents": {
+                    "type": "primitive",
+                    "value": 2500
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": "query.ts",
+        "line": 28
+      },
+      {
+        "label": "Tools under the same query shape",
+        "values": [
+          {
+            "type": "array",
+            "value": [
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 4
+                  },
+                  "name": {
+                    "type": "primitive",
+                    "value": "Debugging kit"
+                  },
+                  "category": {
+                    "type": "primitive",
+                    "value": "tools"
+                  },
+                  "priceCents": {
+                    "type": "primitive",
+                    "value": 4500
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": "query.ts",
+        "line": 36
+      },
+      {
+        "label": "Missing placeholder",
+        "values": [
+          {
+            "type": "primitive",
+            "value": "No value for placeholder \"minimumCents\" was provided"
+          }
+        ],
+        "source": "query.ts",
+        "line": 50
+      }
+    ],
+    "events": [
+      {
+        "type": "sql",
+        "sequence": 1,
+        "payload": {
+          "sequence": 1,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `products` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`category` varchar(255) NOT NULL,\n\t`price_cents` int NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 2,
+        "payload": {
+          "sequence": 2,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `products` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`category` varchar(255) NOT NULL,\n\t`price_cents` int NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 2340
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 3,
+        "payload": {
+          "sequence": 3,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `products` (`id`, `name`, `category`, `price_cents`) values (?, ?, ?, ?), (?, ?, ?, ?), (?, ?, ?, ?), (?, ?, ?, ?)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": "SQL handbook"
+            },
+            {
+              "type": "primitive",
+              "value": "books"
+            },
+            {
+              "type": "primitive",
+              "value": 2500
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": "Pocket notes"
+            },
+            {
+              "type": "primitive",
+              "value": "books"
+            },
+            {
+              "type": "primitive",
+              "value": 800
+            },
+            {
+              "type": "primitive",
+              "value": 3
+            },
+            {
+              "type": "primitive",
+              "value": "Query notebook"
+            },
+            {
+              "type": "primitive",
+              "value": "books"
+            },
+            {
+              "type": "primitive",
+              "value": 1200
+            },
+            {
+              "type": "primitive",
+              "value": 4
+            },
+            {
+              "type": "primitive",
+              "value": "Debugging kit"
+            },
+            {
+              "type": "primitive",
+              "value": "tools"
+            },
+            {
+              "type": "primitive",
+              "value": 4500
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "seed.ts",
+          "line": 5,
+          "durationMs": 4.999755859375
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 4,
+        "payload": {
+          "sequence": 4,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `id`, `name`, `category`, `price_cents` from `products` where ((`products`.`category` = ?) and (`products`.`price_cents` >= ?)) order by `products`.`price_cents`, `products`.`id` limit ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "books"
+            },
+            {
+              "type": "primitive",
+              "value": 1000
+            },
+            {
+              "type": "primitive",
+              "value": 1
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 7,
+          "durationMs": 8.999755859375
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 5,
+        "payload": {
+          "label": "First book at or above 1000 cents",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 3
+                    },
+                    "name": {
+                      "type": "primitive",
+                      "value": "Query notebook"
+                    },
+                    "category": {
+                      "type": "primitive",
+                      "value": "books"
+                    },
+                    "priceCents": {
+                      "type": "primitive",
+                      "value": 1200
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 20
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 6,
+        "payload": {
+          "sequence": 5,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `id`, `name`, `category`, `price_cents` from `products` where ((`products`.`category` = ?) and (`products`.`price_cents` >= ?)) order by `products`.`price_cents`, `products`.`id` limit ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "books"
+            },
+            {
+              "type": "primitive",
+              "value": 1000
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 7,
+          "durationMs": 1
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 7,
+        "payload": {
+          "label": "Two books at or above 1000 cents",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 3
+                    },
+                    "name": {
+                      "type": "primitive",
+                      "value": "Query notebook"
+                    },
+                    "category": {
+                      "type": "primitive",
+                      "value": "books"
+                    },
+                    "priceCents": {
+                      "type": "primitive",
+                      "value": 1200
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 1
+                    },
+                    "name": {
+                      "type": "primitive",
+                      "value": "SQL handbook"
+                    },
+                    "category": {
+                      "type": "primitive",
+                      "value": "books"
+                    },
+                    "priceCents": {
+                      "type": "primitive",
+                      "value": 2500
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 28
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 8,
+        "payload": {
+          "sequence": 6,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `id`, `name`, `category`, `price_cents` from `products` where ((`products`.`category` = ?) and (`products`.`price_cents` >= ?)) order by `products`.`price_cents`, `products`.`id` limit ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "tools"
+            },
+            {
+              "type": "primitive",
+              "value": 1000
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 7,
+          "durationMs": 2
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 9,
+        "payload": {
+          "label": "Tools under the same query shape",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 4
+                    },
+                    "name": {
+                      "type": "primitive",
+                      "value": "Debugging kit"
+                    },
+                    "category": {
+                      "type": "primitive",
+                      "value": "tools"
+                    },
+                    "priceCents": {
+                      "type": "primitive",
+                      "value": 4500
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 36
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 10,
+        "payload": {
+          "label": "Missing placeholder",
+          "values": [
+            {
+              "type": "primitive",
+              "value": "No value for placeholder \"minimumCents\" was provided"
+            }
+          ],
+          "source": "query.ts",
+          "line": 50
+        }
+      }
+    ],
+    "cleanupErrors": [],
+    "cleanup": {
+      "guest": {
+        "mode": "graceful"
+      },
+      "database": {
+        "mode": "graceful"
+      }
+    },
+    "timings": {
+      "total": 4062,
+      "validate": 0.05500000715255737,
+      "resolve": 0.004999995231628418,
+      "load_artifacts": 484.63499999046326,
+      "compile": 181.25,
+      "evaluate_schema": 39.68000000715256,
+      "generate_bootstrap": 2.865000009536743,
+      "apply_bootstrap": 2341.314999997616,
+      "seed": 5.894999980926514,
+      "run": 46.14999997615814,
+      "inspect": 19.564999997615814,
+      "plan": 0.07000002264976501,
+      "cleanup": 862.669999986887
+    },
+    "ok": true,
+    "outcome": "succeeded"
+  },
+  "guests": [
+    {
+      "imageId": "orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "lockDigest": "sha256-99db00a50a41f930b3da5212c21e22923dcad3047c6048a580ab8dae33439ed5"
+    }
+  ]
+}

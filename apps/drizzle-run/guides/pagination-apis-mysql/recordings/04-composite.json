@@ -1,0 +1,1939 @@
+{
+  "recordingVersion": 1,
+  "snapshotDigest": "bec512a70aec0c2557e2b04eff0b69fb7fbd9125e4e4ce6b3d36a54ecbf829eb",
+  "recordedAt": "2026-12-01T08:42:48.608Z",
+  "sides": [
+    {
+      "version": 1,
+      "target": {
+        "dialect": "mysql"
+      },
+      "tuple": {
+        "id": "mysql-wasm__orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+        "target": {
+          "dialect": "mysql"
+        },
+        "ormVersion": "1.0.0-rc.6",
+        "kitVersion": "1.0.0-rc.6"
+      },
+      "random": {
+        "effectiveSeed": 3263132445,
+        "source": "generated",
+        "derivation": "crypto-u32-v1",
+        "generator": "mulberry32-v1"
+      },
+      "phases": [
+        {
+          "phase": "validate",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:38.290Z",
+          "durationMs": 0.034999996423721313
+        },
+        {
+          "phase": "resolve",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:38.290Z",
+          "durationMs": 0.009999990463256836
+        },
+        {
+          "phase": "load_artifacts",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:38.552Z",
+          "durationMs": 476.56999999284744
+        },
+        {
+          "phase": "compile",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:38.362Z",
+          "durationMs": 190.1050000190735
+        },
+        {
+          "phase": "evaluate_schema",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:39.029Z",
+          "durationMs": 62.33500000834465
+        },
+        {
+          "phase": "generate_bootstrap",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:39.092Z",
+          "durationMs": 2.6200000047683716
+        },
+        {
+          "phase": "apply_bootstrap",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:39.095Z",
+          "durationMs": 2268.139999985695
+        },
+        {
+          "phase": "seed",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:41.363Z",
+          "durationMs": 5
+        },
+        {
+          "phase": "run",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:41.369Z",
+          "durationMs": 19.25499999523163
+        },
+        {
+          "phase": "inspect",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:41.387Z",
+          "durationMs": 19.53499999642372
+        },
+        {
+          "phase": "plan",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:41.407Z",
+          "durationMs": 0.07499998807907104
+        },
+        {
+          "phase": "cleanup",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:41.407Z",
+          "durationMs": 883.8299999833107
+        }
+      ],
+      "diagnostics": [],
+      "sql": [
+        {
+          "sequence": 1,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `posts` (\n\t`id` int PRIMARY KEY,\n\t`title` varchar(255) NOT NULL,\n\t`created_at` varchar(24) NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        },
+        {
+          "sequence": 2,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE INDEX `posts_created_at_id_idx` ON `posts` (`created_at`,`id`);",
+          "parameters": [],
+          "outcome": "succeeded"
+        },
+        {
+          "sequence": 3,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `posts` (\n\t`id` int PRIMARY KEY,\n\t`title` varchar(255) NOT NULL,\n\t`created_at` varchar(24) NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 2239.000244140625
+        },
+        {
+          "sequence": 4,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE INDEX `posts_created_at_id_idx` ON `posts` (`created_at`,`id`);",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 27.99951171875
+        },
+        {
+          "sequence": 5,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `posts` (`id`, `title`, `created_at`) values (?, ?, ?), (?, ?, ?), (?, ?, ?), (?, ?, ?), (?, ?, ?), (?, ?, ?)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": "First"
+            },
+            {
+              "type": "primitive",
+              "value": "2026-01-01T09:00:00.000Z"
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": "Second"
+            },
+            {
+              "type": "primitive",
+              "value": "2026-01-01T09:00:00.000Z"
+            },
+            {
+              "type": "primitive",
+              "value": 3
+            },
+            {
+              "type": "primitive",
+              "value": "Same timestamp"
+            },
+            {
+              "type": "primitive",
+              "value": "2026-01-01T09:00:00.000Z"
+            },
+            {
+              "type": "primitive",
+              "value": 4
+            },
+            {
+              "type": "primitive",
+              "value": "Fourth"
+            },
+            {
+              "type": "primitive",
+              "value": "2026-01-02T09:00:00.000Z"
+            },
+            {
+              "type": "primitive",
+              "value": 5
+            },
+            {
+              "type": "primitive",
+              "value": "Fifth"
+            },
+            {
+              "type": "primitive",
+              "value": "2026-01-02T09:00:00.000Z"
+            },
+            {
+              "type": "primitive",
+              "value": 6
+            },
+            {
+              "type": "primitive",
+              "value": "Last"
+            },
+            {
+              "type": "primitive",
+              "value": "2026-01-03T09:00:00.000Z"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "seed.ts",
+          "line": 6,
+          "durationMs": 4
+        },
+        {
+          "sequence": 6,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `id`, `title`, `created_at` from `posts` order by `posts`.`created_at` asc, `posts`.`id` asc limit ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 3
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "pagination.ts",
+          "line": 10,
+          "durationMs": 7
+        },
+        {
+          "sequence": 7,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `id`, `title`, `created_at` from `posts` where ((`posts`.`created_at` > ?) or (((`posts`.`created_at` = ?) and (`posts`.`id` > ?)))) order by `posts`.`created_at` asc, `posts`.`id` asc limit ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "2026-01-01T09:00:00.000Z"
+            },
+            {
+              "type": "primitive",
+              "value": "2026-01-01T09:00:00.000Z"
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": 3
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "pagination.ts",
+          "line": 10,
+          "durationMs": 6.000244140625
+        },
+        {
+          "sequence": 8,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `id`, `title`, `created_at` from `posts` where ((`posts`.`created_at` > ?) or (((`posts`.`created_at` = ?) and (`posts`.`id` > ?)))) order by `posts`.`created_at` asc, `posts`.`id` asc limit ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "2026-01-02T09:00:00.000Z"
+            },
+            {
+              "type": "primitive",
+              "value": "2026-01-02T09:00:00.000Z"
+            },
+            {
+              "type": "primitive",
+              "value": 4
+            },
+            {
+              "type": "primitive",
+              "value": 3
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "pagination.ts",
+          "line": 10,
+          "durationMs": 2
+        }
+      ],
+      "logs": [],
+      "value": {
+        "type": "undefined"
+      },
+      "displays": [
+        {
+          "label": "Cursor page 1",
+          "values": [
+            {
+              "type": "object",
+              "value": {
+                "items": {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "object",
+                      "value": {
+                        "id": {
+                          "type": "primitive",
+                          "value": 1
+                        },
+                        "title": {
+                          "type": "primitive",
+                          "value": "First"
+                        },
+                        "createdAt": {
+                          "type": "primitive",
+                          "value": "2026-01-01T09:00:00.000Z"
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "value": {
+                        "id": {
+                          "type": "primitive",
+                          "value": 2
+                        },
+                        "title": {
+                          "type": "primitive",
+                          "value": "Second"
+                        },
+                        "createdAt": {
+                          "type": "primitive",
+                          "value": "2026-01-01T09:00:00.000Z"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "hasNextPage": {
+                  "type": "primitive",
+                  "value": true
+                },
+                "nextCursor": {
+                  "type": "object",
+                  "value": {
+                    "createdAt": {
+                      "type": "primitive",
+                      "value": "2026-01-01T09:00:00.000Z"
+                    },
+                    "id": {
+                      "type": "primitive",
+                      "value": 2
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "source": "query.ts",
+          "line": 5
+        },
+        {
+          "label": "Cursor page 2",
+          "values": [
+            {
+              "type": "object",
+              "value": {
+                "items": {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "object",
+                      "value": {
+                        "id": {
+                          "type": "primitive",
+                          "value": 3
+                        },
+                        "title": {
+                          "type": "primitive",
+                          "value": "Same timestamp"
+                        },
+                        "createdAt": {
+                          "type": "primitive",
+                          "value": "2026-01-01T09:00:00.000Z"
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "value": {
+                        "id": {
+                          "type": "primitive",
+                          "value": 4
+                        },
+                        "title": {
+                          "type": "primitive",
+                          "value": "Fourth"
+                        },
+                        "createdAt": {
+                          "type": "primitive",
+                          "value": "2026-01-02T09:00:00.000Z"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "hasNextPage": {
+                  "type": "primitive",
+                  "value": true
+                },
+                "nextCursor": {
+                  "type": "object",
+                  "value": {
+                    "createdAt": {
+                      "type": "primitive",
+                      "value": "2026-01-02T09:00:00.000Z"
+                    },
+                    "id": {
+                      "type": "primitive",
+                      "value": 4
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "source": "query.ts",
+          "line": 9
+        },
+        {
+          "label": "Cursor page 3",
+          "values": [
+            {
+              "type": "object",
+              "value": {
+                "items": {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "object",
+                      "value": {
+                        "id": {
+                          "type": "primitive",
+                          "value": 5
+                        },
+                        "title": {
+                          "type": "primitive",
+                          "value": "Fifth"
+                        },
+                        "createdAt": {
+                          "type": "primitive",
+                          "value": "2026-01-02T09:00:00.000Z"
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "value": {
+                        "id": {
+                          "type": "primitive",
+                          "value": 6
+                        },
+                        "title": {
+                          "type": "primitive",
+                          "value": "Last"
+                        },
+                        "createdAt": {
+                          "type": "primitive",
+                          "value": "2026-01-03T09:00:00.000Z"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "hasNextPage": {
+                  "type": "primitive",
+                  "value": false
+                },
+                "nextCursor": {
+                  "type": "primitive",
+                  "value": null
+                }
+              }
+            }
+          ],
+          "source": "query.ts",
+          "line": 12
+        }
+      ],
+      "events": [
+        {
+          "type": "sql",
+          "sequence": 1,
+          "payload": {
+            "sequence": 1,
+            "phase": "bootstrap",
+            "origin": "kit",
+            "kind": "generated",
+            "sql": "CREATE TABLE `posts` (\n\t`id` int PRIMARY KEY,\n\t`title` varchar(255) NOT NULL,\n\t`created_at` varchar(24) NOT NULL\n);\n",
+            "parameters": [],
+            "outcome": "succeeded"
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 2,
+          "payload": {
+            "sequence": 2,
+            "phase": "bootstrap",
+            "origin": "kit",
+            "kind": "generated",
+            "sql": "CREATE INDEX `posts_created_at_id_idx` ON `posts` (`created_at`,`id`);",
+            "parameters": [],
+            "outcome": "succeeded"
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 3,
+          "payload": {
+            "sequence": 3,
+            "phase": "bootstrap",
+            "origin": "adapter",
+            "kind": "executed",
+            "sql": "CREATE TABLE `posts` (\n\t`id` int PRIMARY KEY,\n\t`title` varchar(255) NOT NULL,\n\t`created_at` varchar(24) NOT NULL\n);\n",
+            "parameters": [],
+            "outcome": "succeeded",
+            "durationMs": 2239.000244140625
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 4,
+          "payload": {
+            "sequence": 4,
+            "phase": "bootstrap",
+            "origin": "adapter",
+            "kind": "executed",
+            "sql": "CREATE INDEX `posts_created_at_id_idx` ON `posts` (`created_at`,`id`);",
+            "parameters": [],
+            "outcome": "succeeded",
+            "durationMs": 27.99951171875
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 5,
+          "payload": {
+            "sequence": 5,
+            "phase": "seed",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "insert into `posts` (`id`, `title`, `created_at`) values (?, ?, ?), (?, ?, ?), (?, ?, ?), (?, ?, ?), (?, ?, ?), (?, ?, ?)",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": 1
+              },
+              {
+                "type": "primitive",
+                "value": "First"
+              },
+              {
+                "type": "primitive",
+                "value": "2026-01-01T09:00:00.000Z"
+              },
+              {
+                "type": "primitive",
+                "value": 2
+              },
+              {
+                "type": "primitive",
+                "value": "Second"
+              },
+              {
+                "type": "primitive",
+                "value": "2026-01-01T09:00:00.000Z"
+              },
+              {
+                "type": "primitive",
+                "value": 3
+              },
+              {
+                "type": "primitive",
+                "value": "Same timestamp"
+              },
+              {
+                "type": "primitive",
+                "value": "2026-01-01T09:00:00.000Z"
+              },
+              {
+                "type": "primitive",
+                "value": 4
+              },
+              {
+                "type": "primitive",
+                "value": "Fourth"
+              },
+              {
+                "type": "primitive",
+                "value": "2026-01-02T09:00:00.000Z"
+              },
+              {
+                "type": "primitive",
+                "value": 5
+              },
+              {
+                "type": "primitive",
+                "value": "Fifth"
+              },
+              {
+                "type": "primitive",
+                "value": "2026-01-02T09:00:00.000Z"
+              },
+              {
+                "type": "primitive",
+                "value": 6
+              },
+              {
+                "type": "primitive",
+                "value": "Last"
+              },
+              {
+                "type": "primitive",
+                "value": "2026-01-03T09:00:00.000Z"
+              }
+            ],
+            "outcome": "succeeded",
+            "source": "seed.ts",
+            "line": 6,
+            "durationMs": 4
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 6,
+          "payload": {
+            "sequence": 6,
+            "phase": "run",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "select `id`, `title`, `created_at` from `posts` order by `posts`.`created_at` asc, `posts`.`id` asc limit ?",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": 3
+              }
+            ],
+            "outcome": "succeeded",
+            "source": "pagination.ts",
+            "line": 10,
+            "durationMs": 7
+          }
+        },
+        {
+          "type": "display",
+          "sequence": 7,
+          "payload": {
+            "label": "Cursor page 1",
+            "values": [
+              {
+                "type": "object",
+                "value": {
+                  "items": {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 1
+                          },
+                          "title": {
+                            "type": "primitive",
+                            "value": "First"
+                          },
+                          "createdAt": {
+                            "type": "primitive",
+                            "value": "2026-01-01T09:00:00.000Z"
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 2
+                          },
+                          "title": {
+                            "type": "primitive",
+                            "value": "Second"
+                          },
+                          "createdAt": {
+                            "type": "primitive",
+                            "value": "2026-01-01T09:00:00.000Z"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "hasNextPage": {
+                    "type": "primitive",
+                    "value": true
+                  },
+                  "nextCursor": {
+                    "type": "object",
+                    "value": {
+                      "createdAt": {
+                        "type": "primitive",
+                        "value": "2026-01-01T09:00:00.000Z"
+                      },
+                      "id": {
+                        "type": "primitive",
+                        "value": 2
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "source": "query.ts",
+            "line": 5
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 8,
+          "payload": {
+            "sequence": 7,
+            "phase": "run",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "select `id`, `title`, `created_at` from `posts` where ((`posts`.`created_at` > ?) or (((`posts`.`created_at` = ?) and (`posts`.`id` > ?)))) order by `posts`.`created_at` asc, `posts`.`id` asc limit ?",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": "2026-01-01T09:00:00.000Z"
+              },
+              {
+                "type": "primitive",
+                "value": "2026-01-01T09:00:00.000Z"
+              },
+              {
+                "type": "primitive",
+                "value": 2
+              },
+              {
+                "type": "primitive",
+                "value": 3
+              }
+            ],
+            "outcome": "succeeded",
+            "source": "pagination.ts",
+            "line": 10,
+            "durationMs": 6.000244140625
+          }
+        },
+        {
+          "type": "display",
+          "sequence": 9,
+          "payload": {
+            "label": "Cursor page 2",
+            "values": [
+              {
+                "type": "object",
+                "value": {
+                  "items": {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 3
+                          },
+                          "title": {
+                            "type": "primitive",
+                            "value": "Same timestamp"
+                          },
+                          "createdAt": {
+                            "type": "primitive",
+                            "value": "2026-01-01T09:00:00.000Z"
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 4
+                          },
+                          "title": {
+                            "type": "primitive",
+                            "value": "Fourth"
+                          },
+                          "createdAt": {
+                            "type": "primitive",
+                            "value": "2026-01-02T09:00:00.000Z"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "hasNextPage": {
+                    "type": "primitive",
+                    "value": true
+                  },
+                  "nextCursor": {
+                    "type": "object",
+                    "value": {
+                      "createdAt": {
+                        "type": "primitive",
+                        "value": "2026-01-02T09:00:00.000Z"
+                      },
+                      "id": {
+                        "type": "primitive",
+                        "value": 4
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "source": "query.ts",
+            "line": 9
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 10,
+          "payload": {
+            "sequence": 8,
+            "phase": "run",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "select `id`, `title`, `created_at` from `posts` where ((`posts`.`created_at` > ?) or (((`posts`.`created_at` = ?) and (`posts`.`id` > ?)))) order by `posts`.`created_at` asc, `posts`.`id` asc limit ?",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": "2026-01-02T09:00:00.000Z"
+              },
+              {
+                "type": "primitive",
+                "value": "2026-01-02T09:00:00.000Z"
+              },
+              {
+                "type": "primitive",
+                "value": 4
+              },
+              {
+                "type": "primitive",
+                "value": 3
+              }
+            ],
+            "outcome": "succeeded",
+            "source": "pagination.ts",
+            "line": 10,
+            "durationMs": 2
+          }
+        },
+        {
+          "type": "display",
+          "sequence": 11,
+          "payload": {
+            "label": "Cursor page 3",
+            "values": [
+              {
+                "type": "object",
+                "value": {
+                  "items": {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 5
+                          },
+                          "title": {
+                            "type": "primitive",
+                            "value": "Fifth"
+                          },
+                          "createdAt": {
+                            "type": "primitive",
+                            "value": "2026-01-02T09:00:00.000Z"
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 6
+                          },
+                          "title": {
+                            "type": "primitive",
+                            "value": "Last"
+                          },
+                          "createdAt": {
+                            "type": "primitive",
+                            "value": "2026-01-03T09:00:00.000Z"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "hasNextPage": {
+                    "type": "primitive",
+                    "value": false
+                  },
+                  "nextCursor": {
+                    "type": "primitive",
+                    "value": null
+                  }
+                }
+              }
+            ],
+            "source": "query.ts",
+            "line": 12
+          }
+        }
+      ],
+      "cleanupErrors": [],
+      "cleanup": {
+        "guest": {
+          "mode": "graceful"
+        },
+        "database": {
+          "mode": "graceful"
+        }
+      },
+      "timings": {
+        "total": 4004,
+        "validate": 0.034999996423721313,
+        "resolve": 0.009999990463256836,
+        "load_artifacts": 476.56999999284744,
+        "compile": 190.1050000190735,
+        "evaluate_schema": 62.33500000834465,
+        "generate_bootstrap": 2.6200000047683716,
+        "apply_bootstrap": 2268.139999985695,
+        "seed": 5,
+        "run": 19.25499999523163,
+        "inspect": 19.53499999642372,
+        "plan": 0.07499998807907104,
+        "cleanup": 883.8299999833107
+      },
+      "ok": true,
+      "outcome": "succeeded"
+    },
+    {
+      "version": 1,
+      "target": {
+        "dialect": "mysql"
+      },
+      "tuple": {
+        "id": "mysql-wasm__orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+        "target": {
+          "dialect": "mysql"
+        },
+        "ormVersion": "1.0.0-rc.6",
+        "kitVersion": "1.0.0-rc.6"
+      },
+      "random": {
+        "effectiveSeed": 530337940,
+        "source": "generated",
+        "derivation": "crypto-u32-v1",
+        "generator": "mulberry32-v1"
+      },
+      "phases": [
+        {
+          "phase": "validate",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:44.306Z",
+          "durationMs": 0.03999999165534973
+        },
+        {
+          "phase": "resolve",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:44.306Z",
+          "durationMs": 0.004999995231628418
+        },
+        {
+          "phase": "load_artifacts",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:44.466Z",
+          "durationMs": 405.6899999976158
+        },
+        {
+          "phase": "compile",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:44.390Z",
+          "durationMs": 76.60500001907349
+        },
+        {
+          "phase": "evaluate_schema",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:44.873Z",
+          "durationMs": 59.30500000715256
+        },
+        {
+          "phase": "generate_bootstrap",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:44.932Z",
+          "durationMs": 2.4800000190734863
+        },
+        {
+          "phase": "apply_bootstrap",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:44.935Z",
+          "durationMs": 2567.8200000226498
+        },
+        {
+          "phase": "seed",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:47.503Z",
+          "durationMs": 3.1200000047683716
+        },
+        {
+          "phase": "run",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:47.507Z",
+          "durationMs": 11.025000005960464
+        },
+        {
+          "phase": "inspect",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:47.517Z",
+          "durationMs": 10.38500002026558
+        },
+        {
+          "phase": "plan",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:47.528Z",
+          "durationMs": 0.0949999988079071
+        },
+        {
+          "phase": "cleanup",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:47.528Z",
+          "durationMs": 872.7400000095367
+        }
+      ],
+      "diagnostics": [],
+      "sql": [
+        {
+          "sequence": 1,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `posts` (\n\t`id` int PRIMARY KEY,\n\t`title` varchar(255) NOT NULL,\n\t`created_at` varchar(24) NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        },
+        {
+          "sequence": 2,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE INDEX `posts_created_at_id_idx` ON `posts` (`created_at`,`id`);",
+          "parameters": [],
+          "outcome": "succeeded"
+        },
+        {
+          "sequence": 3,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `posts` (\n\t`id` int PRIMARY KEY,\n\t`title` varchar(255) NOT NULL,\n\t`created_at` varchar(24) NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 2530
+        },
+        {
+          "sequence": 4,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE INDEX `posts_created_at_id_idx` ON `posts` (`created_at`,`id`);",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 37.000244140625
+        },
+        {
+          "sequence": 5,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `posts` (`id`, `title`, `created_at`) values (?, ?, ?), (?, ?, ?), (?, ?, ?), (?, ?, ?), (?, ?, ?), (?, ?, ?)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": "First"
+            },
+            {
+              "type": "primitive",
+              "value": "2026-01-01T09:00:00.000Z"
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": "Second"
+            },
+            {
+              "type": "primitive",
+              "value": "2026-01-01T09:00:00.000Z"
+            },
+            {
+              "type": "primitive",
+              "value": 3
+            },
+            {
+              "type": "primitive",
+              "value": "Same timestamp"
+            },
+            {
+              "type": "primitive",
+              "value": "2026-01-01T09:00:00.000Z"
+            },
+            {
+              "type": "primitive",
+              "value": 4
+            },
+            {
+              "type": "primitive",
+              "value": "Fourth"
+            },
+            {
+              "type": "primitive",
+              "value": "2026-01-02T09:00:00.000Z"
+            },
+            {
+              "type": "primitive",
+              "value": 5
+            },
+            {
+              "type": "primitive",
+              "value": "Fifth"
+            },
+            {
+              "type": "primitive",
+              "value": "2026-01-02T09:00:00.000Z"
+            },
+            {
+              "type": "primitive",
+              "value": 6
+            },
+            {
+              "type": "primitive",
+              "value": "Last"
+            },
+            {
+              "type": "primitive",
+              "value": "2026-01-03T09:00:00.000Z"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "seed.ts",
+          "line": 6,
+          "durationMs": 2
+        },
+        {
+          "sequence": 6,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `d0`.`id` as `id`, `d0`.`title` as `title`, `d0`.`created_at` as `createdAt` from `posts` as `d0` order by `d0`.`created_at` asc, `d0`.`id` asc limit ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 3
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "pagination.ts",
+          "line": 10,
+          "durationMs": 3.000244140625
+        },
+        {
+          "sequence": 7,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `d0`.`id` as `id`, `d0`.`title` as `title`, `d0`.`created_at` as `createdAt` from `posts` as `d0` where ((`d0`.`created_at` > ?) or (((`d0`.`created_at` = ?) and (`d0`.`id` > ?)))) order by `d0`.`created_at` asc, `d0`.`id` asc limit ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "2026-01-01T09:00:00.000Z"
+            },
+            {
+              "type": "primitive",
+              "value": "2026-01-01T09:00:00.000Z"
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": 3
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "pagination.ts",
+          "line": 10,
+          "durationMs": 1.999755859375
+        },
+        {
+          "sequence": 8,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `d0`.`id` as `id`, `d0`.`title` as `title`, `d0`.`created_at` as `createdAt` from `posts` as `d0` where ((`d0`.`created_at` > ?) or (((`d0`.`created_at` = ?) and (`d0`.`id` > ?)))) order by `d0`.`created_at` asc, `d0`.`id` asc limit ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "2026-01-02T09:00:00.000Z"
+            },
+            {
+              "type": "primitive",
+              "value": "2026-01-02T09:00:00.000Z"
+            },
+            {
+              "type": "primitive",
+              "value": 4
+            },
+            {
+              "type": "primitive",
+              "value": 3
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "pagination.ts",
+          "line": 10,
+          "durationMs": 2
+        }
+      ],
+      "logs": [],
+      "value": {
+        "type": "undefined"
+      },
+      "displays": [
+        {
+          "label": "Cursor page 1",
+          "values": [
+            {
+              "type": "object",
+              "value": {
+                "items": {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "object",
+                      "value": {
+                        "id": {
+                          "type": "primitive",
+                          "value": 1
+                        },
+                        "title": {
+                          "type": "primitive",
+                          "value": "First"
+                        },
+                        "createdAt": {
+                          "type": "primitive",
+                          "value": "2026-01-01T09:00:00.000Z"
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "value": {
+                        "id": {
+                          "type": "primitive",
+                          "value": 2
+                        },
+                        "title": {
+                          "type": "primitive",
+                          "value": "Second"
+                        },
+                        "createdAt": {
+                          "type": "primitive",
+                          "value": "2026-01-01T09:00:00.000Z"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "hasNextPage": {
+                  "type": "primitive",
+                  "value": true
+                },
+                "nextCursor": {
+                  "type": "object",
+                  "value": {
+                    "createdAt": {
+                      "type": "primitive",
+                      "value": "2026-01-01T09:00:00.000Z"
+                    },
+                    "id": {
+                      "type": "primitive",
+                      "value": 2
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "source": "query.ts",
+          "line": 5
+        },
+        {
+          "label": "Cursor page 2",
+          "values": [
+            {
+              "type": "object",
+              "value": {
+                "items": {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "object",
+                      "value": {
+                        "id": {
+                          "type": "primitive",
+                          "value": 3
+                        },
+                        "title": {
+                          "type": "primitive",
+                          "value": "Same timestamp"
+                        },
+                        "createdAt": {
+                          "type": "primitive",
+                          "value": "2026-01-01T09:00:00.000Z"
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "value": {
+                        "id": {
+                          "type": "primitive",
+                          "value": 4
+                        },
+                        "title": {
+                          "type": "primitive",
+                          "value": "Fourth"
+                        },
+                        "createdAt": {
+                          "type": "primitive",
+                          "value": "2026-01-02T09:00:00.000Z"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "hasNextPage": {
+                  "type": "primitive",
+                  "value": true
+                },
+                "nextCursor": {
+                  "type": "object",
+                  "value": {
+                    "createdAt": {
+                      "type": "primitive",
+                      "value": "2026-01-02T09:00:00.000Z"
+                    },
+                    "id": {
+                      "type": "primitive",
+                      "value": 4
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "source": "query.ts",
+          "line": 9
+        },
+        {
+          "label": "Cursor page 3",
+          "values": [
+            {
+              "type": "object",
+              "value": {
+                "items": {
+                  "type": "array",
+                  "value": [
+                    {
+                      "type": "object",
+                      "value": {
+                        "id": {
+                          "type": "primitive",
+                          "value": 5
+                        },
+                        "title": {
+                          "type": "primitive",
+                          "value": "Fifth"
+                        },
+                        "createdAt": {
+                          "type": "primitive",
+                          "value": "2026-01-02T09:00:00.000Z"
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "value": {
+                        "id": {
+                          "type": "primitive",
+                          "value": 6
+                        },
+                        "title": {
+                          "type": "primitive",
+                          "value": "Last"
+                        },
+                        "createdAt": {
+                          "type": "primitive",
+                          "value": "2026-01-03T09:00:00.000Z"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "hasNextPage": {
+                  "type": "primitive",
+                  "value": false
+                },
+                "nextCursor": {
+                  "type": "primitive",
+                  "value": null
+                }
+              }
+            }
+          ],
+          "source": "query.ts",
+          "line": 12
+        }
+      ],
+      "events": [
+        {
+          "type": "sql",
+          "sequence": 1,
+          "payload": {
+            "sequence": 1,
+            "phase": "bootstrap",
+            "origin": "kit",
+            "kind": "generated",
+            "sql": "CREATE TABLE `posts` (\n\t`id` int PRIMARY KEY,\n\t`title` varchar(255) NOT NULL,\n\t`created_at` varchar(24) NOT NULL\n);\n",
+            "parameters": [],
+            "outcome": "succeeded"
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 2,
+          "payload": {
+            "sequence": 2,
+            "phase": "bootstrap",
+            "origin": "kit",
+            "kind": "generated",
+            "sql": "CREATE INDEX `posts_created_at_id_idx` ON `posts` (`created_at`,`id`);",
+            "parameters": [],
+            "outcome": "succeeded"
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 3,
+          "payload": {
+            "sequence": 3,
+            "phase": "bootstrap",
+            "origin": "adapter",
+            "kind": "executed",
+            "sql": "CREATE TABLE `posts` (\n\t`id` int PRIMARY KEY,\n\t`title` varchar(255) NOT NULL,\n\t`created_at` varchar(24) NOT NULL\n);\n",
+            "parameters": [],
+            "outcome": "succeeded",
+            "durationMs": 2530
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 4,
+          "payload": {
+            "sequence": 4,
+            "phase": "bootstrap",
+            "origin": "adapter",
+            "kind": "executed",
+            "sql": "CREATE INDEX `posts_created_at_id_idx` ON `posts` (`created_at`,`id`);",
+            "parameters": [],
+            "outcome": "succeeded",
+            "durationMs": 37.000244140625
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 5,
+          "payload": {
+            "sequence": 5,
+            "phase": "seed",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "insert into `posts` (`id`, `title`, `created_at`) values (?, ?, ?), (?, ?, ?), (?, ?, ?), (?, ?, ?), (?, ?, ?), (?, ?, ?)",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": 1
+              },
+              {
+                "type": "primitive",
+                "value": "First"
+              },
+              {
+                "type": "primitive",
+                "value": "2026-01-01T09:00:00.000Z"
+              },
+              {
+                "type": "primitive",
+                "value": 2
+              },
+              {
+                "type": "primitive",
+                "value": "Second"
+              },
+              {
+                "type": "primitive",
+                "value": "2026-01-01T09:00:00.000Z"
+              },
+              {
+                "type": "primitive",
+                "value": 3
+              },
+              {
+                "type": "primitive",
+                "value": "Same timestamp"
+              },
+              {
+                "type": "primitive",
+                "value": "2026-01-01T09:00:00.000Z"
+              },
+              {
+                "type": "primitive",
+                "value": 4
+              },
+              {
+                "type": "primitive",
+                "value": "Fourth"
+              },
+              {
+                "type": "primitive",
+                "value": "2026-01-02T09:00:00.000Z"
+              },
+              {
+                "type": "primitive",
+                "value": 5
+              },
+              {
+                "type": "primitive",
+                "value": "Fifth"
+              },
+              {
+                "type": "primitive",
+                "value": "2026-01-02T09:00:00.000Z"
+              },
+              {
+                "type": "primitive",
+                "value": 6
+              },
+              {
+                "type": "primitive",
+                "value": "Last"
+              },
+              {
+                "type": "primitive",
+                "value": "2026-01-03T09:00:00.000Z"
+              }
+            ],
+            "outcome": "succeeded",
+            "source": "seed.ts",
+            "line": 6,
+            "durationMs": 2
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 6,
+          "payload": {
+            "sequence": 6,
+            "phase": "run",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "select `d0`.`id` as `id`, `d0`.`title` as `title`, `d0`.`created_at` as `createdAt` from `posts` as `d0` order by `d0`.`created_at` asc, `d0`.`id` asc limit ?",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": 3
+              }
+            ],
+            "outcome": "succeeded",
+            "source": "pagination.ts",
+            "line": 10,
+            "durationMs": 3.000244140625
+          }
+        },
+        {
+          "type": "display",
+          "sequence": 7,
+          "payload": {
+            "label": "Cursor page 1",
+            "values": [
+              {
+                "type": "object",
+                "value": {
+                  "items": {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 1
+                          },
+                          "title": {
+                            "type": "primitive",
+                            "value": "First"
+                          },
+                          "createdAt": {
+                            "type": "primitive",
+                            "value": "2026-01-01T09:00:00.000Z"
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 2
+                          },
+                          "title": {
+                            "type": "primitive",
+                            "value": "Second"
+                          },
+                          "createdAt": {
+                            "type": "primitive",
+                            "value": "2026-01-01T09:00:00.000Z"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "hasNextPage": {
+                    "type": "primitive",
+                    "value": true
+                  },
+                  "nextCursor": {
+                    "type": "object",
+                    "value": {
+                      "createdAt": {
+                        "type": "primitive",
+                        "value": "2026-01-01T09:00:00.000Z"
+                      },
+                      "id": {
+                        "type": "primitive",
+                        "value": 2
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "source": "query.ts",
+            "line": 5
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 8,
+          "payload": {
+            "sequence": 7,
+            "phase": "run",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "select `d0`.`id` as `id`, `d0`.`title` as `title`, `d0`.`created_at` as `createdAt` from `posts` as `d0` where ((`d0`.`created_at` > ?) or (((`d0`.`created_at` = ?) and (`d0`.`id` > ?)))) order by `d0`.`created_at` asc, `d0`.`id` asc limit ?",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": "2026-01-01T09:00:00.000Z"
+              },
+              {
+                "type": "primitive",
+                "value": "2026-01-01T09:00:00.000Z"
+              },
+              {
+                "type": "primitive",
+                "value": 2
+              },
+              {
+                "type": "primitive",
+                "value": 3
+              }
+            ],
+            "outcome": "succeeded",
+            "source": "pagination.ts",
+            "line": 10,
+            "durationMs": 1.999755859375
+          }
+        },
+        {
+          "type": "display",
+          "sequence": 9,
+          "payload": {
+            "label": "Cursor page 2",
+            "values": [
+              {
+                "type": "object",
+                "value": {
+                  "items": {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 3
+                          },
+                          "title": {
+                            "type": "primitive",
+                            "value": "Same timestamp"
+                          },
+                          "createdAt": {
+                            "type": "primitive",
+                            "value": "2026-01-01T09:00:00.000Z"
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 4
+                          },
+                          "title": {
+                            "type": "primitive",
+                            "value": "Fourth"
+                          },
+                          "createdAt": {
+                            "type": "primitive",
+                            "value": "2026-01-02T09:00:00.000Z"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "hasNextPage": {
+                    "type": "primitive",
+                    "value": true
+                  },
+                  "nextCursor": {
+                    "type": "object",
+                    "value": {
+                      "createdAt": {
+                        "type": "primitive",
+                        "value": "2026-01-02T09:00:00.000Z"
+                      },
+                      "id": {
+                        "type": "primitive",
+                        "value": 4
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "source": "query.ts",
+            "line": 9
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 10,
+          "payload": {
+            "sequence": 8,
+            "phase": "run",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "select `d0`.`id` as `id`, `d0`.`title` as `title`, `d0`.`created_at` as `createdAt` from `posts` as `d0` where ((`d0`.`created_at` > ?) or (((`d0`.`created_at` = ?) and (`d0`.`id` > ?)))) order by `d0`.`created_at` asc, `d0`.`id` asc limit ?",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": "2026-01-02T09:00:00.000Z"
+              },
+              {
+                "type": "primitive",
+                "value": "2026-01-02T09:00:00.000Z"
+              },
+              {
+                "type": "primitive",
+                "value": 4
+              },
+              {
+                "type": "primitive",
+                "value": 3
+              }
+            ],
+            "outcome": "succeeded",
+            "source": "pagination.ts",
+            "line": 10,
+            "durationMs": 2
+          }
+        },
+        {
+          "type": "display",
+          "sequence": 11,
+          "payload": {
+            "label": "Cursor page 3",
+            "values": [
+              {
+                "type": "object",
+                "value": {
+                  "items": {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 5
+                          },
+                          "title": {
+                            "type": "primitive",
+                            "value": "Fifth"
+                          },
+                          "createdAt": {
+                            "type": "primitive",
+                            "value": "2026-01-02T09:00:00.000Z"
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 6
+                          },
+                          "title": {
+                            "type": "primitive",
+                            "value": "Last"
+                          },
+                          "createdAt": {
+                            "type": "primitive",
+                            "value": "2026-01-03T09:00:00.000Z"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "hasNextPage": {
+                    "type": "primitive",
+                    "value": false
+                  },
+                  "nextCursor": {
+                    "type": "primitive",
+                    "value": null
+                  }
+                }
+              }
+            ],
+            "source": "query.ts",
+            "line": 12
+          }
+        }
+      ],
+      "cleanupErrors": [],
+      "cleanup": {
+        "guest": {
+          "mode": "graceful"
+        },
+        "database": {
+          "mode": "graceful"
+        }
+      },
+      "timings": {
+        "total": 4097,
+        "validate": 0.03999999165534973,
+        "resolve": 0.004999995231628418,
+        "load_artifacts": 405.6899999976158,
+        "compile": 76.60500001907349,
+        "evaluate_schema": 59.30500000715256,
+        "generate_bootstrap": 2.4800000190734863,
+        "apply_bootstrap": 2567.8200000226498,
+        "seed": 3.1200000047683716,
+        "run": 11.025000005960464,
+        "inspect": 10.38500002026558,
+        "plan": 0.0949999988079071,
+        "cleanup": 872.7400000095367
+      },
+      "ok": true,
+      "outcome": "succeeded"
+    }
+  ],
+  "guests": [
+    {
+      "imageId": "orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "lockDigest": "sha256-99db00a50a41f930b3da5212c21e22923dcad3047c6048a580ab8dae33439ed5"
+    },
+    {
+      "imageId": "orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "lockDigest": "sha256-99db00a50a41f930b3da5212c21e22923dcad3047c6048a580ab8dae33439ed5"
+    }
+  ]
+}

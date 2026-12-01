@@ -115,7 +115,7 @@ export interface PlannedQuery {
 /** The query plans of a run: fills, planned queries, and skipped statements. */
 export interface QueryPlansReport {
   settings: QueryPlansSettings;
-  dialect: Dialect;
+  dialect: Exclude<Dialect, "mysql">;
   /** Fills in planning order: `seed`, then each larger size planned. */
   fills: readonly QueryPlanFill[];
   queries: readonly PlannedQuery[];

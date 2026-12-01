@@ -36,6 +36,8 @@ export function OutputSettings({ flag, dialect, onChange }: OutputSettingsProps)
   const switchLabel = useId();
   const label = flag.on ? "Output settings, query plans on" : "Output settings";
 
+  if (dialect === "mysql") return null;
+
   if (phone) {
     return (
       <>

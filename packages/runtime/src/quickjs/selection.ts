@@ -1,10 +1,11 @@
+import { DialectSchema } from "@drizzle-run/core/catalog";
 import type { RunManifest } from "@drizzle-run/core/manifest";
 import { listGuestImages, toGuestImageId } from "@drizzle-run/core/registry";
 import * as z from "zod/mini";
 
 export const GuestSelectionSchema = z.object({
   imageId: z.string(),
-  dialect: z.enum(["postgresql", "sqlite"]),
+  dialect: DialectSchema,
 });
 export type GuestSelection = z.output<typeof GuestSelectionSchema>;
 

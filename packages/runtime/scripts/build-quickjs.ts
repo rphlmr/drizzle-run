@@ -1,10 +1,10 @@
 import { spawnSync } from "node:child_process";
-import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { copyFile, cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { builtinModules, createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { findSupportedTuple } from "@drizzle-run/core/catalog";
+import { DIALECT_IDS, findSupportedTuple, type Dialect } from "@drizzle-run/core/catalog";
 import { listApprovedModules, listGuestImages, type GuestImage } from "@drizzle-run/core/registry";
 import { PGlite } from "@electric-sql/pglite";
 import { build } from "esbuild";
@@ -85,7 +85,7 @@ async function readExports(path: string): Promise<string[]> {
     .toSorted();
 }
 
-async function buildGuest({ image, dialect }: { image: GuestImage; dialect: "postgresql" | "sqlite" }) {
+async function buildGuest({ image, dialect }: { image: GuestImage; dialect: Dialect }) {
   const guestInstall = guestInstalls.find((install) => install.imageId === image.id);
 
   if (!guestInstall) {
@@ -97,12 +97,18 @@ async function buildGuest({ image, dialect }: { image: GuestImage; dialect: "pos
   );
   const guestRequire = createRequire(resolve(guestInstall.directory, "package.json"));
   const guestOutput = resolve(outputDirectory, guestAssetPrefix({ imageId: image.id, dialect }));
+  const legacyMysql = dialect === "mysql" && image.releaseLine === "legacy";
+  const kitExports = legacyMysql
+    ? "generateMySQLDrizzleJson as generateDrizzleJson, generateMySQLMigration as generateMigration"
+    : dialect === "sqlite" && image.releaseLine === "legacy"
+      ? "generateSQLiteDrizzleJson as generateDrizzleJson, generateSQLiteMigration as generateMigration"
+      : "generateDrizzleJson, generateMigration";
   const kitSpecifier =
     image.releaseLine === "legacy"
       ? "drizzle-kit/api"
       : dialect === "postgresql"
         ? "drizzle-kit/api-postgres"
-        : "drizzle-kit/payload/sqlite";
+        : `drizzle-kit/payload/${dialect}`;
   await mkdir(guestOutput, { recursive: true });
 
   const approved = Object.fromEntries(
@@ -187,24 +193,27 @@ async function buildGuest({ image, dialect }: { image: GuestImage; dialect: "pos
   globalThis.Buffer = Buffer;
   export { configureProjectFiles } from ${JSON.stringify(resolve(runtimeDirectory, "scripts/quickjs/filesystem.ts"))};
   ${image.releaseLine === "legacy" ? 'import * as singleStoreCore from "drizzle-orm/singlestore-core"; export const kitInternalModules = { singleStoreCore };' : ""}
-  import { ${dialect === "sqlite" && image.releaseLine === "legacy" ? "generateSQLiteDrizzleJson as generateDrizzleJson, generateSQLiteMigration as generateMigration" : "generateDrizzleJson, generateMigration"} } from ${JSON.stringify(getResolvedSpecifier(kitSpecifier))};
-  import { drizzle } from ${JSON.stringify(usesDrizzlePostgres ? "drizzle-orm/postgres" : dialect === "postgresql" ? "drizzle-orm/node-postgres" : "drizzle-orm/libsql/web")};
+  import { ${kitExports} } from ${JSON.stringify(getResolvedSpecifier(kitSpecifier))};
+  import { drizzle } from ${JSON.stringify(usesDrizzlePostgres ? "drizzle-orm/postgres" : dialect === "postgresql" ? "drizzle-orm/node-postgres" : dialect === "mysql" ? "drizzle-orm/mysql2" : "drizzle-orm/libsql/web")};
   import { createPostgresClient } from ${JSON.stringify(resolve(runtimeDirectory, "../../guests/quickjs-client.ts"))};
   ${dialect === "postgresql" ? `import { createPostgresGuestSession } from ${JSON.stringify(resolve(runtimeDirectory, "../../guests/quickjs-postgres.ts"))};` : ""}
   ${dialect === "sqlite" ? `import { createSqliteGuestClient } from ${JSON.stringify(resolve(runtimeDirectory, "../../guests/quickjs-sqlite.ts"))}; import { ResultSetImpl } from "@libsql/core/util";` : ""}
+  ${dialect === "mysql" ? `import { createMysqlGuestClient } from ${JSON.stringify(resolve(runtimeDirectory, "../../guests/quickjs-mysql.ts"))};` : ""}
   export { encodeResult } from ${JSON.stringify(resolve(runtimeDirectory, "../../guests/quickjs-client.ts"))};
   export { createRunObservation } from ${JSON.stringify(resolve(runtimeDirectory, "../../guests/quickjs-observation.ts"))};
   export { initializeExecution, applyPostgresBootstrap } from ${JSON.stringify(resolve(runtimeDirectory, "../../guests/quickjs-execution.ts"))};
   export const modules = { ${specifiers.map((specifier) => `get ${JSON.stringify(specifier)}() { return require(${JSON.stringify(getResolvedSpecifier(specifier))}); }`).join(",\n")} };
   export async function initializeRun(schema, env, observation) {
     ${dialect === "postgresql" ? "const session = createPostgresGuestSession(observation);" : ""}
-    const client = observation.observeClient(${dialect === "postgresql" ? "await createPostgresClient(session.main)" : "createSqliteGuestClient(ResultSetImpl)"}, ${JSON.stringify(dialect)});
+    const client = observation.observeClient(${dialect === "postgresql" ? "await createPostgresClient(session.main)" : dialect === "mysql" ? "createMysqlGuestClient()" : "createSqliteGuestClient(ResultSetImpl)"}, ${JSON.stringify(dialect)});
     ${dialect === "postgresql" ? 'const postgresConnection = Object.freeze({ username: "postgres", database: "postgres", stream: session.connection });' : ""}
     const db = ${
       usesDrizzlePostgres
         ? "drizzle({ connection: { user: postgresConnection.username, database: postgresConnection.database, socket: postgresConnection.stream, max: 2, reconnect: false }, relations: schema.relations ?? {}, paramsInErrors: true, logger: { logQuery: observation.recordGroupQuery } })"
         : image.releaseLine === "legacy"
-          ? "drizzle(client, { schema })"
+          ? legacyMysql
+            ? 'drizzle(client, { schema, mode: "default" })'
+            : "drizzle(client, { schema })"
           : "drizzle({ client, relations: schema.relations ?? {}, paramsInErrors: true })"
     };
     return { client, db: observation.observeDatabase(db), schema, env, target: { dialect: ${JSON.stringify(dialect)} }, ${
@@ -244,6 +253,10 @@ async function buildGuest({ image, dialect }: { image: GuestImage; dialect: "pos
           builder.onResolve({ filter: /^(node:)?[^./]/ }, async (args) => {
             if (args.pluginData === resolvedPluginData) {
               return undefined;
+            }
+
+            if (dialect === "mysql" && (args.path === "mysql2" || args.path === "mysql2/promise")) {
+              return { path: resolve(runtimeDirectory, "../../guests/quickjs-mysql.ts") };
             }
 
             // Package imports such as Drizzle's #postgres use the Node condition in the guest.
@@ -334,10 +347,24 @@ async function buildGuest({ image, dialect }: { image: GuestImage; dialect: "pos
 }
 
 for (const image of images) {
-  for (const dialect of ["postgresql", "sqlite"] as const) {
-    await buildGuest({ image, dialect });
+  for (const dialect of DIALECT_IDS) {
+    if (findSupportedTuple({ target: { dialect }, ormVersion: image.ormVersion, kitVersion: image.kitVersion })) {
+      await buildGuest({ image, dialect });
+    }
   }
 }
+
+// Keep the upstream engine and its worker assets in their own directory and load it only on a MySQL run.
+const mysqlPackage = resolve(dirname(fileURLToPath(import.meta.resolve("mysql-wasm"))), "..");
+const mysqlOutput = resolve(outputDirectory, "mysql-wasm");
+for (const name of ["src", "dist"]) {
+  await cp(resolve(mysqlPackage, name), resolve(mysqlOutput, name), { recursive: true });
+}
+// These files load by URL. Retain the package identity and module type without npm entrypoints.
+const mysqlMetadata = z
+  .object({ name: z.string(), version: z.string(), type: z.literal("module"), license: z.string() })
+  .parse(JSON.parse(await readFile(resolve(mysqlPackage, "package.json"), "utf8")));
+await writeFile(resolve(mysqlOutput, "package.json"), `${JSON.stringify(mysqlMetadata, null, 2)}\n`);
 
 await Promise.all([
   ...["quickjs.wasm", "encoding.so", "url.so"].map((name) =>

@@ -168,3 +168,54 @@ await test("parent deadline stops a stuck guest and permits the next run", { tim
   assert.equal(result.error.code, "run_timeout");
   assert.equal((await execute({ runtime, manifest: makeSdkManifest({ dialect: "sqlite" }) })).outcome, "succeeded");
 });
+
+await test("MySQL runs parameterized queries with isolated transaction savepoints", { timeout: 90_000 }, async () => {
+  await using runtime = createNodeRuntime();
+  const base = makeSdkManifest({ dialect: "mysql" });
+  const manifest: RunManifest = {
+    ...base,
+    files: {
+      ...base.files,
+      "schema.ts": `import { int, mysqlTable, varchar } from "drizzle-orm/mysql-core";
+export const users = mysqlTable("users", { id: int().autoincrement().primaryKey(), name: varchar({ length: 64 }).notNull() });`,
+      "query.ts": `import { db, schema } from "@drizzle-run/runtime/context";
+await db.transaction(async (tx) => {
+  await tx.insert(schema.users).values({ name: "O'Brien" });
+  try {
+    await tx.transaction(async (savepoint) => {
+      await savepoint.insert(schema.users).values({ name: "Discarded" });
+      throw new Error("Discard savepoint");
+    });
+  } catch (error) {
+    if (!(error instanceof Error) || error.message !== "Discard savepoint") throw error;
+  }
+});
+export default await db.select().from(schema.users).orderBy(schema.users.id);`,
+    },
+  };
+  const expected = [
+    { type: "object", value: { id: { type: "primitive", value: 1 }, name: { type: "primitive", value: "Ada" } } },
+    { type: "object", value: { id: { type: "primitive", value: 2 }, name: { type: "primitive", value: "O'Brien" } } },
+  ];
+
+  const pairs: RunManifest["dependencies"][] = [
+    { "drizzle-orm": "0.45.4", "drizzle-kit": "0.31.11" },
+    { "drizzle-orm": "1.0.0-rc.5", "drizzle-kit": "1.0.0-rc.5" },
+    { "drizzle-orm": "1.0.0-rc.6", "drizzle-kit": "1.0.0-rc.6" },
+  ];
+  for (const dependencies of pairs) {
+    const result = await execute({ runtime, manifest: { ...manifest, dependencies } });
+
+    assert.equal(result.outcome, "succeeded", JSON.stringify(result.error));
+    assert.deepEqual(result.value, { type: "array", value: expected });
+    assert.equal(result.database?.dialect, "mysql");
+    assert.deepEqual(
+      result.transactions?.map(({ outcome, writes }) => [outcome, writes]),
+      [
+        ["committed", "kept"],
+        ["rolled_back", "undone"],
+      ],
+    );
+    assert.deepEqual(result.cleanup, { guest: { mode: "graceful" }, database: { mode: "graceful" } });
+  }
+});

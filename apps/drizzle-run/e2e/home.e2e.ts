@@ -101,6 +101,7 @@ test("what we use: the footer opens the credits, each linking to its official si
   await expect(dialog.getByRole("link")).toHaveText([
     /^pglite\.dev/,
     /^sqlite\.org\/wasm/,
+    /^mysql-wasm by @benmerckx/,
     /^quickjs-wasi/,
     /^stately\.ai/,
     "Drizzle ORM and Drizzle Kit",
@@ -110,6 +111,7 @@ test("what we use: the footer opens the credits, each linking to its official si
   expect(hrefs).toEqual([
     "https://pglite.dev",
     "https://sqlite.org/wasm/",
+    "https://github.com/benmerckx/mysql-wasm",
     "https://www.npmjs.com/package/quickjs-wasi",
     "https://stately.ai/docs/xstate",
     "https://orm.drizzle.team",

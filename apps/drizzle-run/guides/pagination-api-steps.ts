@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 
-import type { Dialect } from "@drizzle-run/core/catalog";
+import { DIALECTS, type Dialect } from "@drizzle-run/core/catalog";
 import { defineGuideManifest, type GuideEdit, type GuideStep } from "@drizzle-run/core/guide";
 import { definePairManifest } from "@drizzle-run/core/pair";
 
@@ -89,7 +89,7 @@ export function createPaginationApiGuide({
 
   return defineGuideManifest<DrizzleRunGuideMeta, DrizzleRunStepMeta>()({
     ...base,
-    title: `Pagination: SQL-like vs RQB (${dialect === "sqlite" ? "SQLite" : "PostgreSQL"})`,
+    title: `Pagination: SQL-like vs RQB (${DIALECTS[dialect].label})`,
     description: "Run the same offset and composite-cursor queries through both Drizzle APIs.",
     project,
     steps: base.steps.map((step: GuideStep<DrizzleRunStepMeta>): GuideStep<DrizzleRunStepMeta> => {

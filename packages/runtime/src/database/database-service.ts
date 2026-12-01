@@ -10,11 +10,13 @@ import {
   type SerializedDatabaseError,
 } from "./database-engine.js";
 import { createDatabaseWorkerMachine } from "./database-worker-machine.ts";
+import type { OpenMysqlDatabase } from "./mysql-engine.ts";
 import type { WorkerScope } from "./worker-scope.ts";
 
 const MAX_TRANSPORT_BYTES = 2 * 1024 * 1024; // 2 MiB
 const textEncoder = new TextEncoder();
 const allowedOperations: Record<DatabaseDialect, ReadonlySet<string>> = {
+  mysql: new Set(["mysql.query", "inspect", "close"]),
   postgresql: new Set([
     "pg.exchange",
     "pg.connection-exchange",
@@ -51,10 +53,10 @@ const InitMessageSchema = z.object({
   template: z.optional(z.instanceof(Blob)),
 });
 
-export function serveDatabase(workerScope: WorkerScope): void {
+export function serveDatabase(workerScope: WorkerScope, openMysql?: OpenMysqlDatabase): void {
   const database = createActor(
     createDatabaseWorkerMachine({
-      createEngine: (dialect, template) => createDatabaseEngine(dialect, { databaseTemplate: template }),
+      createEngine: (dialect, template) => createDatabaseEngine(dialect, { databaseTemplate: template, openMysql }),
       resolveRefusal(dialect, { operation, value }) {
         if (!allowedOperations[dialect].has(operation)) {
           return new Error(`Unsupported database operation: ${operation}`);

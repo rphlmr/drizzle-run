@@ -149,6 +149,15 @@ test("should name the pipeline and parallel call of each failed insert in Logs",
   await expect(details.getByRole("list", { name: "Params" })).toHaveText(/\$1\s*1\s*\$2\s*1\s*\$3\s*A second draft/);
 });
 
+test("should run the MySQL bulk insert guide on first load", async ({ page }) => {
+  await openGuide(page, "bulk-insert-and-update-mysql", "?step=1&file=query.ts");
+  await getGuideRail(page).getByRole("button", { name: "Run", exact: true }).click();
+
+  const output = getOutputRegion(page);
+  await expect(output.getByRole("status").first()).toHaveText(/^Step 1 run/, { timeout: 45_000 });
+  await expect(output.getByRole("region", { name: /^Inventory\b/ })).toContainText("adapter");
+});
+
 for (const { step, label, statement } of [
   { step: "01-insert", label: "Rows inserted", statement: /insert into "inventory"/i },
   { step: "02-update", label: "Rows updated", statement: /update "inventory".*unnest/i },

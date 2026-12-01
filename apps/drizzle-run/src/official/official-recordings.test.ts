@@ -36,7 +36,7 @@ async function getRecordedDisplays({ example, step }: { example: string; step?: 
 }
 
 describe("advanced teaching results", () => {
-  it.each(["postgresql", "sqlite"])(
+  it.each(["postgresql", "sqlite", "mysql"])(
     "should round-trip real PlainDate objects and bind date filters in %s",
     async (dialect) => {
       const converted = await getRecordedDisplays({ example: `temporal-custom-type-${dialect}`, step: "02-custom" });
@@ -65,20 +65,23 @@ describe("advanced teaching results", () => {
     },
   );
 
-  it.each(["postgresql", "sqlite"])("should enforce schema checks and preserve valid rows in %s", async (dialect) => {
-    const results = await getRecordedDisplays({ example: `check-constraints-${dialect}` });
+  it.each(["postgresql", "sqlite", "mysql"])(
+    "should enforce schema checks and preserve valid rows in %s",
+    async (dialect) => {
+      const results = await getRecordedDisplays({ example: `check-constraints-${dialect}` });
 
-    expect(results.stock_non_negative).toEqual([serializeValue({ rejected: true })]);
-    expect(results.discount_in_range).toEqual([serializeValue({ rejected: true })]);
-    expect(results["Stored products"]).toEqual([
-      serializeValue([
-        { id: 1, name: "SQL handbook", priceCents: 2000, discountCents: 250, restockThreshold: null, stock: 0 },
-        { id: 3, name: "Pocket notes", priceCents: 500, discountCents: 0, restockThreshold: null, stock: 0 },
-      ]),
-    ]);
-  });
+      expect(results.stock_non_negative).toEqual([serializeValue({ rejected: true })]);
+      expect(results.discount_in_range).toEqual([serializeValue({ rejected: true })]);
+      expect(results["Stored products"]).toEqual([
+        serializeValue([
+          { id: 1, name: "SQL handbook", priceCents: 2000, discountCents: 250, restockThreshold: null, stock: 0 },
+          { id: 3, name: "Pocket notes", priceCents: 500, discountCents: 0, restockThreshold: null, stock: 0 },
+        ]),
+      ]);
+    },
+  );
 
-  it.each(["postgresql", "sqlite"])("should compose typed scalar and JSON helpers in %s", async (dialect) => {
+  it.each(["postgresql", "sqlite", "mysql"])("should compose typed scalar and JSON helpers in %s", async (dialect) => {
     const scalar = await getRecordedDisplays({ example: `typed-scalar-helpers-${dialect}` });
     const nested = await getRecordedDisplays({ example: `typed-json-aggregation-${dialect}` });
     const filtered = await getRecordedDisplays({ example: `typed-json-filters-${dialect}` });
@@ -117,7 +120,7 @@ describe("advanced teaching results", () => {
     ]);
   });
 
-  it.each(["postgresql", "sqlite"])(
+  it.each(["postgresql", "sqlite", "mysql"])(
     "should demonstrate shifted offsets and preserve composite-cursor ties in %s",
     async (dialect) => {
       const offset = await getRecordedDisplays({ example: `offset-pagination-${dialect}` });
@@ -145,7 +148,7 @@ describe("advanced teaching results", () => {
     },
   );
 
-  it.each(["reusable-helpers", "reusable-helpers-sqlite"])(
+  it.each(["reusable-helpers", "reusable-helpers-sqlite", "reusable-helpers-mysql"])(
     "should preserve profile values and compose nested post cards in %s",
     async (example) => {
       const inline = await getRecordedDisplays({ example, step: "01-inline" });

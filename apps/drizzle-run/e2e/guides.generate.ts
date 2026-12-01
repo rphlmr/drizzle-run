@@ -5,6 +5,7 @@ import type { SerializedValue } from "@drizzle-run/core/contracts";
 import { isPairProject, parseGuideManifest, resolveStep } from "@drizzle-run/core/guide";
 import type { RunManifest } from "@drizzle-run/core/manifest";
 import { PAIR_SIDES, pairSide, pairSideLabels } from "@drizzle-run/core/pair";
+import type { Page } from "@playwright/test";
 
 import { expect, test } from "./fixtures";
 import { groupDisplaysByLabel, runStoredProject } from "./run-project";
@@ -47,64 +48,92 @@ const guides = readdirSync(guidesDirectory, { withFileTypes: true })
     manifest: parseGuideManifest(JSON.parse(readFileSync(join(guidesDirectory, entry.name, "guide.json"), "utf8"))),
   }));
 
-for (const { name, folder, manifest } of guides) {
-  test(`guide ${name}: replay`, async ({ page }) => {
-    test.setTimeout(30 * 60_000);
-    await page.goto("/");
-    await expect(page.getByRole("heading").first()).toBeVisible();
+type Guide = (typeof guides)[number];
+type Displays = Record<string, readonly SerializedValue[]>;
 
-    type Displays = Record<string, readonly SerializedValue[]>;
-    const expected: Record<string, Displays | Record<string, Displays>> = {};
+async function replaySteps(page: Page, { manifest }: Guide, indices: readonly number[]) {
+  test.setTimeout(30 * 60_000);
+  await page.goto("/");
+  await expect(page.getByRole("heading").first()).toBeVisible();
+  const expected: Record<string, Displays | Record<string, Displays>> = {};
 
-    for (const [index, step] of manifest.steps.entries()) {
-      if (step.run === "none") {
-        continue;
+  for (const index of indices) {
+    const { project, step } = resolveStep(manifest, index);
+    // Keyed by side label, so two sides on one release keep apart.
+    const runs: [string | undefined, RunManifest][] = isPairProject(project)
+      ? PAIR_SIDES.map((side) => [pairSideLabels(project)[side], pairSide(project, side)])
+      : [[undefined, project]];
+    const sides: Record<string, Displays> = {};
+
+    for (const [label, sideProject] of runs) {
+      const where = `${manifest.id}/${step.id}${label === undefined ? "" : ` (${label})`}`;
+      const first = await test.step(`Run ${where}`, () => runStoredProject(page, manifest.id, sideProject));
+
+      expect(first.outcome, `${where}: the step must run without an error (${first.error?.message ?? ""}).`).toBe(
+        "succeeded",
+      );
+
+      const values = groupDisplaysByLabel(first);
+
+      if (!checkOnly) {
+        const second = await runStoredProject(page, manifest.id, sideProject);
+
+        expect(groupDisplaysByLabel(second), `${where}: the displays change between runs.`).toEqual(values);
       }
 
-      const { project } = resolveStep(manifest, index);
-      // Keyed by side label, so two sides on one release keep apart.
-      const runs: [string | undefined, RunManifest][] = isPairProject(project)
-        ? PAIR_SIDES.map((side) => [pairSideLabels(project)[side], pairSide(project, side)])
-        : [[undefined, project]];
-      const sides: Record<string, Displays> = {};
-
-      for (const [label, sideProject] of runs) {
-        const first = await runStoredProject(page, manifest.id, sideProject);
-        const where = `${manifest.id}/${step.id}${label === undefined ? "" : ` (${label})`}`;
-
-        expect(first.outcome, `${where}: the step must run without an error (${first.error?.message ?? ""}).`).toBe(
-          "succeeded",
-        );
-
-        const values = groupDisplaysByLabel(first);
-
-        if (!checkOnly) {
-          const second = await runStoredProject(page, manifest.id, sideProject);
-
-          expect(groupDisplaysByLabel(second), `${where}: the displays change between runs.`).toEqual(values);
-        }
-
-        for (const display of step.highlight?.displays ?? []) {
-          expect(
-            values[display],
-            `${where}: highlights "${display}", but the run displays no "${display}".`,
-          ).toBeDefined();
-        }
-
-        if (label === undefined) {
-          expected[step.id] = values;
-        } else {
-          sides[label] = values;
-        }
+      for (const display of step.highlight?.displays ?? []) {
+        expect(
+          values[display],
+          `${where}: highlights "${display}", but the run displays no "${display}".`,
+        ).toBeDefined();
       }
 
-      if (isPairProject(project)) {
-        expected[step.id] = sides;
+      if (label === undefined) {
+        expected[step.id] = values;
+      } else {
+        sides[label] = values;
       }
     }
 
+    if (isPairProject(project)) {
+      expected[step.id] = sides;
+    }
+  }
+
+  return expected;
+}
+
+for (const guide of guides) {
+  const { name, folder, manifest } = guide;
+  const path = join(folder, "expected.json");
+  const indices = manifest.steps.flatMap((step, index) => (step.run === "none" ? [] : [index]));
+  const project = manifest.project;
+  const pair = isPairProject(project);
+  const usesMysql = pair
+    ? project.sides.some((side) => side.target.dialect === "mysql")
+    : project.target.dialect === "mysql";
+  const stepsPerContext = pair ? 2 : 4;
+
+  // Repeated MySQL boots can stall a Chromium context on Linux CI. Keep at most four runs per context.
+  if (checkOnly && usesMysql && indices.length > stepsPerContext) {
+    const recorded = JSON.parse(readFileSync(path, "utf8")) as { steps: Record<string, unknown> };
+    for (let offset = 0; offset < indices.length; offset += stepsPerContext) {
+      const batch = indices.slice(offset, offset + stepsPerContext);
+      const ids = batch.map((index) => manifest.steps[index].id);
+      test(`guide ${name}: replay ${ids.join(", ")}`, async ({ page }) => {
+        const expected = await replaySteps(page, guide, batch);
+        expect(Object.keys(recorded.steps)).toEqual(indices.map((stepIndex) => manifest.steps[stepIndex].id));
+        expect(expected, `guides/${name}/expected.json is stale. Run pnpm replay:guides.`).toEqual(
+          Object.fromEntries(ids.map((id) => [id, recorded.steps[id]])),
+        );
+      });
+    }
+    continue;
+  }
+
+  test(`guide ${name}: replay`, async ({ page }) => {
+    const expected = await replaySteps(page, guide, indices);
     const output = `${JSON.stringify({ steps: expected }, null, 2)}\n`;
-    const path = join(folder, "expected.json");
 
     if (checkOnly) {
       const recorded = existsSync(path) ? readFileSync(path, "utf8") : "";

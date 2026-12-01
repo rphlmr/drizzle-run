@@ -15,6 +15,11 @@ const CONTEXT_TYPES = {
     database: 'import("drizzle-orm/node-postgres").NodePgDatabase',
     client: 'import("pg").Client',
   },
+  mysql: {
+    database: 'import("drizzle-orm/mysql2").MySql2Database',
+    client:
+      "{ query(sql: string | { sql: string; rowsAsArray?: boolean }, params?: unknown[]): Promise<readonly [unknown, unknown[]]> }",
+  },
   sqlite: {
     database: 'import("drizzle-orm/libsql").LibSQLDatabase',
     client: 'ConstructorParameters<typeof import("drizzle-orm/libsql").LibSQLSession>[0]',

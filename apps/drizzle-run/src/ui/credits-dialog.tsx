@@ -17,6 +17,12 @@ export const CREDITS = [
     label: "sqlite.org/wasm",
   },
   {
+    name: "MySQL Wasm",
+    description: "MySQL Community Server compiled to WebAssembly, with a fresh in-memory database for each run.",
+    href: "https://github.com/benmerckx/mysql-wasm",
+    label: "mysql-wasm by @benmerckx",
+  },
+  {
     name: "QuickJS-WASI",
     description: "Runs your code in a fresh JavaScript realm inside an isolated WebAssembly sandbox.",
     href: "https://www.npmjs.com/package/quickjs-wasi",

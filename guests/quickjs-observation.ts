@@ -278,7 +278,7 @@ export function createRunObservation() {
     }
   }
 
-  function observeClient<Client extends object>(client: Client, dialect: "postgresql" | "sqlite"): Client {
+  function observeClient<Client extends object>(client: Client, dialect: "postgresql" | "sqlite" | "mysql"): Client {
     return new Proxy(client, {
       get(target, key) {
         const method: unknown = Reflect.get(target, key, target);
@@ -299,6 +299,10 @@ export function createRunObservation() {
 
             return statement(sql, parameters ?? [], () => Reflect.apply(method, target, [input, ...args]));
           };
+        }
+
+        if (dialect === "mysql" && key === "getConnection") {
+          return async () => observeClient(await Reflect.apply(method, target, []), dialect);
         }
 
         if (dialect === "sqlite" && key === "transaction") {

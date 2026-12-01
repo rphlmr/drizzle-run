@@ -10,6 +10,7 @@ export type GalleryDialect = RunManifestTarget["dialect"];
 export const GALLERY_DIALECTS = [
   { value: "postgresql", label: "PostgreSQL" },
   { value: "sqlite", label: "SQLite" },
+  { value: "mysql", label: "MySQL" },
 ] as const satisfies readonly { value: GalleryDialect; label: string }[];
 
 /**
@@ -24,8 +25,9 @@ export interface ExampleFamily {
   versions: readonly OfficialExample[];
 }
 
-const DIALECT_SUFFIX = /-(postgresql|sqlite)$/;
-const TITLE_DIALECT = / \((?:PostgreSQL|SQLite)\)$| with (?:PostgreSQL|SQLite)$|^(?:PostgreSQL|SQLite) /;
+const DIALECT_SUFFIX = /-(postgresql|sqlite|mysql)$/;
+const TITLE_DIALECT =
+  / \((?:PostgreSQL|SQLite|MySQL)\)$| with (?:PostgreSQL|SQLite|MySQL)$|^(?:PostgreSQL|SQLite|MySQL) /;
 
 /** Each database an example runs, its sides included. */
 function getDialects(example: OfficialExample): GalleryDialect[] {
@@ -35,18 +37,19 @@ function getDialects(example: OfficialExample): GalleryDialect[] {
 /**
  * Group examples written once per database into one family each
  *
- * Two examples form a family when their slugs only differ by a `-postgresql` or `-sqlite` suffix, such as
- * `pagination-postgresql` and `pagination-sqlite`, or `reusable-helpers` and `reusable-helpers-sqlite`. Each must run
- * on one database, a different one, and sit in the same section. Every other example is a family of its own. Families
- * keep the order of their first example.
+ * Versions of an example share their slug before the dialect suffix, such as `pagination-mysql` and `pagination-sqlite`.
+ * Each version runs on a different database in the same section. A cross-database comparison keeps its own slug.
+ * Families keep the order of their first example.
  *
  * Throws when two examples share a family key but cannot be one family.
  */
 export function groupExampleFamilies(examples: readonly OfficialExample[]): ExampleFamily[] {
   const byKey = new Map<string, OfficialExample[]>();
+  const getKey = (example: OfficialExample) =>
+    getDialects(example).length === 1 ? example.slug.replace(DIALECT_SUFFIX, "") : example.slug;
 
   for (const example of examples) {
-    const key = example.slug.replace(DIALECT_SUFFIX, "");
+    const key = getKey(example);
     byKey.set(key, [...(byKey.get(key) ?? []), example]);
   }
 
@@ -54,7 +57,7 @@ export function groupExampleFamilies(examples: readonly OfficialExample[]): Exam
   const placed = new Set<string>();
 
   for (const example of examples) {
-    const key = example.slug.replace(DIALECT_SUFFIX, "");
+    const key = getKey(example);
     const members = byKey.get(key) ?? [];
 
     if (members.length < 2) {
@@ -69,13 +72,12 @@ export function groupExampleFamilies(examples: readonly OfficialExample[]): Exam
     const dialects = members.map(getDialects);
 
     if (
-      members.length !== 2 ||
       dialects.some((list) => list.length !== 1) ||
-      dialects[0][0] === dialects[1][0] ||
-      members[0].section !== members[1].section
+      new Set(dialects.flat()).size !== members.length ||
+      members.some((member) => member.section !== example.section)
     ) {
       throw new Error(
-        `Examples ${members.map(({ slug }) => `"${slug}"`).join(" and ")} share the family "${key}", so they must be one PostgreSQL and one SQLite example in the same section.`,
+        `Examples ${members.map(({ slug }) => `"${slug}"`).join(" and ")} share the family "${key}", so each must run on a distinct database in the same section.`,
       );
     }
 
@@ -83,9 +85,7 @@ export function groupExampleFamilies(examples: readonly OfficialExample[]): Exam
     families.push({
       key,
       section: example.section,
-      versions: members.toSorted(
-        (left, right) => Number(getDialects(left)[0] !== "postgresql") - Number(getDialects(right)[0] !== "postgresql"),
-      ),
+      versions: GALLERY_DIALECTS.flatMap(({ value }) => members.filter((member) => getDialects(member)[0] === value)),
     });
   }
 

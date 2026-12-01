@@ -2,7 +2,7 @@
 
 /** What one side of an official example runs, or its one version: its database, ORM version and guest flavor. */
 export interface ExampleSideSummary {
-  readonly dialect: "postgresql" | "sqlite";
+  readonly dialect: "postgresql" | "sqlite" | "mysql";
   readonly ormVersion: string;
   readonly guestFlavor: "slim" | "effect";
 }
@@ -31,12 +31,48 @@ export const exampleSummaries: readonly ExampleSummary[] = [
     ]
   },
   {
+    "slug": "author-report-mysql",
+    "title": "Author report with a CTE",
+    "description": "Count published posts and views per author, keep authors with no posts, and filter by a computed total.",
+    "sides": [
+      {
+        "dialect": "mysql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
     "slug": "bulk-insert-and-update",
     "title": "Bulk insert and update",
     "description": "Import inventory rows, update stock by warehouse and SKU, and see what commits when a chunk fails.",
     "sides": [
       {
         "dialect": "postgresql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
+    "slug": "bulk-insert-and-update-mysql",
+    "title": "Bulk insert and update",
+    "description": "Import inventory rows, update stock by warehouse and SKU, and see what commits when a chunk fails.",
+    "sides": [
+      {
+        "dialect": "mysql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
+    "slug": "check-constraints-mysql",
+    "title": "Enforce product rules with CHECK (MySQL)",
+    "description": "Reject invalid inserts and updates in the database, compare two columns, and see why CHECK does not replace NOT NULL.",
+    "sides": [
+      {
+        "dialect": "mysql",
         "ormVersion": "1.0.0-rc.6",
         "guestFlavor": "slim"
       }
@@ -61,6 +97,18 @@ export const exampleSummaries: readonly ExampleSummary[] = [
     "sides": [
       {
         "dialect": "sqlite",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
+    "slug": "cursor-pagination-mysql",
+    "title": "Page through a composite cursor (MySQL)",
+    "description": "Preserve tied timestamps, fetch one extra row, and derive the next cursor from the last returned row.",
+    "sides": [
+      {
+        "dialect": "mysql",
         "ormVersion": "1.0.0-rc.6",
         "guestFlavor": "slim"
       }
@@ -103,6 +151,18 @@ export const exampleSummaries: readonly ExampleSummary[] = [
     ]
   },
   {
+    "slug": "drizzle-in-five-minutes-mysql",
+    "title": "Drizzle in five minutes",
+    "description": "Create, read, update and delete posts, compare query shapes, then keep related writes together.",
+    "sides": [
+      {
+        "dialect": "mysql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
     "slug": "drizzle-with-effect",
     "title": "Drizzle with Effect",
     "description": "Query with Effect, catch a failed insert by its tag, roll back a transaction with your own error, and retry.",
@@ -127,12 +187,53 @@ export const exampleSummaries: readonly ExampleSummary[] = [
     ]
   },
   {
+    "slug": "files-with-comments-and-tags-mysql",
+    "title": "Files with comments, authors and tags",
+    "description": "A complete MySQL starter: aggregate each relation separately and filter files without losing their other tags.",
+    "sides": [
+      {
+        "dialect": "mysql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
     "slug": "filters-and-joins",
     "title": "Filters, joins, and counts",
     "description": "Combine where clauses, join two tables, and count rows per group.",
     "sides": [
       {
         "dialect": "sqlite",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
+    "slug": "filters-and-joins-mysql",
+    "title": "Filters, joins, and counts",
+    "description": "Combine where clauses, join two tables, and count rows per group.",
+    "sides": [
+      {
+        "dialect": "mysql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
+    "slug": "helper-apis-mysql",
+    "title": "Typed helpers: SQL-like vs RQB (MySQL)",
+    "description": "Use the same typed JSON helper in a select and RQB extras, then load authors with joins or with.",
+    "sides": [
+      {
+        "dialect": "mysql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      },
+      {
+        "dialect": "mysql",
         "ormVersion": "1.0.0-rc.6",
         "guestFlavor": "slim"
       }
@@ -185,12 +286,60 @@ export const exampleSummaries: readonly ExampleSummary[] = [
     ]
   },
   {
+    "slug": "insert-validators-mysql",
+    "title": "Insert validators",
+    "description": "Derive a Zod schema from a table and check rows before they reach the database.",
+    "sides": [
+      {
+        "dialect": "mysql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
     "slug": "joins-explained",
     "title": "Choose which rows a join keeps",
     "description": "Compare five joins and learn where to put filters when unmatched rows matter.",
     "sides": [
       {
         "dialect": "postgresql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
+    "slug": "joins-explained-mysql",
+    "title": "Choose which rows a join keeps",
+    "description": "Compare five joins and learn where to put filters when unmatched rows matter.",
+    "sides": [
+      {
+        "dialect": "mysql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
+    "slug": "json-preference-updates-mysql",
+    "title": "Update nested JSON preferences",
+    "description": "Change a notification setting in SQL, preserve its siblings, and handle a missing parent object.",
+    "sides": [
+      {
+        "dialect": "mysql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
+    "slug": "json-product-filters-mysql",
+    "title": "Filter products by JSON attributes",
+    "description": "Read nested attributes, filter by containment, and distinguish missing keys from JSON null.",
+    "sides": [
+      {
+        "dialect": "mysql",
         "ormVersion": "1.0.0-rc.6",
         "guestFlavor": "slim"
       }
@@ -221,12 +370,70 @@ export const exampleSummaries: readonly ExampleSummary[] = [
     ]
   },
   {
+    "slug": "mysql-vs-postgresql",
+    "title": "MySQL vs PostgreSQL",
+    "description": "One query and one seed on two databases: each side declares the same tasks table with its own column types.",
+    "sides": [
+      {
+        "dialect": "mysql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      },
+      {
+        "dialect": "postgresql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
+    "slug": "mysql-vs-sqlite",
+    "title": "MySQL vs SQLite",
+    "description": "One query and one seed on two databases: each side declares the same tasks table with its own column types.",
+    "sides": [
+      {
+        "dialect": "mysql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      },
+      {
+        "dialect": "sqlite",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
     "slug": "nested-sql-results",
     "title": "Build nested results with SQL",
     "description": "Learn why joins multiply rows, aggregate each relation, keep empty arrays, and compare the result with RQB.",
     "sides": [
       {
         "dialect": "postgresql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
+    "slug": "nested-sql-results-mysql",
+    "title": "Build nested results with SQL",
+    "description": "Learn why joins multiply rows, aggregate each relation, keep empty arrays, and compare the result with RQB.",
+    "sides": [
+      {
+        "dialect": "mysql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
+    "slug": "offset-pagination-mysql",
+    "title": "Jump to numbered pages (MySQL)",
+    "description": "Use limit and offset with a unique tie-breaker and a matching index.",
+    "sides": [
+      {
+        "dialect": "mysql",
         "ormVersion": "1.0.0-rc.6",
         "guestFlavor": "slim"
       }
@@ -251,6 +458,23 @@ export const exampleSummaries: readonly ExampleSummary[] = [
     "sides": [
       {
         "dialect": "sqlite",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
+    "slug": "pagination-apis-mysql",
+    "title": "Pagination: SQL-like vs RQB (MySQL)",
+    "description": "Compare numbered pages, shifting offsets and composite cursors through both Drizzle query APIs.",
+    "sides": [
+      {
+        "dialect": "mysql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      },
+      {
+        "dialect": "mysql",
         "ormVersion": "1.0.0-rc.6",
         "guestFlavor": "slim"
       }
@@ -285,6 +509,18 @@ export const exampleSummaries: readonly ExampleSummary[] = [
       },
       {
         "dialect": "sqlite",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
+    "slug": "pagination-mysql",
+    "title": "Paginate with stable ordering (MySQL)",
+    "description": "Compare shifting offset pages, a timestamp-only cursor, and a composite cursor with hasNextPage.",
+    "sides": [
+      {
+        "dialect": "mysql",
         "ormVersion": "1.0.0-rc.6",
         "guestFlavor": "slim"
       }
@@ -356,12 +592,48 @@ export const exampleSummaries: readonly ExampleSummary[] = [
     ]
   },
   {
+    "slug": "prepared-product-search-mysql",
+    "title": "Prepared product search",
+    "description": "Reuse one query with category, minimum price and result-limit placeholders.",
+    "sides": [
+      {
+        "dialect": "mysql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
     "slug": "prepared-queries",
     "title": "Reuse queries with named placeholders",
     "description": "Learn bound values, prepared query reuse, named filters and limits, and missing-value errors.",
     "sides": [
       {
         "dialect": "postgresql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
+    "slug": "prepared-queries-mysql",
+    "title": "Reuse queries with named placeholders",
+    "description": "Learn bound values, prepared query reuse, named filters and limits, and missing-value errors.",
+    "sides": [
+      {
+        "dialect": "mysql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
+    "slug": "quick-start-mysql",
+    "title": "MySQL quick start",
+    "description": "A users table, two seeded rows, and a first select.",
+    "sides": [
+      {
+        "dialect": "mysql",
         "ormVersion": "1.0.0-rc.6",
         "guestFlavor": "slim"
       }
@@ -404,12 +676,36 @@ export const exampleSummaries: readonly ExampleSummary[] = [
     ]
   },
   {
+    "slug": "relational-queries-mysql",
+    "title": "Migrate relational queries to v1",
+    "description": "Migrate from Drizzle ORM 0.45 to v1: compare relation definitions and relational queries side by side.",
+    "sides": [
+      {
+        "dialect": "mysql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
     "slug": "reusable-helpers",
     "title": "Write reusable, typed SQL helpers",
     "description": "Build a JSONB helper that infers its result from your columns, then compose nested objects and SQL expressions.",
     "sides": [
       {
         "dialect": "postgresql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
+    "slug": "reusable-helpers-mysql",
+    "title": "Write reusable, typed SQL helpers",
+    "description": "Build a JSON helper that infers its result from your columns, then compose nested objects and SQL expressions.",
+    "sides": [
+      {
+        "dialect": "mysql",
         "ormVersion": "1.0.0-rc.6",
         "guestFlavor": "slim"
       }
@@ -445,12 +741,53 @@ export const exampleSummaries: readonly ExampleSummary[] = [
     ]
   },
   {
+    "slug": "select-vs-relational-queries-mysql",
+    "title": "Select vs relational queries",
+    "description": "The same authors with their posts, twice: a select with a join on one side, db.query on the other.",
+    "sides": [
+      {
+        "dialect": "mysql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      },
+      {
+        "dialect": "mysql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
     "slug": "subqueries",
     "title": "Use one query inside another",
     "description": "Learn membership, existence, grouped subqueries, scalar counts and CTEs with one author report.",
     "sides": [
       {
         "dialect": "postgresql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
+    "slug": "subqueries-mysql",
+    "title": "Use one query inside another",
+    "description": "Learn membership, existence, grouped subqueries, scalar counts and CTEs with one author report.",
+    "sides": [
+      {
+        "dialect": "mysql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
+    "slug": "temporal-bookings-mysql",
+    "title": "Use Temporal dates in booking queries (MySQL)",
+    "description": "A complete PlainDate column, typed inserts and filters, leap-day arithmetic, and nullable values.",
+    "sides": [
+      {
+        "dialect": "mysql",
         "ormVersion": "1.0.0-rc.6",
         "guestFlavor": "slim"
       }
@@ -475,6 +812,18 @@ export const exampleSummaries: readonly ExampleSummary[] = [
     "sides": [
       {
         "dialect": "sqlite",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
+    "slug": "temporal-custom-type-mysql",
+    "title": "Store Temporal dates with a custom type (MySQL)",
+    "description": "Build a customType with actual value conversion, preserve nullable dates, and query with typed Temporal values.",
+    "sides": [
+      {
+        "dialect": "mysql",
         "ormVersion": "1.0.0-rc.6",
         "guestFlavor": "slim"
       }
@@ -517,6 +866,30 @@ export const exampleSummaries: readonly ExampleSummary[] = [
     ]
   },
   {
+    "slug": "transactions-mysql",
+    "title": "Transactions and savepoints",
+    "description": "Transfer between accounts, roll back a savepoint, and check which writes are kept.",
+    "sides": [
+      {
+        "dialect": "mysql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
+    "slug": "typed-json-aggregation-mysql",
+    "title": "Reuse typed JSON aggregation helpers (MySQL)",
+    "description": "Infer ordered nested arrays, keep a real child with null text, and return an empty collection for a missing child.",
+    "sides": [
+      {
+        "dialect": "mysql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
     "slug": "typed-json-aggregation-postgresql",
     "title": "Reuse typed JSON aggregation helpers (PostgreSQL)",
     "description": "Infer ordered nested arrays, keep a real child with null text, and return an empty collection for a missing child.",
@@ -541,6 +914,18 @@ export const exampleSummaries: readonly ExampleSummary[] = [
     ]
   },
   {
+    "slug": "typed-json-filters-mysql",
+    "title": "Compose typed JSON filters (MySQL)",
+    "description": "Constrain helper keys to declared text and array fields, bind filter values, and compose predicates with ordinary Drizzle conditions.",
+    "sides": [
+      {
+        "dialect": "mysql",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
     "slug": "typed-json-filters-postgresql",
     "title": "Compose typed JSON filters (PostgreSQL)",
     "description": "Constrain helper keys to declared text and array fields, bind filter values, and compose predicates with ordinary Drizzle conditions.",
@@ -559,6 +944,18 @@ export const exampleSummaries: readonly ExampleSummary[] = [
     "sides": [
       {
         "dialect": "sqlite",
+        "ormVersion": "1.0.0-rc.6",
+        "guestFlavor": "slim"
+      }
+    ]
+  },
+  {
+    "slug": "typed-scalar-helpers-mysql",
+    "title": "Compose a typed fallback helper (MySQL)",
+    "description": "Combine a reusable numeric coalesce helper with Drizzle's built-in max and count, preserving null and zero semantics.",
+    "sides": [
+      {
+        "dialect": "mysql",
         "ormVersion": "1.0.0-rc.6",
         "guestFlavor": "slim"
       }

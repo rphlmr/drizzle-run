@@ -100,7 +100,7 @@ describe("list query in the URL", () => {
   });
 
   it("should fall back on unknown values", () => {
-    expect(readListQuery(new URLSearchParams("db=mysql&sort=random&page=-2"))).toEqual(DEFAULT_LIST_QUERY);
+    expect(readListQuery(new URLSearchParams("db=mariadb&sort=random&page=-2"))).toEqual(DEFAULT_LIST_QUERY);
   });
 });
 

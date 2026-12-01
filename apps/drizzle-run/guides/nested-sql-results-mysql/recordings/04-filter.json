@@ -1,0 +1,1730 @@
+{
+  "recordingVersion": 1,
+  "snapshotDigest": "35d5650dfaa6a6a14d44bc60bce60644320961cd0bb2c03434f13bfe12999cb1",
+  "recordedAt": "2026-12-01T08:41:54.166Z",
+  "result": {
+    "version": 1,
+    "target": {
+      "dialect": "mysql"
+    },
+    "tuple": {
+      "id": "mysql-wasm__orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "target": {
+        "dialect": "mysql"
+      },
+      "ormVersion": "1.0.0-rc.6",
+      "kitVersion": "1.0.0-rc.6"
+    },
+    "random": {
+      "effectiveSeed": 2097976128,
+      "source": "generated",
+      "derivation": "crypto-u32-v1",
+      "generator": "mulberry32-v1"
+    },
+    "phases": [
+      {
+        "phase": "validate",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:49.824Z",
+        "durationMs": 0.03999999165534973
+      },
+      {
+        "phase": "resolve",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:49.824Z",
+        "durationMs": 0.004999995231628418
+      },
+      {
+        "phase": "load_artifacts",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:50.087Z",
+        "durationMs": 510.2800000011921
+      },
+      {
+        "phase": "compile",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:49.893Z",
+        "durationMs": 193.62000000476837
+      },
+      {
+        "phase": "evaluate_schema",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:50.598Z",
+        "durationMs": 76.2800000011921
+      },
+      {
+        "phase": "generate_bootstrap",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:50.674Z",
+        "durationMs": 4.304999977350235
+      },
+      {
+        "phase": "apply_bootstrap",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:50.680Z",
+        "durationMs": 2331.7099999785423
+      },
+      {
+        "phase": "seed",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:53.011Z",
+        "durationMs": 11.7049999833107
+      },
+      {
+        "phase": "run",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:53.022Z",
+        "durationMs": 27.75499999523163
+      },
+      {
+        "phase": "inspect",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:53.050Z",
+        "durationMs": 36.599999994039536
+      },
+      {
+        "phase": "plan",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:53.087Z",
+        "durationMs": 0.0949999988079071
+      },
+      {
+        "phase": "cleanup",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:53.087Z",
+        "durationMs": 773.7549999952316
+      }
+    ],
+    "diagnostics": [],
+    "sql": [
+      {
+        "sequence": 1,
+        "phase": "bootstrap",
+        "origin": "kit",
+        "kind": "generated",
+        "sql": "CREATE TABLE `comments` (\n\t`id` int PRIMARY KEY,\n\t`file_id` int NOT NULL,\n\t`author_id` int NOT NULL,\n\t`text` varchar(255)\n);\n",
+        "parameters": [],
+        "outcome": "succeeded"
+      },
+      {
+        "sequence": 2,
+        "phase": "bootstrap",
+        "origin": "kit",
+        "kind": "generated",
+        "sql": "CREATE TABLE `file_tags` (\n\t`file_id` int NOT NULL,\n\t`tag_id` int NOT NULL,\n\tCONSTRAINT PRIMARY KEY(`file_id`,`tag_id`)\n);\n",
+        "parameters": [],
+        "outcome": "succeeded"
+      },
+      {
+        "sequence": 3,
+        "phase": "bootstrap",
+        "origin": "kit",
+        "kind": "generated",
+        "sql": "CREATE TABLE `files` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL\n);\n",
+        "parameters": [],
+        "outcome": "succeeded"
+      },
+      {
+        "sequence": 4,
+        "phase": "bootstrap",
+        "origin": "kit",
+        "kind": "generated",
+        "sql": "CREATE TABLE `tags` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL\n);\n",
+        "parameters": [],
+        "outcome": "succeeded"
+      },
+      {
+        "sequence": 5,
+        "phase": "bootstrap",
+        "origin": "kit",
+        "kind": "generated",
+        "sql": "CREATE TABLE `users` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL\n);\n",
+        "parameters": [],
+        "outcome": "succeeded"
+      },
+      {
+        "sequence": 6,
+        "phase": "bootstrap",
+        "origin": "kit",
+        "kind": "generated",
+        "sql": "ALTER TABLE `comments` ADD CONSTRAINT `comments_file_id_files_id_fkey` FOREIGN KEY (`file_id`) REFERENCES `files`(`id`);",
+        "parameters": [],
+        "outcome": "succeeded"
+      },
+      {
+        "sequence": 7,
+        "phase": "bootstrap",
+        "origin": "kit",
+        "kind": "generated",
+        "sql": "ALTER TABLE `comments` ADD CONSTRAINT `comments_author_id_users_id_fkey` FOREIGN KEY (`author_id`) REFERENCES `users`(`id`);",
+        "parameters": [],
+        "outcome": "succeeded"
+      },
+      {
+        "sequence": 8,
+        "phase": "bootstrap",
+        "origin": "kit",
+        "kind": "generated",
+        "sql": "ALTER TABLE `file_tags` ADD CONSTRAINT `file_tags_file_id_files_id_fkey` FOREIGN KEY (`file_id`) REFERENCES `files`(`id`);",
+        "parameters": [],
+        "outcome": "succeeded"
+      },
+      {
+        "sequence": 9,
+        "phase": "bootstrap",
+        "origin": "kit",
+        "kind": "generated",
+        "sql": "ALTER TABLE `file_tags` ADD CONSTRAINT `file_tags_tag_id_tags_id_fkey` FOREIGN KEY (`tag_id`) REFERENCES `tags`(`id`);",
+        "parameters": [],
+        "outcome": "succeeded"
+      },
+      {
+        "sequence": 10,
+        "phase": "bootstrap",
+        "origin": "adapter",
+        "kind": "executed",
+        "sql": "CREATE TABLE `comments` (\n\t`id` int PRIMARY KEY,\n\t`file_id` int NOT NULL,\n\t`author_id` int NOT NULL,\n\t`text` varchar(255)\n);\n",
+        "parameters": [],
+        "outcome": "succeeded",
+        "durationMs": 2256
+      },
+      {
+        "sequence": 11,
+        "phase": "bootstrap",
+        "origin": "adapter",
+        "kind": "executed",
+        "sql": "CREATE TABLE `file_tags` (\n\t`file_id` int NOT NULL,\n\t`tag_id` int NOT NULL,\n\tCONSTRAINT PRIMARY KEY(`file_id`,`tag_id`)\n);\n",
+        "parameters": [],
+        "outcome": "succeeded",
+        "durationMs": 3
+      },
+      {
+        "sequence": 12,
+        "phase": "bootstrap",
+        "origin": "adapter",
+        "kind": "executed",
+        "sql": "CREATE TABLE `files` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL\n);\n",
+        "parameters": [],
+        "outcome": "succeeded",
+        "durationMs": 5
+      },
+      {
+        "sequence": 13,
+        "phase": "bootstrap",
+        "origin": "adapter",
+        "kind": "executed",
+        "sql": "CREATE TABLE `tags` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL\n);\n",
+        "parameters": [],
+        "outcome": "succeeded",
+        "durationMs": 5.000244140625
+      },
+      {
+        "sequence": 14,
+        "phase": "bootstrap",
+        "origin": "adapter",
+        "kind": "executed",
+        "sql": "CREATE TABLE `users` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL\n);\n",
+        "parameters": [],
+        "outcome": "succeeded",
+        "durationMs": 6
+      },
+      {
+        "sequence": 15,
+        "phase": "bootstrap",
+        "origin": "adapter",
+        "kind": "executed",
+        "sql": "ALTER TABLE `comments` ADD CONSTRAINT `comments_file_id_files_id_fkey` FOREIGN KEY (`file_id`) REFERENCES `files`(`id`);",
+        "parameters": [],
+        "outcome": "succeeded",
+        "durationMs": 20
+      },
+      {
+        "sequence": 16,
+        "phase": "bootstrap",
+        "origin": "adapter",
+        "kind": "executed",
+        "sql": "ALTER TABLE `comments` ADD CONSTRAINT `comments_author_id_users_id_fkey` FOREIGN KEY (`author_id`) REFERENCES `users`(`id`);",
+        "parameters": [],
+        "outcome": "succeeded",
+        "durationMs": 12
+      },
+      {
+        "sequence": 17,
+        "phase": "bootstrap",
+        "origin": "adapter",
+        "kind": "executed",
+        "sql": "ALTER TABLE `file_tags` ADD CONSTRAINT `file_tags_file_id_files_id_fkey` FOREIGN KEY (`file_id`) REFERENCES `files`(`id`);",
+        "parameters": [],
+        "outcome": "succeeded",
+        "durationMs": 10
+      },
+      {
+        "sequence": 18,
+        "phase": "bootstrap",
+        "origin": "adapter",
+        "kind": "executed",
+        "sql": "ALTER TABLE `file_tags` ADD CONSTRAINT `file_tags_tag_id_tags_id_fkey` FOREIGN KEY (`tag_id`) REFERENCES `tags`(`id`);",
+        "parameters": [],
+        "outcome": "succeeded",
+        "durationMs": 10
+      },
+      {
+        "sequence": 19,
+        "phase": "seed",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "insert into `users` (`id`, `name`) values (?, ?), (?, ?)",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 1
+          },
+          {
+            "type": "primitive",
+            "value": "Ada"
+          },
+          {
+            "type": "primitive",
+            "value": 2
+          },
+          {
+            "type": "primitive",
+            "value": "Grace"
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "seed.ts",
+        "line": 5,
+        "durationMs": 5.000244140625
+      },
+      {
+        "sequence": 20,
+        "phase": "seed",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "insert into `files` (`id`, `name`) values (?, ?), (?, ?), (?, ?)",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 1
+          },
+          {
+            "type": "primitive",
+            "value": "Launch notes"
+          },
+          {
+            "type": "primitive",
+            "value": 2
+          },
+          {
+            "type": "primitive",
+            "value": "Empty draft"
+          },
+          {
+            "type": "primitive",
+            "value": 3
+          },
+          {
+            "type": "primitive",
+            "value": "Design sketch"
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "seed.ts",
+        "line": 9,
+        "durationMs": 2
+      },
+      {
+        "sequence": 21,
+        "phase": "seed",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "insert into `comments` (`id`, `file_id`, `author_id`, `text`) values (?, ?, ?, ?), (?, ?, ?, ?), (?, ?, ?, ?)",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 1
+          },
+          {
+            "type": "primitive",
+            "value": 1
+          },
+          {
+            "type": "primitive",
+            "value": 1
+          },
+          {
+            "type": "primitive",
+            "value": "Ready to review"
+          },
+          {
+            "type": "primitive",
+            "value": 2
+          },
+          {
+            "type": "primitive",
+            "value": 1
+          },
+          {
+            "type": "primitive",
+            "value": 2
+          },
+          {
+            "type": "primitive",
+            "value": null
+          },
+          {
+            "type": "primitive",
+            "value": 3
+          },
+          {
+            "type": "primitive",
+            "value": 3
+          },
+          {
+            "type": "primitive",
+            "value": 1
+          },
+          {
+            "type": "primitive",
+            "value": "Keep this version"
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "seed.ts",
+        "line": 14,
+        "durationMs": 0.999755859375
+      },
+      {
+        "sequence": 22,
+        "phase": "seed",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "insert into `tags` (`id`, `name`) values (?, ?), (?, ?), (?, ?)",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 1
+          },
+          {
+            "type": "primitive",
+            "value": "release"
+          },
+          {
+            "type": "primitive",
+            "value": 2
+          },
+          {
+            "type": "primitive",
+            "value": "review"
+          },
+          {
+            "type": "primitive",
+            "value": 3
+          },
+          {
+            "type": "primitive",
+            "value": "team"
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "seed.ts",
+        "line": 19,
+        "durationMs": 1
+      },
+      {
+        "sequence": 23,
+        "phase": "seed",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "insert into `file_tags` (`file_id`, `tag_id`) values (?, ?), (?, ?), (?, ?), (?, ?)",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 1
+          },
+          {
+            "type": "primitive",
+            "value": 1
+          },
+          {
+            "type": "primitive",
+            "value": 1
+          },
+          {
+            "type": "primitive",
+            "value": 2
+          },
+          {
+            "type": "primitive",
+            "value": 1
+          },
+          {
+            "type": "primitive",
+            "value": 3
+          },
+          {
+            "type": "primitive",
+            "value": 3
+          },
+          {
+            "type": "primitive",
+            "value": 2
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "seed.ts",
+        "line": 24,
+        "durationMs": 1
+      },
+      {
+        "sequence": 24,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "select `files`.`id`, `files`.`name`, coalesce(`comments_by_file`.`comments`, json_array()), coalesce(`tags_by_file`.`tags`, json_array()) from `files` left join (select `comments`.`file_id`, json_arrayagg(\n      json_object(\n        'id', `comments`.`id`,\n        'text', `comments`.`text`,\n        'author', json_object('id', `users`.`id`, 'name', `users`.`name`)\n      )) as `comments` from `comments` inner join `users` on `comments`.`author_id` = `users`.`id` group by `comments`.`file_id`) `comments_by_file` on `comments_by_file`.`file_id` = `files`.`id` left join (select `file_tags`.`file_id`, json_arrayagg(\n      json_object('id', `tags`.`id`, 'name', `tags`.`name`)) as `tags` from `file_tags` inner join `tags` on `file_tags`.`tag_id` = `tags`.`id` group by `file_tags`.`file_id`) `tags_by_file` on `tags_by_file`.`file_id` = `files`.`id` order by `files`.`id`",
+        "parameters": [],
+        "outcome": "succeeded",
+        "durationMs": 16.999755859375
+      },
+      {
+        "sequence": 25,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "select `files`.`id`, `files`.`name`, coalesce(`comments_by_file`.`comments`, json_array()), coalesce(`tags_by_file`.`tags`, json_array()) from `files` left join (select `comments`.`file_id`, json_arrayagg(\n      json_object(\n        'id', `comments`.`id`,\n        'text', `comments`.`text`,\n        'author', json_object('id', `users`.`id`, 'name', `users`.`name`)\n      )) as `comments` from `comments` inner join `users` on `comments`.`author_id` = `users`.`id` group by `comments`.`file_id`) `comments_by_file` on `comments_by_file`.`file_id` = `files`.`id` left join (select `file_tags`.`file_id`, json_arrayagg(\n      json_object('id', `tags`.`id`, 'name', `tags`.`name`)) as `tags` from `file_tags` inner join `tags` on `file_tags`.`tag_id` = `tags`.`id` group by `file_tags`.`file_id`) `tags_by_file` on `tags_by_file`.`file_id` = `files`.`id` where exists (select `file_id` from `file_tags` where `file_tags`.`file_id` = `files`.`id` and `file_tags`.`tag_id` = ?) order by `files`.`id`",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 1
+          }
+        ],
+        "outcome": "succeeded",
+        "durationMs": 6
+      }
+    ],
+    "logs": [],
+    "value": {
+      "type": "undefined"
+    },
+    "displays": [
+      {
+        "label": "Files with comments and tags",
+        "values": [
+          {
+            "type": "array",
+            "value": [
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 1
+                  },
+                  "name": {
+                    "type": "primitive",
+                    "value": "Launch notes"
+                  },
+                  "comments": {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 1
+                          },
+                          "text": {
+                            "type": "primitive",
+                            "value": "Ready to review"
+                          },
+                          "author": {
+                            "type": "object",
+                            "value": {
+                              "id": {
+                                "type": "primitive",
+                                "value": 1
+                              },
+                              "name": {
+                                "type": "primitive",
+                                "value": "Ada"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 2
+                          },
+                          "text": {
+                            "type": "primitive",
+                            "value": null
+                          },
+                          "author": {
+                            "type": "object",
+                            "value": {
+                              "id": {
+                                "type": "primitive",
+                                "value": 2
+                              },
+                              "name": {
+                                "type": "primitive",
+                                "value": "Grace"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "tags": {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 1
+                          },
+                          "name": {
+                            "type": "primitive",
+                            "value": "release"
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 2
+                          },
+                          "name": {
+                            "type": "primitive",
+                            "value": "review"
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 3
+                          },
+                          "name": {
+                            "type": "primitive",
+                            "value": "team"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 2
+                  },
+                  "name": {
+                    "type": "primitive",
+                    "value": "Empty draft"
+                  },
+                  "comments": {
+                    "type": "array",
+                    "value": []
+                  },
+                  "tags": {
+                    "type": "array",
+                    "value": []
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 3
+                  },
+                  "name": {
+                    "type": "primitive",
+                    "value": "Design sketch"
+                  },
+                  "comments": {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 3
+                          },
+                          "text": {
+                            "type": "primitive",
+                            "value": "Keep this version"
+                          },
+                          "author": {
+                            "type": "object",
+                            "value": {
+                              "id": {
+                                "type": "primitive",
+                                "value": 1
+                              },
+                              "name": {
+                                "type": "primitive",
+                                "value": "Ada"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "tags": {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 2
+                          },
+                          "name": {
+                            "type": "primitive",
+                            "value": "review"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": "query.ts",
+        "line": 62
+      },
+      {
+        "label": "Files tagged release, with all their tags",
+        "values": [
+          {
+            "type": "array",
+            "value": [
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 1
+                  },
+                  "name": {
+                    "type": "primitive",
+                    "value": "Launch notes"
+                  },
+                  "comments": {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 1
+                          },
+                          "text": {
+                            "type": "primitive",
+                            "value": "Ready to review"
+                          },
+                          "author": {
+                            "type": "object",
+                            "value": {
+                              "id": {
+                                "type": "primitive",
+                                "value": 1
+                              },
+                              "name": {
+                                "type": "primitive",
+                                "value": "Ada"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 2
+                          },
+                          "text": {
+                            "type": "primitive",
+                            "value": null
+                          },
+                          "author": {
+                            "type": "object",
+                            "value": {
+                              "id": {
+                                "type": "primitive",
+                                "value": 2
+                              },
+                              "name": {
+                                "type": "primitive",
+                                "value": "Grace"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "tags": {
+                    "type": "array",
+                    "value": [
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 1
+                          },
+                          "name": {
+                            "type": "primitive",
+                            "value": "release"
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 2
+                          },
+                          "name": {
+                            "type": "primitive",
+                            "value": "review"
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 3
+                          },
+                          "name": {
+                            "type": "primitive",
+                            "value": "team"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": "query.ts",
+        "line": 79
+      }
+    ],
+    "events": [
+      {
+        "type": "sql",
+        "sequence": 1,
+        "payload": {
+          "sequence": 1,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `comments` (\n\t`id` int PRIMARY KEY,\n\t`file_id` int NOT NULL,\n\t`author_id` int NOT NULL,\n\t`text` varchar(255)\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 2,
+        "payload": {
+          "sequence": 2,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `file_tags` (\n\t`file_id` int NOT NULL,\n\t`tag_id` int NOT NULL,\n\tCONSTRAINT PRIMARY KEY(`file_id`,`tag_id`)\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 3,
+        "payload": {
+          "sequence": 3,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `files` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 4,
+        "payload": {
+          "sequence": 4,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `tags` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 5,
+        "payload": {
+          "sequence": 5,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `users` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 6,
+        "payload": {
+          "sequence": 6,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "ALTER TABLE `comments` ADD CONSTRAINT `comments_file_id_files_id_fkey` FOREIGN KEY (`file_id`) REFERENCES `files`(`id`);",
+          "parameters": [],
+          "outcome": "succeeded"
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 7,
+        "payload": {
+          "sequence": 7,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "ALTER TABLE `comments` ADD CONSTRAINT `comments_author_id_users_id_fkey` FOREIGN KEY (`author_id`) REFERENCES `users`(`id`);",
+          "parameters": [],
+          "outcome": "succeeded"
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 8,
+        "payload": {
+          "sequence": 8,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "ALTER TABLE `file_tags` ADD CONSTRAINT `file_tags_file_id_files_id_fkey` FOREIGN KEY (`file_id`) REFERENCES `files`(`id`);",
+          "parameters": [],
+          "outcome": "succeeded"
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 9,
+        "payload": {
+          "sequence": 9,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "ALTER TABLE `file_tags` ADD CONSTRAINT `file_tags_tag_id_tags_id_fkey` FOREIGN KEY (`tag_id`) REFERENCES `tags`(`id`);",
+          "parameters": [],
+          "outcome": "succeeded"
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 10,
+        "payload": {
+          "sequence": 10,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `comments` (\n\t`id` int PRIMARY KEY,\n\t`file_id` int NOT NULL,\n\t`author_id` int NOT NULL,\n\t`text` varchar(255)\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 2256
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 11,
+        "payload": {
+          "sequence": 11,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `file_tags` (\n\t`file_id` int NOT NULL,\n\t`tag_id` int NOT NULL,\n\tCONSTRAINT PRIMARY KEY(`file_id`,`tag_id`)\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 3
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 12,
+        "payload": {
+          "sequence": 12,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `files` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 5
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 13,
+        "payload": {
+          "sequence": 13,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `tags` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 5.000244140625
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 14,
+        "payload": {
+          "sequence": 14,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `users` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 6
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 15,
+        "payload": {
+          "sequence": 15,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "ALTER TABLE `comments` ADD CONSTRAINT `comments_file_id_files_id_fkey` FOREIGN KEY (`file_id`) REFERENCES `files`(`id`);",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 20
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 16,
+        "payload": {
+          "sequence": 16,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "ALTER TABLE `comments` ADD CONSTRAINT `comments_author_id_users_id_fkey` FOREIGN KEY (`author_id`) REFERENCES `users`(`id`);",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 12
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 17,
+        "payload": {
+          "sequence": 17,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "ALTER TABLE `file_tags` ADD CONSTRAINT `file_tags_file_id_files_id_fkey` FOREIGN KEY (`file_id`) REFERENCES `files`(`id`);",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 10
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 18,
+        "payload": {
+          "sequence": 18,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "ALTER TABLE `file_tags` ADD CONSTRAINT `file_tags_tag_id_tags_id_fkey` FOREIGN KEY (`tag_id`) REFERENCES `tags`(`id`);",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 10
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 19,
+        "payload": {
+          "sequence": 19,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `users` (`id`, `name`) values (?, ?), (?, ?)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": "Ada"
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": "Grace"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "seed.ts",
+          "line": 5,
+          "durationMs": 5.000244140625
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 20,
+        "payload": {
+          "sequence": 20,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `files` (`id`, `name`) values (?, ?), (?, ?), (?, ?)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": "Launch notes"
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": "Empty draft"
+            },
+            {
+              "type": "primitive",
+              "value": 3
+            },
+            {
+              "type": "primitive",
+              "value": "Design sketch"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "seed.ts",
+          "line": 9,
+          "durationMs": 2
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 21,
+        "payload": {
+          "sequence": 21,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `comments` (`id`, `file_id`, `author_id`, `text`) values (?, ?, ?, ?), (?, ?, ?, ?), (?, ?, ?, ?)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": "Ready to review"
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": null
+            },
+            {
+              "type": "primitive",
+              "value": 3
+            },
+            {
+              "type": "primitive",
+              "value": 3
+            },
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": "Keep this version"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "seed.ts",
+          "line": 14,
+          "durationMs": 0.999755859375
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 22,
+        "payload": {
+          "sequence": 22,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `tags` (`id`, `name`) values (?, ?), (?, ?), (?, ?)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": "release"
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": "review"
+            },
+            {
+              "type": "primitive",
+              "value": 3
+            },
+            {
+              "type": "primitive",
+              "value": "team"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "seed.ts",
+          "line": 19,
+          "durationMs": 1
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 23,
+        "payload": {
+          "sequence": 23,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `file_tags` (`file_id`, `tag_id`) values (?, ?), (?, ?), (?, ?), (?, ?)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": 3
+            },
+            {
+              "type": "primitive",
+              "value": 3
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "seed.ts",
+          "line": 24,
+          "durationMs": 1
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 24,
+        "payload": {
+          "sequence": 24,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `files`.`id`, `files`.`name`, coalesce(`comments_by_file`.`comments`, json_array()), coalesce(`tags_by_file`.`tags`, json_array()) from `files` left join (select `comments`.`file_id`, json_arrayagg(\n      json_object(\n        'id', `comments`.`id`,\n        'text', `comments`.`text`,\n        'author', json_object('id', `users`.`id`, 'name', `users`.`name`)\n      )) as `comments` from `comments` inner join `users` on `comments`.`author_id` = `users`.`id` group by `comments`.`file_id`) `comments_by_file` on `comments_by_file`.`file_id` = `files`.`id` left join (select `file_tags`.`file_id`, json_arrayagg(\n      json_object('id', `tags`.`id`, 'name', `tags`.`name`)) as `tags` from `file_tags` inner join `tags` on `file_tags`.`tag_id` = `tags`.`id` group by `file_tags`.`file_id`) `tags_by_file` on `tags_by_file`.`file_id` = `files`.`id` order by `files`.`id`",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 16.999755859375
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 25,
+        "payload": {
+          "label": "Files with comments and tags",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 1
+                    },
+                    "name": {
+                      "type": "primitive",
+                      "value": "Launch notes"
+                    },
+                    "comments": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "object",
+                          "value": {
+                            "id": {
+                              "type": "primitive",
+                              "value": 1
+                            },
+                            "text": {
+                              "type": "primitive",
+                              "value": "Ready to review"
+                            },
+                            "author": {
+                              "type": "object",
+                              "value": {
+                                "id": {
+                                  "type": "primitive",
+                                  "value": 1
+                                },
+                                "name": {
+                                  "type": "primitive",
+                                  "value": "Ada"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "value": {
+                            "id": {
+                              "type": "primitive",
+                              "value": 2
+                            },
+                            "text": {
+                              "type": "primitive",
+                              "value": null
+                            },
+                            "author": {
+                              "type": "object",
+                              "value": {
+                                "id": {
+                                  "type": "primitive",
+                                  "value": 2
+                                },
+                                "name": {
+                                  "type": "primitive",
+                                  "value": "Grace"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "tags": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "object",
+                          "value": {
+                            "id": {
+                              "type": "primitive",
+                              "value": 1
+                            },
+                            "name": {
+                              "type": "primitive",
+                              "value": "release"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "value": {
+                            "id": {
+                              "type": "primitive",
+                              "value": 2
+                            },
+                            "name": {
+                              "type": "primitive",
+                              "value": "review"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "value": {
+                            "id": {
+                              "type": "primitive",
+                              "value": 3
+                            },
+                            "name": {
+                              "type": "primitive",
+                              "value": "team"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 2
+                    },
+                    "name": {
+                      "type": "primitive",
+                      "value": "Empty draft"
+                    },
+                    "comments": {
+                      "type": "array",
+                      "value": []
+                    },
+                    "tags": {
+                      "type": "array",
+                      "value": []
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 3
+                    },
+                    "name": {
+                      "type": "primitive",
+                      "value": "Design sketch"
+                    },
+                    "comments": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "object",
+                          "value": {
+                            "id": {
+                              "type": "primitive",
+                              "value": 3
+                            },
+                            "text": {
+                              "type": "primitive",
+                              "value": "Keep this version"
+                            },
+                            "author": {
+                              "type": "object",
+                              "value": {
+                                "id": {
+                                  "type": "primitive",
+                                  "value": 1
+                                },
+                                "name": {
+                                  "type": "primitive",
+                                  "value": "Ada"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "tags": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "object",
+                          "value": {
+                            "id": {
+                              "type": "primitive",
+                              "value": 2
+                            },
+                            "name": {
+                              "type": "primitive",
+                              "value": "review"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 62
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 26,
+        "payload": {
+          "sequence": 25,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `files`.`id`, `files`.`name`, coalesce(`comments_by_file`.`comments`, json_array()), coalesce(`tags_by_file`.`tags`, json_array()) from `files` left join (select `comments`.`file_id`, json_arrayagg(\n      json_object(\n        'id', `comments`.`id`,\n        'text', `comments`.`text`,\n        'author', json_object('id', `users`.`id`, 'name', `users`.`name`)\n      )) as `comments` from `comments` inner join `users` on `comments`.`author_id` = `users`.`id` group by `comments`.`file_id`) `comments_by_file` on `comments_by_file`.`file_id` = `files`.`id` left join (select `file_tags`.`file_id`, json_arrayagg(\n      json_object('id', `tags`.`id`, 'name', `tags`.`name`)) as `tags` from `file_tags` inner join `tags` on `file_tags`.`tag_id` = `tags`.`id` group by `file_tags`.`file_id`) `tags_by_file` on `tags_by_file`.`file_id` = `files`.`id` where exists (select `file_id` from `file_tags` where `file_tags`.`file_id` = `files`.`id` and `file_tags`.`tag_id` = ?) order by `files`.`id`",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 1
+            }
+          ],
+          "outcome": "succeeded",
+          "durationMs": 6
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 27,
+        "payload": {
+          "label": "Files tagged release, with all their tags",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 1
+                    },
+                    "name": {
+                      "type": "primitive",
+                      "value": "Launch notes"
+                    },
+                    "comments": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "object",
+                          "value": {
+                            "id": {
+                              "type": "primitive",
+                              "value": 1
+                            },
+                            "text": {
+                              "type": "primitive",
+                              "value": "Ready to review"
+                            },
+                            "author": {
+                              "type": "object",
+                              "value": {
+                                "id": {
+                                  "type": "primitive",
+                                  "value": 1
+                                },
+                                "name": {
+                                  "type": "primitive",
+                                  "value": "Ada"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "value": {
+                            "id": {
+                              "type": "primitive",
+                              "value": 2
+                            },
+                            "text": {
+                              "type": "primitive",
+                              "value": null
+                            },
+                            "author": {
+                              "type": "object",
+                              "value": {
+                                "id": {
+                                  "type": "primitive",
+                                  "value": 2
+                                },
+                                "name": {
+                                  "type": "primitive",
+                                  "value": "Grace"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "tags": {
+                      "type": "array",
+                      "value": [
+                        {
+                          "type": "object",
+                          "value": {
+                            "id": {
+                              "type": "primitive",
+                              "value": 1
+                            },
+                            "name": {
+                              "type": "primitive",
+                              "value": "release"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "value": {
+                            "id": {
+                              "type": "primitive",
+                              "value": 2
+                            },
+                            "name": {
+                              "type": "primitive",
+                              "value": "review"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "value": {
+                            "id": {
+                              "type": "primitive",
+                              "value": 3
+                            },
+                            "name": {
+                              "type": "primitive",
+                              "value": "team"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 79
+        }
+      }
+    ],
+    "cleanupErrors": [],
+    "cleanup": {
+      "guest": {
+        "mode": "graceful"
+      },
+      "database": {
+        "mode": "graceful"
+      }
+    },
+    "timings": {
+      "total": 4041,
+      "validate": 0.03999999165534973,
+      "resolve": 0.004999995231628418,
+      "load_artifacts": 510.2800000011921,
+      "compile": 193.62000000476837,
+      "evaluate_schema": 76.2800000011921,
+      "generate_bootstrap": 4.304999977350235,
+      "apply_bootstrap": 2331.7099999785423,
+      "seed": 11.7049999833107,
+      "run": 27.75499999523163,
+      "inspect": 36.599999994039536,
+      "plan": 0.0949999988079071,
+      "cleanup": 773.7549999952316
+    },
+    "ok": true,
+    "outcome": "succeeded"
+  },
+  "guests": [
+    {
+      "imageId": "orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "lockDigest": "sha256-99db00a50a41f930b3da5212c21e22923dcad3047c6048a580ab8dae33439ed5"
+    }
+  ]
+}

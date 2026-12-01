@@ -1,0 +1,1101 @@
+{
+  "recordingVersion": 1,
+  "snapshotDigest": "2729334f7ff28b9f77336d6de578dd6533d643f62a6bcafc25b692a5803bd7d2",
+  "recordedAt": "2026-12-01T08:41:19.190Z",
+  "sides": [
+    {
+      "version": 1,
+      "target": {
+        "dialect": "mysql"
+      },
+      "tuple": {
+        "id": "mysql-wasm__orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+        "target": {
+          "dialect": "mysql"
+        },
+        "ormVersion": "1.0.0-rc.6",
+        "kitVersion": "1.0.0-rc.6"
+      },
+      "random": {
+        "effectiveSeed": 2563826000,
+        "source": "generated",
+        "derivation": "crypto-u32-v1",
+        "generator": "mulberry32-v1"
+      },
+      "phases": [
+        {
+          "phase": "validate",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:09.790Z",
+          "durationMs": 0.06499999761581421
+        },
+        {
+          "phase": "resolve",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:09.790Z",
+          "durationMs": 0.005000025033950806
+        },
+        {
+          "phase": "load_artifacts",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:10.058Z",
+          "durationMs": 478.669999986887
+        },
+        {
+          "phase": "compile",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:09.878Z",
+          "durationMs": 180.10499998927116
+        },
+        {
+          "phase": "evaluate_schema",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:10.537Z",
+          "durationMs": 39.064999997615814
+        },
+        {
+          "phase": "generate_bootstrap",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:10.577Z",
+          "durationMs": 3.2750000059604645
+        },
+        {
+          "phase": "apply_bootstrap",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:10.581Z",
+          "durationMs": 2842.2150000035763
+        },
+        {
+          "phase": "seed",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:13.423Z",
+          "durationMs": 7.805000007152557
+        },
+        {
+          "phase": "run",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:13.432Z",
+          "durationMs": 52.060000002384186
+        },
+        {
+          "phase": "inspect",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:13.482Z",
+          "durationMs": 22.49500000476837
+        },
+        {
+          "phase": "plan",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:13.505Z",
+          "durationMs": 0.07999998331069946
+        },
+        {
+          "phase": "cleanup",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:13.506Z",
+          "durationMs": 848.955000013113
+        }
+      ],
+      "diagnostics": [],
+      "sql": [
+        {
+          "sequence": 1,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `tasks` (\n\t`id` int AUTO_INCREMENT PRIMARY KEY,\n\t`title` varchar(255) NOT NULL,\n\t`done` boolean NOT NULL DEFAULT false,\n\t`dueAt` datetime(3) NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        },
+        {
+          "sequence": 2,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `tasks` (\n\t`id` int AUTO_INCREMENT PRIMARY KEY,\n\t`title` varchar(255) NOT NULL,\n\t`done` boolean NOT NULL DEFAULT false,\n\t`dueAt` datetime(3) NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 2841
+        },
+        {
+          "sequence": 3,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `tasks` (`id`, `title`, `done`, `dueAt`) values (default, ?, ?, ?), (default, ?, default, ?), (default, ?, default, ?)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "Write the schema"
+            },
+            {
+              "type": "primitive",
+              "value": true
+            },
+            {
+              "type": "primitive",
+              "value": "2026-10-01 09:00:00.000"
+            },
+            {
+              "type": "primitive",
+              "value": "Seed the database"
+            },
+            {
+              "type": "primitive",
+              "value": "2026-10-02 09:00:00.000"
+            },
+            {
+              "type": "primitive",
+              "value": "Ship it"
+            },
+            {
+              "type": "primitive",
+              "value": "2026-10-03 09:00:00.000"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "seed.ts",
+          "line": 5,
+          "durationMs": 6
+        },
+        {
+          "sequence": 4,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "update `tasks` set `done` = ? where `tasks`.`title` = ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": true
+            },
+            {
+              "type": "primitive",
+              "value": "Ship it"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 8,
+          "durationMs": 5
+        },
+        {
+          "sequence": 5,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `id`, `title`, `done`, `dueAt` from `tasks` where `tasks`.`title` = ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "Ship it"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 9,
+          "durationMs": 7
+        },
+        {
+          "sequence": 6,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `id`, `title`, `done`, `dueAt` from `tasks` where `tasks`.`done` = ? order by `tasks`.`dueAt` asc",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": false
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 14,
+          "durationMs": 3
+        }
+      ],
+      "logs": [],
+      "value": {
+        "type": "undefined"
+      },
+      "displays": [
+        {
+          "label": "Updated task",
+          "values": [
+            {
+              "type": "object",
+              "value": {
+                "id": {
+                  "type": "primitive",
+                  "value": 3
+                },
+                "title": {
+                  "type": "primitive",
+                  "value": "Ship it"
+                },
+                "done": {
+                  "type": "primitive",
+                  "value": true
+                },
+                "dueAt": {
+                  "type": "date",
+                  "value": "2026-10-03T09:00:00.000Z"
+                }
+              }
+            }
+          ],
+          "source": "query.ts",
+          "line": 11
+        },
+        {
+          "label": "Open tasks",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 2
+                    },
+                    "title": {
+                      "type": "primitive",
+                      "value": "Seed the database"
+                    },
+                    "done": {
+                      "type": "primitive",
+                      "value": false
+                    },
+                    "dueAt": {
+                      "type": "date",
+                      "value": "2026-10-02T09:00:00.000Z"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 16
+        }
+      ],
+      "events": [
+        {
+          "type": "sql",
+          "sequence": 1,
+          "payload": {
+            "sequence": 1,
+            "phase": "bootstrap",
+            "origin": "kit",
+            "kind": "generated",
+            "sql": "CREATE TABLE `tasks` (\n\t`id` int AUTO_INCREMENT PRIMARY KEY,\n\t`title` varchar(255) NOT NULL,\n\t`done` boolean NOT NULL DEFAULT false,\n\t`dueAt` datetime(3) NOT NULL\n);\n",
+            "parameters": [],
+            "outcome": "succeeded"
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 2,
+          "payload": {
+            "sequence": 2,
+            "phase": "bootstrap",
+            "origin": "adapter",
+            "kind": "executed",
+            "sql": "CREATE TABLE `tasks` (\n\t`id` int AUTO_INCREMENT PRIMARY KEY,\n\t`title` varchar(255) NOT NULL,\n\t`done` boolean NOT NULL DEFAULT false,\n\t`dueAt` datetime(3) NOT NULL\n);\n",
+            "parameters": [],
+            "outcome": "succeeded",
+            "durationMs": 2841
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 3,
+          "payload": {
+            "sequence": 3,
+            "phase": "seed",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "insert into `tasks` (`id`, `title`, `done`, `dueAt`) values (default, ?, ?, ?), (default, ?, default, ?), (default, ?, default, ?)",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": "Write the schema"
+              },
+              {
+                "type": "primitive",
+                "value": true
+              },
+              {
+                "type": "primitive",
+                "value": "2026-10-01 09:00:00.000"
+              },
+              {
+                "type": "primitive",
+                "value": "Seed the database"
+              },
+              {
+                "type": "primitive",
+                "value": "2026-10-02 09:00:00.000"
+              },
+              {
+                "type": "primitive",
+                "value": "Ship it"
+              },
+              {
+                "type": "primitive",
+                "value": "2026-10-03 09:00:00.000"
+              }
+            ],
+            "outcome": "succeeded",
+            "source": "seed.ts",
+            "line": 5,
+            "durationMs": 6
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 4,
+          "payload": {
+            "sequence": 4,
+            "phase": "run",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "update `tasks` set `done` = ? where `tasks`.`title` = ?",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": true
+              },
+              {
+                "type": "primitive",
+                "value": "Ship it"
+              }
+            ],
+            "outcome": "succeeded",
+            "source": "query.ts",
+            "line": 8,
+            "durationMs": 5
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 5,
+          "payload": {
+            "sequence": 5,
+            "phase": "run",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "select `id`, `title`, `done`, `dueAt` from `tasks` where `tasks`.`title` = ?",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": "Ship it"
+              }
+            ],
+            "outcome": "succeeded",
+            "source": "query.ts",
+            "line": 9,
+            "durationMs": 7
+          }
+        },
+        {
+          "type": "display",
+          "sequence": 6,
+          "payload": {
+            "label": "Updated task",
+            "values": [
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 3
+                  },
+                  "title": {
+                    "type": "primitive",
+                    "value": "Ship it"
+                  },
+                  "done": {
+                    "type": "primitive",
+                    "value": true
+                  },
+                  "dueAt": {
+                    "type": "date",
+                    "value": "2026-10-03T09:00:00.000Z"
+                  }
+                }
+              }
+            ],
+            "source": "query.ts",
+            "line": 11
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 7,
+          "payload": {
+            "sequence": 6,
+            "phase": "run",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "select `id`, `title`, `done`, `dueAt` from `tasks` where `tasks`.`done` = ? order by `tasks`.`dueAt` asc",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": false
+              }
+            ],
+            "outcome": "succeeded",
+            "source": "query.ts",
+            "line": 14,
+            "durationMs": 3
+          }
+        },
+        {
+          "type": "display",
+          "sequence": 8,
+          "payload": {
+            "label": "Open tasks",
+            "values": [
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "object",
+                    "value": {
+                      "id": {
+                        "type": "primitive",
+                        "value": 2
+                      },
+                      "title": {
+                        "type": "primitive",
+                        "value": "Seed the database"
+                      },
+                      "done": {
+                        "type": "primitive",
+                        "value": false
+                      },
+                      "dueAt": {
+                        "type": "date",
+                        "value": "2026-10-02T09:00:00.000Z"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "source": "query.ts",
+            "line": 16
+          }
+        }
+      ],
+      "cleanupErrors": [],
+      "cleanup": {
+        "guest": {
+          "mode": "graceful"
+        },
+        "database": {
+          "mode": "graceful"
+        }
+      },
+      "timings": {
+        "total": 4568,
+        "validate": 0.06499999761581421,
+        "resolve": 0.005000025033950806,
+        "load_artifacts": 478.669999986887,
+        "compile": 180.10499998927116,
+        "evaluate_schema": 39.064999997615814,
+        "generate_bootstrap": 3.2750000059604645,
+        "apply_bootstrap": 2842.2150000035763,
+        "seed": 7.805000007152557,
+        "run": 52.060000002384186,
+        "inspect": 22.49500000476837,
+        "plan": 0.07999998331069946,
+        "cleanup": 848.955000013113
+      },
+      "ok": true,
+      "outcome": "succeeded"
+    },
+    {
+      "version": 1,
+      "target": {
+        "dialect": "postgresql"
+      },
+      "tuple": {
+        "id": "postgresql-pglite__orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+        "target": {
+          "dialect": "postgresql"
+        },
+        "ormVersion": "1.0.0-rc.6",
+        "kitVersion": "1.0.0-rc.6"
+      },
+      "random": {
+        "effectiveSeed": 3993916493,
+        "source": "generated",
+        "derivation": "crypto-u32-v1",
+        "generator": "mulberry32-v1"
+      },
+      "phases": [
+        {
+          "phase": "validate",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:17.383Z",
+          "durationMs": 0.05500000715255737
+        },
+        {
+          "phase": "resolve",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:17.383Z",
+          "durationMs": 0.009999990463256836
+        },
+        {
+          "phase": "load_artifacts",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:17.540Z",
+          "durationMs": 468.044999986887
+        },
+        {
+          "phase": "compile",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:17.461Z",
+          "durationMs": 78.88000002503395
+        },
+        {
+          "phase": "evaluate_schema",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:18.009Z",
+          "durationMs": 81.23999997973442
+        },
+        {
+          "phase": "generate_bootstrap",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:18.090Z",
+          "durationMs": 27.450000017881393
+        },
+        {
+          "phase": "apply_bootstrap",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:18.118Z",
+          "durationMs": 601.044999986887
+        },
+        {
+          "phase": "seed",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:18.719Z",
+          "durationMs": 10.825000017881393
+        },
+        {
+          "phase": "run",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:18.730Z",
+          "durationMs": 43.4549999833107
+        },
+        {
+          "phase": "inspect",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:18.773Z",
+          "durationMs": 72.37000000476837
+        },
+        {
+          "phase": "plan",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:18.846Z",
+          "durationMs": 0.06000000238418579
+        },
+        {
+          "phase": "cleanup",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:41:18.847Z",
+          "durationMs": 3.1350000202655792
+        }
+      ],
+      "diagnostics": [],
+      "sql": [
+        {
+          "sequence": 1,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE \"tasks\" (\n\t\"id\" serial PRIMARY KEY,\n\t\"title\" text NOT NULL,\n\t\"done\" boolean DEFAULT false NOT NULL,\n\t\"dueAt\" timestamp NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        },
+        {
+          "sequence": 2,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "BEGIN",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 0.999755859375,
+          "commandTags": ["BEGIN"]
+        },
+        {
+          "sequence": 3,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE \"tasks\" (\n\t\"id\" serial PRIMARY KEY,\n\t\"title\" text NOT NULL,\n\t\"done\" boolean DEFAULT false NOT NULL,\n\t\"dueAt\" timestamp NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 17,
+          "commandTags": ["CREATE"]
+        },
+        {
+          "sequence": 4,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "COMMIT",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 1.000244140625,
+          "commandTags": ["COMMIT"]
+        },
+        {
+          "sequence": 5,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into \"tasks\" (\"id\", \"title\", \"done\", \"dueAt\") values (default, $1, $2, $3), (default, $4, default, $5), (default, $6, default, $7)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "Write the schema"
+            },
+            {
+              "type": "primitive",
+              "value": "t"
+            },
+            {
+              "type": "primitive",
+              "value": "2026-10-01T09:00:00.000Z"
+            },
+            {
+              "type": "primitive",
+              "value": "Seed the database"
+            },
+            {
+              "type": "primitive",
+              "value": "2026-10-02T09:00:00.000Z"
+            },
+            {
+              "type": "primitive",
+              "value": "Ship it"
+            },
+            {
+              "type": "primitive",
+              "value": "2026-10-03T09:00:00.000Z"
+            }
+          ],
+          "outcome": "succeeded",
+          "durationMs": 5,
+          "rowCount": 3,
+          "commandTags": ["INSERT 0 3"]
+        },
+        {
+          "sequence": 6,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "update \"tasks\" set \"done\" = $1 where \"tasks\".\"title\" = $2",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "t"
+            },
+            {
+              "type": "primitive",
+              "value": "Ship it"
+            }
+          ],
+          "outcome": "succeeded",
+          "durationMs": 4,
+          "rowCount": 1,
+          "commandTags": ["UPDATE 1"]
+        },
+        {
+          "sequence": 7,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select \"id\", \"title\", \"done\", \"dueAt\" from \"tasks\" where \"tasks\".\"title\" = $1",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "Ship it"
+            }
+          ],
+          "outcome": "succeeded",
+          "durationMs": 1.000244140625,
+          "rowCount": 1,
+          "commandTags": ["SELECT 1"]
+        },
+        {
+          "sequence": 8,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select \"id\", \"title\", \"done\", \"dueAt\" from \"tasks\" where \"tasks\".\"done\" = $1 order by \"tasks\".\"dueAt\" asc",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "f"
+            }
+          ],
+          "outcome": "succeeded",
+          "durationMs": 2,
+          "rowCount": 1,
+          "commandTags": ["SELECT 1"]
+        }
+      ],
+      "logs": [],
+      "value": {
+        "type": "undefined"
+      },
+      "displays": [
+        {
+          "label": "Updated task",
+          "values": [
+            {
+              "type": "object",
+              "value": {
+                "id": {
+                  "type": "primitive",
+                  "value": 3
+                },
+                "title": {
+                  "type": "primitive",
+                  "value": "Ship it"
+                },
+                "done": {
+                  "type": "primitive",
+                  "value": true
+                },
+                "dueAt": {
+                  "type": "date",
+                  "value": "2026-10-03T09:00:00.000Z"
+                }
+              }
+            }
+          ],
+          "source": "query.ts",
+          "line": 11
+        },
+        {
+          "label": "Open tasks",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 2
+                    },
+                    "title": {
+                      "type": "primitive",
+                      "value": "Seed the database"
+                    },
+                    "done": {
+                      "type": "primitive",
+                      "value": false
+                    },
+                    "dueAt": {
+                      "type": "date",
+                      "value": "2026-10-02T09:00:00.000Z"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 16
+        }
+      ],
+      "events": [
+        {
+          "type": "sql",
+          "sequence": 1,
+          "payload": {
+            "sequence": 1,
+            "phase": "bootstrap",
+            "origin": "kit",
+            "kind": "generated",
+            "sql": "CREATE TABLE \"tasks\" (\n\t\"id\" serial PRIMARY KEY,\n\t\"title\" text NOT NULL,\n\t\"done\" boolean DEFAULT false NOT NULL,\n\t\"dueAt\" timestamp NOT NULL\n);\n",
+            "parameters": [],
+            "outcome": "succeeded"
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 2,
+          "payload": {
+            "sequence": 2,
+            "phase": "bootstrap",
+            "origin": "adapter",
+            "kind": "executed",
+            "sql": "BEGIN",
+            "parameters": [],
+            "outcome": "succeeded",
+            "durationMs": 0.999755859375,
+            "commandTags": ["BEGIN"]
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 3,
+          "payload": {
+            "sequence": 3,
+            "phase": "bootstrap",
+            "origin": "adapter",
+            "kind": "executed",
+            "sql": "CREATE TABLE \"tasks\" (\n\t\"id\" serial PRIMARY KEY,\n\t\"title\" text NOT NULL,\n\t\"done\" boolean DEFAULT false NOT NULL,\n\t\"dueAt\" timestamp NOT NULL\n);\n",
+            "parameters": [],
+            "outcome": "succeeded",
+            "durationMs": 17,
+            "commandTags": ["CREATE"]
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 4,
+          "payload": {
+            "sequence": 4,
+            "phase": "bootstrap",
+            "origin": "adapter",
+            "kind": "executed",
+            "sql": "COMMIT",
+            "parameters": [],
+            "outcome": "succeeded",
+            "durationMs": 1.000244140625,
+            "commandTags": ["COMMIT"]
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 5,
+          "payload": {
+            "sequence": 5,
+            "phase": "seed",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "insert into \"tasks\" (\"id\", \"title\", \"done\", \"dueAt\") values (default, $1, $2, $3), (default, $4, default, $5), (default, $6, default, $7)",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": "Write the schema"
+              },
+              {
+                "type": "primitive",
+                "value": "t"
+              },
+              {
+                "type": "primitive",
+                "value": "2026-10-01T09:00:00.000Z"
+              },
+              {
+                "type": "primitive",
+                "value": "Seed the database"
+              },
+              {
+                "type": "primitive",
+                "value": "2026-10-02T09:00:00.000Z"
+              },
+              {
+                "type": "primitive",
+                "value": "Ship it"
+              },
+              {
+                "type": "primitive",
+                "value": "2026-10-03T09:00:00.000Z"
+              }
+            ],
+            "outcome": "succeeded",
+            "durationMs": 5,
+            "rowCount": 3,
+            "commandTags": ["INSERT 0 3"]
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 6,
+          "payload": {
+            "sequence": 6,
+            "phase": "run",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "update \"tasks\" set \"done\" = $1 where \"tasks\".\"title\" = $2",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": "t"
+              },
+              {
+                "type": "primitive",
+                "value": "Ship it"
+              }
+            ],
+            "outcome": "succeeded",
+            "durationMs": 4,
+            "rowCount": 1,
+            "commandTags": ["UPDATE 1"]
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 7,
+          "payload": {
+            "sequence": 7,
+            "phase": "run",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "select \"id\", \"title\", \"done\", \"dueAt\" from \"tasks\" where \"tasks\".\"title\" = $1",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": "Ship it"
+              }
+            ],
+            "outcome": "succeeded",
+            "durationMs": 1.000244140625,
+            "rowCount": 1,
+            "commandTags": ["SELECT 1"]
+          }
+        },
+        {
+          "type": "display",
+          "sequence": 8,
+          "payload": {
+            "label": "Updated task",
+            "values": [
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 3
+                  },
+                  "title": {
+                    "type": "primitive",
+                    "value": "Ship it"
+                  },
+                  "done": {
+                    "type": "primitive",
+                    "value": true
+                  },
+                  "dueAt": {
+                    "type": "date",
+                    "value": "2026-10-03T09:00:00.000Z"
+                  }
+                }
+              }
+            ],
+            "source": "query.ts",
+            "line": 11
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 9,
+          "payload": {
+            "sequence": 8,
+            "phase": "run",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "select \"id\", \"title\", \"done\", \"dueAt\" from \"tasks\" where \"tasks\".\"done\" = $1 order by \"tasks\".\"dueAt\" asc",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": "f"
+              }
+            ],
+            "outcome": "succeeded",
+            "durationMs": 2,
+            "rowCount": 1,
+            "commandTags": ["SELECT 1"]
+          }
+        },
+        {
+          "type": "display",
+          "sequence": 10,
+          "payload": {
+            "label": "Open tasks",
+            "values": [
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "object",
+                    "value": {
+                      "id": {
+                        "type": "primitive",
+                        "value": 2
+                      },
+                      "title": {
+                        "type": "primitive",
+                        "value": "Seed the database"
+                      },
+                      "done": {
+                        "type": "primitive",
+                        "value": false
+                      },
+                      "dueAt": {
+                        "type": "date",
+                        "value": "2026-10-02T09:00:00.000Z"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "source": "query.ts",
+            "line": 16
+          }
+        }
+      ],
+      "cleanupErrors": [],
+      "cleanup": {
+        "guest": {
+          "mode": "graceful"
+        },
+        "database": {
+          "mode": "graceful"
+        }
+      },
+      "timings": {
+        "total": 1469,
+        "validate": 0.05500000715255737,
+        "resolve": 0.009999990463256836,
+        "load_artifacts": 468.044999986887,
+        "compile": 78.88000002503395,
+        "evaluate_schema": 81.23999997973442,
+        "generate_bootstrap": 27.450000017881393,
+        "apply_bootstrap": 601.044999986887,
+        "seed": 10.825000017881393,
+        "run": 43.4549999833107,
+        "inspect": 72.37000000476837,
+        "plan": 0.06000000238418579,
+        "cleanup": 3.1350000202655792
+      },
+      "ok": true,
+      "outcome": "succeeded"
+    }
+  ],
+  "guests": [
+    {
+      "imageId": "orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "lockDigest": "sha256-99db00a50a41f930b3da5212c21e22923dcad3047c6048a580ab8dae33439ed5"
+    },
+    {
+      "imageId": "orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "lockDigest": "sha256-99db00a50a41f930b3da5212c21e22923dcad3047c6048a580ab8dae33439ed5"
+    }
+  ]
+}

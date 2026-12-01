@@ -1,0 +1,470 @@
+{
+  "recordingVersion": 1,
+  "snapshotDigest": "7d1211549349b5fb87dbff34ea8a3ee003e703c0fd78377a3aa601db6cc3d91a",
+  "recordedAt": "2026-12-01T08:41:18.439Z",
+  "result": {
+    "version": 1,
+    "target": {
+      "dialect": "mysql"
+    },
+    "tuple": {
+      "id": "mysql-wasm__orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "target": {
+        "dialect": "mysql"
+      },
+      "ormVersion": "1.0.0-rc.6",
+      "kitVersion": "1.0.0-rc.6"
+    },
+    "random": {
+      "effectiveSeed": 3145759421,
+      "source": "generated",
+      "derivation": "crypto-u32-v1",
+      "generator": "mulberry32-v1"
+    },
+    "phases": [
+      {
+        "phase": "validate",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:13.699Z",
+        "durationMs": 0.050000011920928955
+      },
+      {
+        "phase": "resolve",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:13.699Z",
+        "durationMs": 0.004999995231628418
+      },
+      {
+        "phase": "load_artifacts",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:14.016Z",
+        "durationMs": 488.4650000035763
+      },
+      {
+        "phase": "compile",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:13.807Z",
+        "durationMs": 208.03499999642372
+      },
+      {
+        "phase": "evaluate_schema",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:14.504Z",
+        "durationMs": 39.00999999046326
+      },
+      {
+        "phase": "generate_bootstrap",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:14.544Z",
+        "durationMs": 3.0049999952316284
+      },
+      {
+        "phase": "apply_bootstrap",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:14.547Z",
+        "durationMs": 2439.8299999833107
+      },
+      {
+        "phase": "seed",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:16.987Z",
+        "durationMs": 0.17000001668930054
+      },
+      {
+        "phase": "run",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:16.987Z",
+        "durationMs": 77.9200000166893
+      },
+      {
+        "phase": "inspect",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:17.065Z",
+        "durationMs": 25.71500000357628
+      },
+      {
+        "phase": "plan",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:17.091Z",
+        "durationMs": 0.15000000596046448
+      },
+      {
+        "phase": "cleanup",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:17.092Z",
+        "durationMs": 828.0949999988079
+      }
+    ],
+    "diagnostics": [],
+    "sql": [
+      {
+        "sequence": 1,
+        "phase": "bootstrap",
+        "origin": "kit",
+        "kind": "generated",
+        "sql": "CREATE TABLE `users` (\n\t`id` int AUTO_INCREMENT PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`email` varchar(255) NOT NULL,\n\t`age` int,\n\tCONSTRAINT `email_unique` UNIQUE INDEX(`email`)\n);\n",
+        "parameters": [],
+        "outcome": "succeeded"
+      },
+      {
+        "sequence": 2,
+        "phase": "bootstrap",
+        "origin": "adapter",
+        "kind": "executed",
+        "sql": "CREATE TABLE `users` (\n\t`id` int AUTO_INCREMENT PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`email` varchar(255) NOT NULL,\n\t`age` int,\n\tCONSTRAINT `email_unique` UNIQUE INDEX(`email`)\n);\n",
+        "parameters": [],
+        "outcome": "succeeded",
+        "durationMs": 2438.999755859375
+      },
+      {
+        "sequence": 3,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "insert into `users` (`id`, `name`, `email`, `age`) values (default, ?, ?, ?)",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": "Ada"
+          },
+          {
+            "type": "primitive",
+            "value": "ada@example.com"
+          },
+          {
+            "type": "primitive",
+            "value": 36
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 41,
+        "durationMs": 7
+      },
+      {
+        "sequence": 4,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "select `id`, `name`, `email`, `age` from `users`",
+        "parameters": [],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 43,
+        "durationMs": 7
+      }
+    ],
+    "logs": [],
+    "value": {
+      "type": "undefined"
+    },
+    "displays": [
+      {
+        "label": "Validation",
+        "values": [
+          {
+            "type": "array",
+            "value": [
+              {
+                "type": "object",
+                "value": {
+                  "email": {
+                    "type": "primitive",
+                    "value": "ada@example.com"
+                  },
+                  "valid": {
+                    "type": "primitive",
+                    "value": true
+                  },
+                  "problems": {
+                    "type": "primitive",
+                    "value": ""
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "email": {
+                    "type": "primitive",
+                    "value": "grace@example.com"
+                  },
+                  "valid": {
+                    "type": "primitive",
+                    "value": false
+                  },
+                  "problems": {
+                    "type": "primitive",
+                    "value": "name: Too small: expected string to have >=1 characters"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "email": {
+                    "type": "primitive",
+                    "value": "not-an-email"
+                  },
+                  "valid": {
+                    "type": "primitive",
+                    "value": false
+                  },
+                  "problems": {
+                    "type": "primitive",
+                    "value": "email: Invalid email address; age: Too big: expected number to be <=150"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": "query.ts",
+        "line": 36
+      },
+      {
+        "label": "Inserted users",
+        "values": [
+          {
+            "type": "array",
+            "value": [
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 1
+                  },
+                  "name": {
+                    "type": "primitive",
+                    "value": "Ada"
+                  },
+                  "email": {
+                    "type": "primitive",
+                    "value": "ada@example.com"
+                  },
+                  "age": {
+                    "type": "primitive",
+                    "value": 36
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": "query.ts",
+        "line": 43
+      }
+    ],
+    "events": [
+      {
+        "type": "sql",
+        "sequence": 1,
+        "payload": {
+          "sequence": 1,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `users` (\n\t`id` int AUTO_INCREMENT PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`email` varchar(255) NOT NULL,\n\t`age` int,\n\tCONSTRAINT `email_unique` UNIQUE INDEX(`email`)\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 2,
+        "payload": {
+          "sequence": 2,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `users` (\n\t`id` int AUTO_INCREMENT PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`email` varchar(255) NOT NULL,\n\t`age` int,\n\tCONSTRAINT `email_unique` UNIQUE INDEX(`email`)\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 2438.999755859375
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 3,
+        "payload": {
+          "label": "Validation",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "email": {
+                      "type": "primitive",
+                      "value": "ada@example.com"
+                    },
+                    "valid": {
+                      "type": "primitive",
+                      "value": true
+                    },
+                    "problems": {
+                      "type": "primitive",
+                      "value": ""
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "email": {
+                      "type": "primitive",
+                      "value": "grace@example.com"
+                    },
+                    "valid": {
+                      "type": "primitive",
+                      "value": false
+                    },
+                    "problems": {
+                      "type": "primitive",
+                      "value": "name: Too small: expected string to have >=1 characters"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "email": {
+                      "type": "primitive",
+                      "value": "not-an-email"
+                    },
+                    "valid": {
+                      "type": "primitive",
+                      "value": false
+                    },
+                    "problems": {
+                      "type": "primitive",
+                      "value": "email: Invalid email address; age: Too big: expected number to be <=150"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 36
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 4,
+        "payload": {
+          "sequence": 3,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `users` (`id`, `name`, `email`, `age`) values (default, ?, ?, ?)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "Ada"
+            },
+            {
+              "type": "primitive",
+              "value": "ada@example.com"
+            },
+            {
+              "type": "primitive",
+              "value": 36
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 41,
+          "durationMs": 7
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 5,
+        "payload": {
+          "sequence": 4,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `id`, `name`, `email`, `age` from `users`",
+          "parameters": [],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 43,
+          "durationMs": 7
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 6,
+        "payload": {
+          "label": "Inserted users",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 1
+                    },
+                    "name": {
+                      "type": "primitive",
+                      "value": "Ada"
+                    },
+                    "email": {
+                      "type": "primitive",
+                      "value": "ada@example.com"
+                    },
+                    "age": {
+                      "type": "primitive",
+                      "value": 36
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 43
+        }
+      }
+    ],
+    "cleanupErrors": [],
+    "cleanup": {
+      "guest": {
+        "mode": "graceful"
+      },
+      "database": {
+        "mode": "graceful"
+      }
+    },
+    "timings": {
+      "total": 4223,
+      "validate": 0.050000011920928955,
+      "resolve": 0.004999995231628418,
+      "load_artifacts": 488.4650000035763,
+      "compile": 208.03499999642372,
+      "evaluate_schema": 39.00999999046326,
+      "generate_bootstrap": 3.0049999952316284,
+      "apply_bootstrap": 2439.8299999833107,
+      "seed": 0.17000001668930054,
+      "run": 77.9200000166893,
+      "inspect": 25.71500000357628,
+      "plan": 0.15000000596046448,
+      "cleanup": 828.0949999988079
+    },
+    "ok": true,
+    "outcome": "succeeded"
+  },
+  "guests": [
+    {
+      "imageId": "orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "lockDigest": "sha256-99db00a50a41f930b3da5212c21e22923dcad3047c6048a580ab8dae33439ed5"
+    }
+  ]
+}

@@ -100,7 +100,7 @@ describe("database worker", () => {
   it("should refuse an unsupported dialect and a second init as startup errors", async () => {
     const { scope } = await startWorker();
 
-    scope.send({ kind: "init", dialect: "mysql" });
+    scope.send({ kind: "init", dialect: "mariadb" });
     scope.send({ kind: "init", dialect: "postgresql" });
     scope.send({ kind: "init", dialect: "postgresql" });
     await vi.waitFor(() => expect(scope.posted).toContainEqual({ kind: "ready" }));

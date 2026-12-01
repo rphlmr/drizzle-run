@@ -133,6 +133,7 @@ export function findGuide(slug: string): GuideManifest | undefined {
 export const FIRST_RUN_GUIDES: Readonly<Record<RunManifestTarget["dialect"], string>> = {
   postgresql: "first-run",
   sqlite: "first-run-sqlite",
+  mysql: "first-run-mysql",
 };
 
 /** Set once a first-run guide ended or was left; the starters then create a plain project. */

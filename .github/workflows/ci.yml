@@ -101,3 +101,10 @@ jobs:
       - uses: ./.github/actions/setup
       - uses: ./.github/actions/playwright-browser
       - run: pnpm check:guides --shard=${{ matrix.shard }}/5
+      - if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: guide-replay-results-${{ matrix.shard }}
+          path: test-results
+          if-no-files-found: ignore
+          retention-days: 7

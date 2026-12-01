@@ -23,12 +23,12 @@ import { selectPlannableStatements, type PlannableStatement } from "./statements
 const DIALECT_ADAPTERS = {
   postgresql: createPostgresAdapter,
   sqlite: createSqliteAdapter,
-} as const satisfies Record<Dialect, (database: PlanningDatabase) => DialectAdapter>;
+} as const satisfies Record<Exclude<Dialect, "mysql">, (database: PlanningDatabase) => DialectAdapter>;
 
 /** What the planning phase needs from a finished run */
 export interface PlanQueriesInput {
   database: PlanningDatabase;
-  dialect: Dialect;
+  dialect: keyof typeof DIALECT_ADAPTERS;
   settings: QueryPlansSettings;
   /** The run's SQL events; only successful run-phase statements are planned. */
   events: readonly Pick<

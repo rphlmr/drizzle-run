@@ -849,7 +849,7 @@ describe("split and merge", () => {
     expect(getSplitIssues({ sides: [{}, { target: { dialect: "sqlite" } }], files: ["query.ts"] })).toContainEqual(
       expect.objectContaining({ path: ["steps", 0, "split"], code: "INVALID_VALUE" }),
     );
-    expect(getSplitIssues({ sides: [{}, { target: { dialect: "mysql" } }], files: ["schema.ts"] })).toContainEqual(
+    expect(getSplitIssues({ sides: [{}, { target: { dialect: "mariadb" } }], files: ["schema.ts"] })).toContainEqual(
       expect.objectContaining({ path: ["steps", 0, "split", "sides", 1, "target"], code: "INVALID_VALUE" }),
     );
   });

@@ -53,7 +53,7 @@ export const CommunityQuerySchema = z.pipe(
       "",
     ),
     topic: z._default(z.enum(communityTopics, { error: "This topic does not exist." }), "playground"),
-    db: z.optional(z.enum(["", "postgresql", "sqlite"], { error: "Filter by postgresql or sqlite." })),
+    db: z.optional(z.enum(["", "postgresql", "sqlite", "mysql"], { error: "Filter by postgresql, sqlite or mysql." })),
     sort: z._default(z.enum(["newest", "oldest"], { error: "Sort by newest or oldest." }), "newest"),
     limit: z.optional(
       z.pipe(

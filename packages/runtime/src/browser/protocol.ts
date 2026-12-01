@@ -530,13 +530,21 @@ const PostgresSchemaDescriptionSchema = exactRecord("Invalid PostgreSQL schema d
 const DatabaseDescriptionSchema = z.pipe(
   z.pipe(
     plainRecord("Invalid database description"),
-    z.looseObject({ dialect: z.enum(["postgresql", "sqlite"], { error: "Invalid database dialect" }) }),
+    z.looseObject({ dialect: z.enum(["postgresql", "sqlite", "mysql"], { error: "Invalid database dialect" }) }),
   ),
   z.discriminatedUnion("dialect", [
     z.strictObject(
       {
         dialect: z.literal("sqlite"),
         tables: z.array(SqliteTableSchema, { error: invalidTablesOrViews }),
+        views: z.array(DatabaseViewSchema, { error: invalidTablesOrViews }),
+      },
+      { error: toUnexpectedFieldMessage },
+    ),
+    z.strictObject(
+      {
+        dialect: z.literal("mysql"),
+        tables: z.array(DatabaseTableSchema, { error: invalidTablesOrViews }),
         views: z.array(DatabaseViewSchema, { error: invalidTablesOrViews }),
       },
       { error: toUnexpectedFieldMessage },

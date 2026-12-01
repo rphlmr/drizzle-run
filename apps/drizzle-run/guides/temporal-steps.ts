@@ -1,4 +1,4 @@
-import type { Dialect } from "@drizzle-run/core/catalog";
+import { DIALECTS, type Dialect } from "@drizzle-run/core/catalog";
 import { defineGuideManifest } from "@drizzle-run/core/guide";
 import { defineRunManifest } from "@drizzle-run/core/manifest";
 
@@ -12,12 +12,14 @@ const decodedQuery =
 export function createTemporalGuide({ id, exampleId, dialect }: { id: string; exampleId: string; dialect: Dialect }) {
   const slug = `temporal-custom-type-${dialect}`;
   const other = dialect === "postgresql" ? "sqlite" : "postgresql";
-  const database = dialect === "postgresql" ? "PostgreSQL" : "SQLite";
+  const database = DIALECTS[dialect].label;
   const complete = readExampleFiles(`temporal-bookings-${dialect}`, ["schema.ts", "seed.ts", "query.ts"]);
   const storage =
     dialect === "postgresql"
       ? "PostgreSQL uses its native `date` type. The custom column selects the rc.5 `date:string` codec so `fromDriver` receives text rather than a JavaScript Date."
-      : "SQLite uses text because it has no dedicated date storage class. The custom type writes canonical ISO dates. SQLite text alone does not validate calendar dates, so other writers must keep that contract too.";
+      : dialect === "mysql"
+        ? "MySQL stores the value in a native `date` column. The custom column selects the `date:string` codec so `fromDriver` receives ISO date text."
+        : "SQLite uses text because it has no dedicated date storage class. The custom type writes canonical ISO dates. SQLite text alone does not validate calendar dates, so other writers must keep that contract too.";
 
   return defineGuideManifest<DrizzleRunGuideMeta, DrizzleRunStepMeta>()({
     kind: "drizzle-run-guide",
@@ -74,7 +76,12 @@ export function createTemporalGuide({ id, exampleId, dialect }: { id: string; ex
         id: "03-query",
         label: "Typed queries",
         title: "Insert and filter with Temporal values",
-        body: "The query inserts a March booking using the result of `leapDay.add({ days: 1 })`, then filters with `gte(bookings.startsOn, leapDay)`. Drizzle binds the value through the column's encoder; the database still compares stored dates.\n\nPress **Run**. The filter returns the leap-day session and the March session. Hover over `bookings.$inferInsert` or the query results in the editor: required dates use PlainDate, and the nullable follow-up allows null. Strings and JavaScript Date objects are not the custom column's application input type.\n\nThis helper deliberately supports ISO-calendar dates with years 0001–9999. It rejects other calendars and years before writing, keeping SQLite's canonical text ordering and the stored representation consistent.",
+        body: "The query inserts a March booking using the result of `leapDay.add({ days: 1 })`, then filters with `gte(bookings.startsOn, leapDay)`. Drizzle binds the value through the column's encoder; the database still compares stored dates.\n\nPress **Run**. The filter returns the leap-day session and the March session. Hover over `bookings.$inferInsert` or the query results in the editor: required dates use PlainDate, and the nullable follow-up allows null. Strings and JavaScript Date objects are not the custom column's application input type.\n\nThis helper deliberately supports ISO-calendar dates with years 0001–9999. It rejects other calendars and years before writing, keeping SQLite's canonical text ordering and the stored representation consistent.".replace(
+          "SQLite's canonical text ordering and the stored representation",
+          dialect === "mysql"
+            ? "the stored representation"
+            : "SQLite's canonical text ordering and the stored representation",
+        ),
         edits: [{ file: "query.ts", write: complete["query.ts"] }],
         focus: { file: "query.ts", lines: [18, 28] },
         run: "required",

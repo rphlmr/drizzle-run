@@ -42,7 +42,7 @@ const expectedReleasePairs = {
 
 describe("runtime package catalog", () => {
   it("should retain only the admitted database targets and release pairs", () => {
-    expectTypeOf<DatabaseTargetId>().toEqualTypeOf<"postgresql-pglite" | "sqlite-wasm">();
+    expectTypeOf<DatabaseTargetId>().toEqualTypeOf<"postgresql-pglite" | "sqlite-wasm" | "mysql-wasm">();
     expectTypeOf<OrmVersion>().toEqualTypeOf<"0.45.4" | "1.0.0-rc.5" | "1.0.0-rc.6">();
     expectTypeOf<RuntimeOrmVersion>().toEqualTypeOf<"0.45.4" | "1.0.0-rc.5" | "1.0.0-rc.6">();
     expectTypeOf<KitVersion>().toEqualTypeOf<"0.31.11" | "1.0.0-rc.5" | "1.0.0-rc.6">();
@@ -56,6 +56,7 @@ describe("runtime package catalog", () => {
     expect(DATABASE_TARGETS).toEqual({
       "postgresql-pglite": { dialect: "postgresql" },
       "sqlite-wasm": { dialect: "sqlite" },
+      "mysql-wasm": { dialect: "mysql" },
     });
     expect(RELEASE_PAIRS).toEqual(expectedReleasePairs);
     expect(KIT_VERSIONS).toEqual(["0.31.11", "1.0.0-rc.5", "1.0.0-rc.6"]);
@@ -88,7 +89,7 @@ describe("runtime package catalog", () => {
 
 describe("dialects", () => {
   it("should list every dialect and point each at a database target of that dialect", () => {
-    expect(DIALECT_IDS).toEqual(["postgresql", "sqlite"]);
+    expect(DIALECT_IDS).toEqual(["postgresql", "sqlite", "mysql"]);
 
     for (const dialect of DIALECT_IDS) {
       expect(DATABASE_TARGETS[DIALECTS[dialect].targetId]).toEqual({ dialect });
@@ -97,6 +98,8 @@ describe("dialects", () => {
 
   it("should accept only a supported dialect id", () => {
     expect(DialectSchema.safeParse("sqlite").success).toBe(true);
-    expect(DialectSchema.safeParse("mysql").error?.issues[0]?.message).toBe('Expected "postgresql" or "sqlite".');
+    expect(DialectSchema.safeParse("mariadb").error?.issues[0]?.message).toBe(
+      'Expected "postgresql" or "sqlite" or "mysql".',
+    );
   });
 });

@@ -55,6 +55,7 @@ async function stageAsset({
   await writeFile(path, bytes);
   const contentTypes: Record<string, string> = {
     ".js": "application/javascript",
+    ".mjs": "application/javascript",
     ".json": "application/json",
     ".wasm": "application/wasm",
     ".gz": "application/gzip",

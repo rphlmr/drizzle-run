@@ -1,0 +1,1002 @@
+{
+  "recordingVersion": 1,
+  "snapshotDigest": "28bd6169a02660bbf193f13a38556eff1f7e766c7b09d5d71aba472a24c0e133",
+  "recordedAt": "2026-12-01T08:41:09.679Z",
+  "result": {
+    "version": 1,
+    "target": {
+      "dialect": "mysql"
+    },
+    "tuple": {
+      "id": "mysql-wasm__orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "target": {
+        "dialect": "mysql"
+      },
+      "ormVersion": "1.0.0-rc.6",
+      "kitVersion": "1.0.0-rc.6"
+    },
+    "random": {
+      "effectiveSeed": 3914469233,
+      "source": "generated",
+      "derivation": "crypto-u32-v1",
+      "generator": "mulberry32-v1"
+    },
+    "phases": [
+      {
+        "phase": "validate",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:05.858Z",
+        "durationMs": 0.03999999165534973
+      },
+      {
+        "phase": "resolve",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:05.858Z",
+        "durationMs": 0.010000020265579224
+      },
+      {
+        "phase": "load_artifacts",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:06.169Z",
+        "durationMs": 474.90000000596046
+      },
+      {
+        "phase": "compile",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:05.973Z",
+        "durationMs": 195.48999997973442
+      },
+      {
+        "phase": "evaluate_schema",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:06.644Z",
+        "durationMs": 35.62000000476837
+      },
+      {
+        "phase": "generate_bootstrap",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:06.680Z",
+        "durationMs": 2.334999978542328
+      },
+      {
+        "phase": "apply_bootstrap",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:06.683Z",
+        "durationMs": 1939.455000013113
+      },
+      {
+        "phase": "seed",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:08.622Z",
+        "durationMs": 6.370000004768372
+      },
+      {
+        "phase": "run",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:08.630Z",
+        "durationMs": 68.05500000715256
+      },
+      {
+        "phase": "inspect",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:08.697Z",
+        "durationMs": 20.479999989271164
+      },
+      {
+        "phase": "plan",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:08.718Z",
+        "durationMs": 0.08499997854232788
+      },
+      {
+        "phase": "cleanup",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:41:08.718Z",
+        "durationMs": 841.3549999892712
+      }
+    ],
+    "diagnostics": [],
+    "sql": [
+      {
+        "sequence": 1,
+        "phase": "bootstrap",
+        "origin": "kit",
+        "kind": "generated",
+        "sql": "CREATE TABLE `accounts` (\n\t`id` int AUTO_INCREMENT PRIMARY KEY,\n\t`owner` varchar(255) NOT NULL,\n\t`balance` int NOT NULL\n);\n",
+        "parameters": [],
+        "outcome": "succeeded"
+      },
+      {
+        "sequence": 2,
+        "phase": "bootstrap",
+        "origin": "adapter",
+        "kind": "executed",
+        "sql": "CREATE TABLE `accounts` (\n\t`id` int AUTO_INCREMENT PRIMARY KEY,\n\t`owner` varchar(255) NOT NULL,\n\t`balance` int NOT NULL\n);\n",
+        "parameters": [],
+        "outcome": "succeeded",
+        "durationMs": 1938
+      },
+      {
+        "sequence": 3,
+        "phase": "seed",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "insert into `accounts` (`id`, `owner`, `balance`) values (default, ?, ?), (default, ?, ?)",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": "Ada"
+          },
+          {
+            "type": "primitive",
+            "value": 100
+          },
+          {
+            "type": "primitive",
+            "value": "Grace"
+          },
+          {
+            "type": "primitive",
+            "value": 50
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "seed.ts",
+        "line": 5,
+        "durationMs": 5.999755859375
+      },
+      {
+        "sequence": 4,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "begin",
+        "parameters": [],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 7,
+        "durationMs": 2.000244140625
+      },
+      {
+        "sequence": 5,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "update `accounts` set `balance` = `accounts`.`balance` - 30 where `accounts`.`owner` = ?",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": "Ada"
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 8,
+        "durationMs": 4.999755859375
+      },
+      {
+        "sequence": 6,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "update `accounts` set `balance` = `accounts`.`balance` + 30 where `accounts`.`owner` = ?",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": "Grace"
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 12,
+        "durationMs": 2.000244140625
+      },
+      {
+        "sequence": 7,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "savepoint sp1",
+        "parameters": [],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 19,
+        "durationMs": 0.999755859375
+      },
+      {
+        "sequence": 8,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "update `accounts` set `balance` = ? where `accounts`.`owner` = ?",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 0
+          },
+          {
+            "type": "primitive",
+            "value": "Grace"
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 20,
+        "durationMs": 1
+      },
+      {
+        "sequence": 9,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "release savepoint sp1",
+        "parameters": [],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 20,
+        "durationMs": 2
+      },
+      {
+        "sequence": 10,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "commit",
+        "parameters": [],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 20,
+        "durationMs": 1
+      },
+      {
+        "sequence": 11,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "begin",
+        "parameters": [],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 29,
+        "durationMs": 1.000244140625
+      },
+      {
+        "sequence": 12,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "delete from `accounts`",
+        "parameters": [],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 30,
+        "durationMs": 1.999755859375
+      },
+      {
+        "sequence": 13,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "rollback",
+        "parameters": [],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 31,
+        "durationMs": 1.999755859375
+      },
+      {
+        "sequence": 14,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "begin",
+        "parameters": [],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 39,
+        "durationMs": 1.000244140625
+      },
+      {
+        "sequence": 15,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "update `accounts` set `balance` = `accounts`.`balance` - 100 where `accounts`.`owner` = ?",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": "Ada"
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 40,
+        "durationMs": 2
+      },
+      {
+        "sequence": 16,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "select `id`, `owner`, `balance` from `accounts` where `accounts`.`owner` = ?",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": "Ada"
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 44,
+        "durationMs": 7
+      },
+      {
+        "sequence": 17,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "rollback",
+        "parameters": [],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 45,
+        "durationMs": 1
+      },
+      {
+        "sequence": 18,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "select `id`, `owner`, `balance` from `accounts` order by `accounts`.`id` asc",
+        "parameters": [],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 51,
+        "durationMs": 0.999755859375
+      }
+    ],
+    "logs": [
+      {
+        "sequence": 1,
+        "phase": "run",
+        "level": "log",
+        "values": [
+          {
+            "type": "primitive",
+            "value": "Whole transaction rolled back"
+          }
+        ],
+        "source": "query.ts",
+        "line": 34
+      },
+      {
+        "sequence": 2,
+        "phase": "run",
+        "level": "log",
+        "values": [
+          {
+            "type": "primitive",
+            "value": "Overdraft refused"
+          }
+        ],
+        "source": "query.ts",
+        "line": 48
+      }
+    ],
+    "value": {
+      "type": "undefined"
+    },
+    "displays": [
+      {
+        "label": "Balances",
+        "values": [
+          {
+            "type": "array",
+            "value": [
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 1
+                  },
+                  "owner": {
+                    "type": "primitive",
+                    "value": "Ada"
+                  },
+                  "balance": {
+                    "type": "primitive",
+                    "value": 70
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 2
+                  },
+                  "owner": {
+                    "type": "primitive",
+                    "value": "Grace"
+                  },
+                  "balance": {
+                    "type": "primitive",
+                    "value": 0
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": "query.ts",
+        "line": 51
+      }
+    ],
+    "events": [
+      {
+        "type": "sql",
+        "sequence": 1,
+        "payload": {
+          "sequence": 1,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `accounts` (\n\t`id` int AUTO_INCREMENT PRIMARY KEY,\n\t`owner` varchar(255) NOT NULL,\n\t`balance` int NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 2,
+        "payload": {
+          "sequence": 2,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `accounts` (\n\t`id` int AUTO_INCREMENT PRIMARY KEY,\n\t`owner` varchar(255) NOT NULL,\n\t`balance` int NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 1938
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 3,
+        "payload": {
+          "sequence": 3,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `accounts` (`id`, `owner`, `balance`) values (default, ?, ?), (default, ?, ?)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "Ada"
+            },
+            {
+              "type": "primitive",
+              "value": 100
+            },
+            {
+              "type": "primitive",
+              "value": "Grace"
+            },
+            {
+              "type": "primitive",
+              "value": 50
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "seed.ts",
+          "line": 5,
+          "durationMs": 5.999755859375
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 4,
+        "payload": {
+          "sequence": 4,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "begin",
+          "parameters": [],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 7,
+          "durationMs": 2.000244140625
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 5,
+        "payload": {
+          "sequence": 5,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "update `accounts` set `balance` = `accounts`.`balance` - 30 where `accounts`.`owner` = ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "Ada"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 8,
+          "durationMs": 4.999755859375
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 6,
+        "payload": {
+          "sequence": 6,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "update `accounts` set `balance` = `accounts`.`balance` + 30 where `accounts`.`owner` = ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "Grace"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 12,
+          "durationMs": 2.000244140625
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 7,
+        "payload": {
+          "sequence": 7,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "savepoint sp1",
+          "parameters": [],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 19,
+          "durationMs": 0.999755859375
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 8,
+        "payload": {
+          "sequence": 8,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "update `accounts` set `balance` = ? where `accounts`.`owner` = ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 0
+            },
+            {
+              "type": "primitive",
+              "value": "Grace"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 20,
+          "durationMs": 1
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 9,
+        "payload": {
+          "sequence": 9,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "release savepoint sp1",
+          "parameters": [],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 20,
+          "durationMs": 2
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 10,
+        "payload": {
+          "sequence": 10,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "commit",
+          "parameters": [],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 20,
+          "durationMs": 1
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 11,
+        "payload": {
+          "sequence": 11,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "begin",
+          "parameters": [],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 29,
+          "durationMs": 1.000244140625
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 12,
+        "payload": {
+          "sequence": 12,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "delete from `accounts`",
+          "parameters": [],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 30,
+          "durationMs": 1.999755859375
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 13,
+        "payload": {
+          "sequence": 13,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "rollback",
+          "parameters": [],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 31,
+          "durationMs": 1.999755859375
+        }
+      },
+      {
+        "type": "log",
+        "sequence": 14,
+        "payload": {
+          "sequence": 1,
+          "phase": "run",
+          "level": "log",
+          "values": [
+            {
+              "type": "primitive",
+              "value": "Whole transaction rolled back"
+            }
+          ],
+          "source": "query.ts",
+          "line": 34
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 15,
+        "payload": {
+          "sequence": 14,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "begin",
+          "parameters": [],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 39,
+          "durationMs": 1.000244140625
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 16,
+        "payload": {
+          "sequence": 15,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "update `accounts` set `balance` = `accounts`.`balance` - 100 where `accounts`.`owner` = ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "Ada"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 40,
+          "durationMs": 2
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 17,
+        "payload": {
+          "sequence": 16,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `id`, `owner`, `balance` from `accounts` where `accounts`.`owner` = ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "Ada"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 44,
+          "durationMs": 7
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 18,
+        "payload": {
+          "sequence": 17,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "rollback",
+          "parameters": [],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 45,
+          "durationMs": 1
+        }
+      },
+      {
+        "type": "log",
+        "sequence": 19,
+        "payload": {
+          "sequence": 2,
+          "phase": "run",
+          "level": "log",
+          "values": [
+            {
+              "type": "primitive",
+              "value": "Overdraft refused"
+            }
+          ],
+          "source": "query.ts",
+          "line": 48
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 20,
+        "payload": {
+          "sequence": 18,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `id`, `owner`, `balance` from `accounts` order by `accounts`.`id` asc",
+          "parameters": [],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 51,
+          "durationMs": 0.999755859375
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 21,
+        "payload": {
+          "label": "Balances",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 1
+                    },
+                    "owner": {
+                      "type": "primitive",
+                      "value": "Ada"
+                    },
+                    "balance": {
+                      "type": "primitive",
+                      "value": 70
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 2
+                    },
+                    "owner": {
+                      "type": "primitive",
+                      "value": "Grace"
+                    },
+                    "balance": {
+                      "type": "primitive",
+                      "value": 0
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 51
+        }
+      }
+    ],
+    "cleanupErrors": [],
+    "cleanup": {
+      "guest": {
+        "mode": "graceful"
+      },
+      "database": {
+        "mode": "graceful"
+      }
+    },
+    "timings": {
+      "total": 3705,
+      "validate": 0.03999999165534973,
+      "resolve": 0.010000020265579224,
+      "load_artifacts": 474.90000000596046,
+      "compile": 195.48999997973442,
+      "evaluate_schema": 35.62000000476837,
+      "generate_bootstrap": 2.334999978542328,
+      "apply_bootstrap": 1939.455000013113,
+      "seed": 6.370000004768372,
+      "run": 68.05500000715256,
+      "inspect": 20.479999989271164,
+      "plan": 0.08499997854232788,
+      "cleanup": 841.3549999892712
+    },
+    "ok": true,
+    "outcome": "succeeded",
+    "transactions": [
+      {
+        "id": 1,
+        "phase": "run",
+        "outcome": "committed",
+        "writes": "kept",
+        "statements": [
+          {
+            "sequence": 4,
+            "role": "begin"
+          },
+          {
+            "sequence": 5,
+            "role": "write"
+          },
+          {
+            "sequence": 6,
+            "role": "write"
+          },
+          {
+            "sequence": 10,
+            "role": "commit"
+          }
+        ],
+        "durationMs": 17,
+        "source": "query.ts",
+        "line": 7
+      },
+      {
+        "id": 2,
+        "phase": "run",
+        "outcome": "committed",
+        "writes": "kept",
+        "statements": [
+          {
+            "sequence": 7,
+            "role": "savepoint"
+          },
+          {
+            "sequence": 8,
+            "role": "write"
+          },
+          {
+            "sequence": 9,
+            "role": "release"
+          }
+        ],
+        "durationMs": 4.999755859375,
+        "parent": 1,
+        "source": "query.ts",
+        "line": 19
+      },
+      {
+        "id": 3,
+        "phase": "run",
+        "outcome": "rolled_back",
+        "writes": "undone",
+        "statements": [
+          {
+            "sequence": 11,
+            "role": "begin"
+          },
+          {
+            "sequence": 12,
+            "role": "write"
+          },
+          {
+            "sequence": 13,
+            "role": "rollback"
+          }
+        ],
+        "durationMs": 4.999755859375,
+        "source": "query.ts",
+        "line": 29,
+        "reason": "rollback_call",
+        "error": {
+          "name": "TransactionRollbackError",
+          "message": "Rollback",
+          "source": "query.ts",
+          "line": 31
+        }
+      },
+      {
+        "id": 4,
+        "phase": "run",
+        "outcome": "rolled_back",
+        "writes": "undone",
+        "statements": [
+          {
+            "sequence": 14,
+            "role": "begin"
+          },
+          {
+            "sequence": 15,
+            "role": "write"
+          },
+          {
+            "sequence": 16,
+            "role": "read"
+          },
+          {
+            "sequence": 17,
+            "role": "rollback"
+          }
+        ],
+        "durationMs": 11.000244140625,
+        "source": "query.ts",
+        "line": 39,
+        "reason": "rollback_call",
+        "error": {
+          "name": "TransactionRollbackError",
+          "message": "Rollback",
+          "source": "query.ts",
+          "line": 45
+        }
+      }
+    ]
+  },
+  "guests": [
+    {
+      "imageId": "orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "lockDigest": "sha256-99db00a50a41f930b3da5212c21e22923dcad3047c6048a580ab8dae33439ed5"
+    }
+  ]
+}

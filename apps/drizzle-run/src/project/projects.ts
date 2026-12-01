@@ -264,7 +264,7 @@ function getStarterFiles(dialect: Dialect, guestFlavor: GuestFlavor): Record<str
     "seed.ts":
       'import { db } from "@drizzle-run/runtime/context";\nimport { users } from "./schema";\n\nawait db.insert(users).values([\n  { id: 1, name: "Ada" },\n  { id: 2, name: "Grace" },\n]);\n',
     "query.ts":
-      guestFlavor === "effect"
+      guestFlavor === "effect" && dialect !== "mysql"
         ? EFFECT_STARTER_QUERY[dialect]
         : 'import { db } from "@drizzle-run/runtime/context";\nimport { users } from "./schema";\n\nconst rows = await db.select().from(users);\nconsole.log("Found", rows.length, "users");\n$.display("Users", rows);\n',
   };

@@ -32,7 +32,7 @@ describe("target-qualified runtime tuples", () => {
   it("should admit three independently identified tuples per target", () => {
     expect(listSupportedTuples(postgres)).toHaveLength(3);
     expect(listSupportedTuples(sqlite)).toHaveLength(3);
-    expect(new Set(listSupportedTuples().map((tuple) => tuple.id)).size).toBe(6);
+    expect(listSupportedTuples({ dialect: "mysql" })).toHaveLength(3);
     expect(new Set(listSupportedTuples().map((tuple) => tuple.id))).toEqual(
       new Set([
         "postgresql-pglite__orm-0.45.4__kit-0.31.11",
@@ -40,6 +40,9 @@ describe("target-qualified runtime tuples", () => {
         "sqlite-wasm__orm-1.0.0-rc.6__kit-1.0.0-rc.6",
         "postgresql-pglite__orm-1.0.0-rc.5__kit-1.0.0-rc.5",
         "sqlite-wasm__orm-0.45.4__kit-0.31.11",
+        "mysql-wasm__orm-0.45.4__kit-0.31.11",
+        "mysql-wasm__orm-1.0.0-rc.5__kit-1.0.0-rc.5",
+        "mysql-wasm__orm-1.0.0-rc.6__kit-1.0.0-rc.6",
         "sqlite-wasm__orm-1.0.0-rc.5__kit-1.0.0-rc.5",
       ]),
     );
