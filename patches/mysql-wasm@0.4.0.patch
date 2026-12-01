@@ -12,3 +12,17 @@ diff --git a/dist/browser/mysqld.js b/dist/browser/mysqld.js
 -((v(),F)[h++>>>0]=1n,(v(),F)[h++>>>0]=l):((v(),F)[h++>>>0]=0n,(v(),Na)[h++>>>0]=l);a=ed(a,0,d,g,b);ld(e);return a};function Pc(a){if(k)return L(0,1,a);va=a;Cd||K>0||(Dd(),Module.onExit?.(a),ua=!0);fa(a,new pd(a))}function Ed(a){if(k)return L(1,0,a);--K;Cc(a)}var Cc=a=>{va=a;if(k)throw Ed(a),"unwind";if(!(Cd||K>0)){bd();H.Mc();M.Mc();for(var b of Object.values(Fd))clearTimeout(b.id);Dd();b=Tc();cd(0,0,0,1);Gd||Atomics.notify((v(),C),b>>>2);La=!0}Pc(a)},Gd=!Atomics.waitAsync||globalThis.navigator?.userAgent&&
 +((v(),F)[h++>>>0]=1n,(v(),F)[h++>>>0]=l):((v(),F)[h++>>>0]=0n,(v(),Na)[h++>>>0]=l);a=ed(a,0,d,g,b);ld(e);return a};function Pc(a){if(k)return L(0,1,a);va=a;Cd||K>0||(Dd(),Module.onExit?.(a),ua=!0);fa(a,new pd(a))}function Ed(a){if(k)return L(1,0,a);--K;Cc(a)}var Cc=a=>{va=a;if(k)throw Ed(a),"unwind";if(!(Cd||K>0)){bd();H.Mc();M.Mc();for(var b of Object.values(Fd))clearTimeout(b.id);Dd();b=Tc();cd(0,0,0,1);Gd||Atomics.notify((v(),C),b>>>2);La=!0}Pc(a)},Gd=useMessageWakeups || !Atomics.waitAsync||globalThis.navigator?.userAgent&&
  Number((navigator.userAgent.match(/Chrom(e|ium)\/([0-9]+)\./)||[])[2])<91,C,xd=[],Sc=[],Ad={};function Hd(){for(var a=24;a--;)yd();Pa.push(async()=>{var b=Id();wd("loading-workers");await b;vd("loading-workers")})}var Dd=()=>{for(var a of Object.values(Ad))qd(a);for(a of xd)qd(a);xd=[];Ad={}},Jd=a=>{var b=a.Rb;delete Ad[b];xd.push(a);a.Rb=0;f&&a.unref();Gd||Atomics.notify((v(),C),b>>>2);fd(b)};function Fa(){Sc.forEach(a=>a())}var zd=a=>new Promise(b=>{a.onmessage=g=>{var h=g.data;g=h.Mb;if(h.Qc&&
+diff --git a/src/browser.mjs b/src/browser.mjs
+--- a/src/browser.mjs
++++ b/src/browser.mjs
+@@ -54,7 +54,9 @@
+         send: (frame) => worker.call('query', frame),
+         dump: () => worker.call('dump'),
+         persist: () => worker.call('persist'),
+-        close: () => worker.call('close'),
++        // Connection.close drains queued work and terminates the worker in its finally block.
++        // A memory-only data directory can be discarded. Persistent stores still need server shutdown and sync.
++        close: () => dataDir === 'memory://' ? undefined : worker.call('close'),
+       }, worker.terminate);
+       try {
+         await db.exec('CREATE DATABASE IF NOT EXISTS test; USE test');
