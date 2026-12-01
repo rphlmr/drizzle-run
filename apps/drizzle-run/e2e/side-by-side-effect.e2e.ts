@@ -1,4 +1,3 @@
-import type { Dialect } from "@drizzle-run/core/catalog";
 import type { Locator, Page } from "@playwright/test";
 
 import { expect, test } from "./fixtures";
@@ -102,7 +101,7 @@ function recordGuestDownloads(page: Page): string[] {
 let storedCount = 0;
 
 /** Stores a side-by-side project with rc.5 on the first side and rc.5 with Effect on the second, and opens it. */
-async function openPlainVsEffect(page: Page, dialect: Dialect): Promise<void> {
+async function openPlainVsEffect(page: Page, dialect: keyof typeof SCHEMA): Promise<void> {
   const id = `00000000-0000-4000-9100-${String((storedCount += 1)).padStart(12, "0")}`;
   const now = new Date().toISOString();
   const record = {

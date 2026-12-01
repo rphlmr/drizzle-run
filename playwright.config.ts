@@ -22,6 +22,16 @@ const appOrigin = toLocalOrigin(ports.app);
 process.env.DRIZZLE_RUN_PORT = String(ports.app);
 process.env.DRIZZLE_RUN_FIXTURE_PORT = String(ports.fixture);
 
+// Every run builds first and starts on emptied local storage. Each browser context starts with an empty HTTP cache.
+export const webServer = {
+  command: "pnpm run build && node --experimental-strip-types apps/drizzle-run/scripts/serve-drizzle-run.ts --e2e",
+  url: appOrigin,
+  reuseExistingServer: false,
+  // The build takes about 35 s and the server about 15 s on a warm machine.
+  timeout: 240_000,
+  gracefulShutdown: { signal: "SIGTERM", timeout: 5_000 },
+} as const;
+
 export default defineConfig({
   testDir: "./apps/drizzle-run/e2e",
   testMatch: "**/*.e2e.ts",
@@ -57,15 +67,5 @@ export default defineConfig({
     },
     { name: "webkit", use: { browserName: "webkit", reducedMotion: "reduce" } },
   ],
-  // Every run builds first and starts on emptied local storage (serve-drizzle-run.ts --e2e), so a restarted run never
-  // tests an earlier build or sees the users, shares and assets an earlier run left. Each test's browser context
-  // starts with an empty HTTP cache and storage.
-  webServer: {
-    command: "pnpm run build && node --experimental-strip-types apps/drizzle-run/scripts/serve-drizzle-run.ts --e2e",
-    url: appOrigin,
-    reuseExistingServer: false,
-    // The build takes about 35 s and the server about 15 s on a warm machine.
-    timeout: 240_000,
-    gracefulShutdown: { signal: "SIGTERM", timeout: 5_000 },
-  },
+  webServer,
 });

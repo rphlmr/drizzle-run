@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 
 import type { RunResult } from "../../../../packages/core/src/contracts/index.ts";
-import type { Dialect } from "../../../../packages/core/src/releases/dialects.ts";
+import type { Dialect as ProjectDialect } from "../../../../packages/core/src/releases/dialects.ts";
 import type { GuestPackage } from "../../../../scripts/guests/guest-packages.ts";
 
-export type { Dialect };
+export type Dialect = Extract<ProjectDialect, "postgresql" | "sqlite">;
 
 /** The API families implemented by the committed acceptance fixtures. */
 export type HarnessPair = Pick<GuestPackage, "id" | "ormVersion" | "kitVersion"> & {

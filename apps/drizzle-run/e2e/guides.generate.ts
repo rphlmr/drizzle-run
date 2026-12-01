@@ -69,8 +69,8 @@ for (const { name, folder, manifest } of guides) {
       const sides: Record<string, Displays> = {};
 
       for (const [label, sideProject] of runs) {
-        const first = await runStoredProject(page, manifest.id, sideProject);
         const where = `${manifest.id}/${step.id}${label === undefined ? "" : ` (${label})`}`;
+        const first = await test.step(`Run ${where}`, () => runStoredProject(page, manifest.id, sideProject));
 
         expect(first.outcome, `${where}: the step must run without an error (${first.error?.message ?? ""}).`).toBe(
           "succeeded",
