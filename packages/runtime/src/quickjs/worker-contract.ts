@@ -37,6 +37,7 @@ export type ExecutionAssets = z.output<typeof ExecutionAssetsSchema>;
 export const WorkerRequestSchema = z.object({
   manifest: QuickjsManifestSchema,
   assets: ExecutionAssetsSchema,
+  mysqlModule: z.optional(z.instanceof(WebAssembly.Module)),
   template: z.optional(SnapshotSchema),
   mode: z.enum(["snapshot", "fresh"]),
   debug: z.boolean(),

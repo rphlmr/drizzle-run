@@ -17,16 +17,23 @@ export interface BrowserRuntimeOptions {
 
 /** Create a browser runtime over the packaged runtime assets. */
 export function createBrowserRuntime(options: BrowserRuntimeOptions = {}): BrowserRuntime {
+  function assetDirectory() {
+    const assetBaseUrl = options.assetBaseUrl ?? "/runtime-assets/";
+    const base = new URL(assetBaseUrl.endsWith("/") ? assetBaseUrl : `${assetBaseUrl}/`, globalThis.location?.href);
+    return new URL(quickjsAssetDirectory, base);
+  }
+
   return createQuickjsRuntime({
     preparation: options.preparation,
     checkCapabilities: checkRuntimeCapabilities,
+    async loadMysqlModule(signal) {
+      const response = await fetch(new URL("mysql-wasm/dist/mysqld.wasm", assetDirectory()), { signal });
+      if (!response.ok) throw new Error(`Cannot load MySQL WebAssembly: HTTP ${response.status}`);
+      return WebAssembly.compileStreaming(response);
+    },
     async createRunner(selection, signal) {
       const { createBrowserRunner } = await import("../quickjs/browser.ts");
-      const assetBaseUrl = options.assetBaseUrl ?? "/runtime-assets/";
-      const base = new URL(assetBaseUrl.endsWith("/") ? assetBaseUrl : `${assetBaseUrl}/`, globalThis.location?.href);
-      const baseUrl = new URL(quickjsAssetDirectory, base);
-
-      return createBrowserRunner({ baseUrl, selection, signal, verifyAsset: verifyQuickjsAsset });
+      return createBrowserRunner({ baseUrl: assetDirectory(), selection, signal, verifyAsset: verifyQuickjsAsset });
     },
   });
 }

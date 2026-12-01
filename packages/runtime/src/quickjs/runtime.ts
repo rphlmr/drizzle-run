@@ -25,6 +25,7 @@ import { declareType } from "../machines/declare-type.ts";
 import { parseQueryPlansSettings } from "../query-plans/sizes.ts";
 import { createCoordinatorMachine } from "./comparison.ts";
 import type { QuickjsRunner } from "./contract.ts";
+import type { WorkerRunOptions } from "./runner.ts";
 import { guestAssetPrefix, selectGuest, type GuestSelection } from "./selection.ts";
 
 interface RuntimeTask {
@@ -50,6 +51,7 @@ interface RuntimeContext {
 interface RuntimeDependencies {
   preparation?: RuntimePreparation;
   checkCapabilities(): Promise<RuntimeCapabilities>;
+  loadMysqlModule?(signal: AbortSignal): Promise<WebAssembly.Module>;
   createRunner(selection: GuestSelection, signal: AbortSignal): Promise<QuickjsRunner>;
 }
 
@@ -61,6 +63,18 @@ export const RUNTIME_ACTOR_IDS = {
   release: "runtimeRelease",
   dispose: "runtimeDispose",
 } as const;
+
+async function waitForMysqlModule(module: Promise<WebAssembly.Module>, signal: AbortSignal) {
+  signal.throwIfAborted();
+  const cancelled = Promise.withResolvers<never>();
+  const onAbort = () => cancelled.reject(signal.reason);
+  signal.addEventListener("abort", onAbort, { once: true });
+  try {
+    return await Promise.race([module, cancelled.promise]);
+  } finally {
+    signal.removeEventListener("abort", onAbort);
+  }
+}
 
 function disposedError() {
   return new BrowserRuntimeError("runtime_disposed", "This runtime has been disposed.");
@@ -322,6 +336,8 @@ export function createQuickjsRuntime(dependencies: RuntimeDependencies): Runtime
   const handles = new Set<BrowserRunImpl>();
   const comparisons = new Set<ComparisonHandle>();
   const executor: RunExecutor = { execute };
+  const assetLifetime = new AbortController();
+  let mysqlModule: Promise<WebAssembly.Module> | undefined;
   let disposal: Promise<void> | undefined;
 
   function assertOpen() {
@@ -371,22 +387,31 @@ export function createQuickjsRuntime(dependencies: RuntimeDependencies): Runtime
     const started = performance.now();
 
     try {
+      if (manifest.target.dialect === "mysql" && dependencies.loadMysqlModule && !mysqlModule) {
+        mysqlModule = dependencies.loadMysqlModule(assetLifetime.signal);
+        // A cancelled or queued run may never consume this promise. Allow a later run to retry.
+        void mysqlModule.catch(() => {
+          mysqlModule = undefined;
+        });
+      }
+      const pendingModule = manifest.target.dialect === "mysql" ? mysqlModule : undefined;
       await request(manifest, signal, async (runner, executionSignal) => {
+        const module = pendingModule ? await waitForMysqlModule(pendingModule, executionSignal) : undefined;
+        executionSignal.throwIfAborted();
         onReady(performance.now() - started);
-        const result = await runner.run(
-          { ...manifest, randomSeed: effectiveSeed },
-          {
-            signal: executionSignal,
-            queryPlans,
-            onMessage(message) {
-              if (message.kind === "report") {
-                report = message;
-              }
+        const options: WorkerRunOptions = {
+          mysqlModule: module,
+          signal: executionSignal,
+          queryPlans,
+          onMessage(message) {
+            if (message.kind === "report") {
+              report = message;
+            }
 
-              onMessage(message);
-            },
+            onMessage(message);
           },
-        );
+        };
+        const result = await runner.run({ ...manifest, randomSeed: effectiveSeed }, options);
 
         if (result.status !== "success" && (!report || result.error.code === "cleanup_failed")) {
           failure = new BackendError(
@@ -605,6 +630,8 @@ export function createQuickjsRuntime(dependencies: RuntimeDependencies): Runtime
 
   function dispose(): Promise<void> {
     disposal ??= (async () => {
+      assetLifetime.abort();
+      mysqlModule = undefined;
       const cancellations = [
         ...[...handles].map((handle) => handle.cancel()),
         ...[...comparisons].map((comparison) => comparison.cancel()),

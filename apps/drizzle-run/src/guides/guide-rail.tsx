@@ -615,7 +615,7 @@ export function GuideRail({ guide, controls, leave: leaveMode, done, collapsed, 
                   since={since}
                   phone
                 />
-                <div className="flex gap-2">
+                <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-2">
                   {succeeded ? (
                     <Button variant="outline" className="h-11 flex-1" onClick={() => controls.showOutput("story")}>
                       Replay in Story

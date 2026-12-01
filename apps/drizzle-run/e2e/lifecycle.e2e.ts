@@ -383,3 +383,47 @@ test("should terminate each execution worker and create a fresh one after switch
   ).toBe(ownersBeforeSwitch + 1);
   await expect.poll(() => countLiveWorkers(page, "drizzle-run-execution")).toBe(0);
 });
+
+test("should release the MySQL workers after repeated runs on the same page", async ({
+  page,
+  context,
+  browserName,
+}) => {
+  test.skip(browserName !== "chromium", "Inspecting nested worker targets requires Chromium's DevTools protocol.");
+  await page.goto("/examples/quick-start-mysql");
+
+  const session = await context.newCDPSession(page);
+  const {
+    targetInfo: { browserContextId },
+  } = await session.send("Target.getTargetInfo");
+  const isMysqlWorker = (target: { type: string; url: string; browserContextId?: string }) =>
+    target.browserContextId === browserContextId && target.type === "worker" && target.url.includes("/mysql-wasm/");
+
+  const started = new Set<string>();
+  session.on("Target.targetInfoChanged", ({ targetInfo }) => {
+    if (isMysqlWorker(targetInfo) && targetInfo.url.endsWith("/browser-worker.mjs")) {
+      started.add(targetInfo.targetId);
+    }
+  });
+  await session.send("Target.setDiscoverTargets", { discover: true });
+
+  const output = page.getByRole("region", { name: "Execution output" });
+  for (let i = 0; i < 3; i++) {
+    const previous = started.size;
+    await page.getByRole("button", { name: "Run", exact: true }).click();
+    await expect.poll(() => started.size, { timeout: 30_000 }).toBeGreaterThan(previous);
+    await expect(output.getByRole("status").first()).toHaveText(/^Succeeded/, { timeout: 45_000 });
+    await expect(output.getByRole("region", { name: /^Users\b/ })).toContainText("Grace");
+  }
+
+  await expect
+    .poll(
+      async () => {
+        const { targetInfos } = await session.send("Target.getTargets");
+        return targetInfos.filter(isMysqlWorker).map((target) => target.url);
+      },
+      { timeout: 15_000 },
+    )
+    .toEqual([]);
+  await session.detach();
+});

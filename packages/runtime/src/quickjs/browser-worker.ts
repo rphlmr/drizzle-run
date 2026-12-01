@@ -29,6 +29,7 @@ async function executeRequest(inputMessage: unknown) {
       return createExecutionDatabase({
         dialect,
         template,
+        mysqlModule: request.mysqlModule,
         transport: {
           postMessage: (message) => worker.postMessage(message),
           terminate: () => worker.terminate(),

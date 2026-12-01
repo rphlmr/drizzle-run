@@ -41,15 +41,17 @@ describe("createBrowserRunner storage preparation", () => {
     expect(signals.every((signal) => signal.aborted)).toBe(true);
   });
 
-  it.each(["postgresql", "sqlite"] as const)(
+  it.each(["postgresql", "sqlite", "mysql"] as const)(
     "should prepare %s without accessing browser file storage",
     async (dialect) => {
       const selection = { ...defaultGuestSelection, dialect };
       const getDirectory = vi.fn(async () => {
         throw new Error("Browser file storage is unavailable");
       });
+      const paths: string[] = [];
       vi.stubGlobal("navigator", { storage: { getDirectory } });
       vi.stubGlobal("fetch", async (url: URL) => {
+        paths.push(url.pathname);
         if (url.pathname.endsWith("catalog.json")) {
           return Response.json({ selection, approved: {}, exports: {} });
         }
@@ -62,6 +64,7 @@ describe("createBrowserRunner storage preparation", () => {
       const runner = await createBrowserRunner({ selection });
       await runner.close();
 
+      expect(paths.some((path) => path.endsWith("/postgres-template.tar.gz"))).toBe(dialect === "postgresql");
       expect(getDirectory).not.toHaveBeenCalled();
     },
   );

@@ -609,6 +609,24 @@ test("should tell guided examples and examples apart in the gallery", async ({ p
   }
 });
 
+test("should keep both actions visible after a required guide run fails on a phone", async ({ page, context }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await context.route("**/mysql-wasm/src/browser.mjs", (route) =>
+    route.fulfill({
+      contentType: "text/javascript",
+      body: 'export const MySQL = { async create() { throw new Error("Out of memory"); } };',
+    }),
+  );
+  await openGuide(page, "bulk-insert-and-update-mysql", "?step=1");
+  const sheet = page.getByRole("region", { name: "Guide" });
+  const run = sheet.getByRole("button", { name: "Run", exact: true });
+  await run.click();
+  const problems = sheet.getByRole("button", { name: "Open Problems" });
+  await expect(problems).toBeVisible({ timeout: 45_000 });
+  await expect(problems).toBeInViewport({ ratio: 1 });
+  await expectGuideActionShadowVisible(run);
+});
+
 test("should show the guide as a bottom sheet over the code on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await openGuide(page, "drizzle-in-five-minutes", "?step=2");
