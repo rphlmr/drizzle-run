@@ -23,7 +23,19 @@ diff --git a/dist/browser/mysqld.js b/dist/browser/mysqld.js
 diff --git a/src/browser.mjs b/src/browser.mjs
 --- a/src/browser.mjs
 +++ b/src/browser.mjs
-@@ -54,7 +54,9 @@
+@@ -44,17 +44,19 @@
+ // Runs MySQL in a dedicated worker, keeping the page responsive.
+ export class MySQL extends Connection {
+-  static async create({ dataDir = 'memory://', load } = {}) {
++  static async create({ dataDir = 'memory://', load, wasmModule } = {}) {
+     if (!globalThis.crossOriginIsolated) {
+       throw new Error('MySQL requires a cross-origin isolated page');
+     }
+     const worker = openWorker();
+     try {
+-      await worker.call('create', { dataDir, load });
++      await worker.call('create', { dataDir, load, wasmModule });
+       const db = new MySQL({
          send: (frame) => worker.call('query', frame),
          dump: () => worker.call('dump'),
          persist: () => worker.call('persist'),
@@ -34,3 +46,28 @@ diff --git a/src/browser.mjs b/src/browser.mjs
        }, worker.terminate);
        try {
          await db.exec('CREATE DATABASE IF NOT EXISTS test; USE test');
+diff --git a/src/browser-worker.mjs b/src/browser-worker.mjs
+--- a/src/browser-worker.mjs
++++ b/src/browser-worker.mjs
+@@ -61,4 +61,4 @@
+-async function openDatabase({ dataDir, load }) {
++async function openDatabase({ dataDir, load, wasmModule }) {
+   const name = dataDir.startsWith('idb://') ? dataDir.slice(6) : null;
+   if (dataDir !== 'memory://' && !name) {
+     throw new TypeError('Browser dataDir must be memory:// or idb://name');
+@@ -66,7 +66,14 @@
+   const release = name ? await holdStorageLock(name) : () => {};
+   try {
+     const engine = await openEngine({
+-      createEngine,
++      createEngine: wasmModule
++        ? options => createEngine({
++            ...options,
++            instantiateWasm(imports, receive) {
++              receive(new WebAssembly.Instance(wasmModule, imports), wasmModule);
++            },
++          })
++        : createEngine,
+       locateFile: (file, directory) => file === 'mysqld.wasm' ? wasmUrl : directory + file,
+       assets: fetchBytes(assetsUrl).then(readAssets),
+       storage: name ? indexedDB(name) : undefined,

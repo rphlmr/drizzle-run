@@ -7,6 +7,36 @@ import { createRunner as createExecutionRunner } from "./runner.ts";
 import { createQuickjsRuntime } from "./runtime.ts";
 
 describe("createQuickjsRuntime", () => {
+  it("should share one MySQL compilation across runs even when the first caller cancels", async () => {
+    const compilation = Promise.withResolvers<WebAssembly.Module>();
+    const loadMysqlModule = vi.fn(() => compilation.promise);
+    const run = vi.fn(async () => makeExecutionResult());
+    const runtime = createQuickjsRuntime(
+      makeRuntimeDependencies({
+        loadMysqlModule,
+        createRunner: async () => ({ run, close() {} }),
+      }),
+    );
+    const manifest = { ...makeExecutionManifest(), target: { dialect: "mysql" as const } };
+    try {
+      await runtime.prepare(manifest);
+      const first = runtime.createRun(manifest);
+      expect(loadMysqlModule).not.toHaveBeenCalled();
+      first.start();
+      await vi.waitFor(() => expect(loadMysqlModule).toHaveBeenCalledOnce());
+      const second = runtime.createRun(manifest);
+      second.start();
+      await first.cancel();
+      const module = await WebAssembly.compile(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0]));
+      compilation.resolve(module);
+      await second.result;
+      expect(run).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ mysqlModule: module }));
+      expect(loadMysqlModule).toHaveBeenCalledOnce();
+    } finally {
+      await runtime.dispose();
+    }
+  });
+
   it("should await both comparison cleanup attempts before rejecting a failed cleanup", async () => {
     const releasing = Promise.withResolvers<void>();
     const released = Promise.withResolvers<void>();

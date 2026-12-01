@@ -7,12 +7,14 @@ export function createExecutionDatabase({
   transport,
   dialect,
   template,
+  mysqlModule,
 }: {
   transport: DatabaseWorkerTransport;
   dialect: Dialect;
   template?: Blob;
+  mysqlModule?: WebAssembly.Module;
 }) {
-  const client = new DatabaseWorkerClient(transport, dialect, { template });
+  const client = new DatabaseWorkerClient(transport, dialect, { template, mysqlModule });
 
   async function close() {
     try {

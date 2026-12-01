@@ -11,7 +11,9 @@ import { guestAssetPrefix, selectGuest } from "./selection.ts";
 import type { DependencyTemplate, ExecutionWorker, RunnerDependencies, WorkerRequest } from "./worker-contract.ts";
 import { WorkerMessageSchema } from "./worker-contract.ts";
 
-type RunRequest = RunOptions & {
+export type WorkerRunOptions = RunOptions & { mysqlModule?: WebAssembly.Module };
+
+type RunRequest = WorkerRunOptions & {
   manifest: QuickjsManifest;
   timeoutMs: number;
   resolve: (result: ExecutionResult) => void;
@@ -267,6 +269,7 @@ export function createRunnerMachine() {
                   mode: requireValue(context.resources, "runner resources").mode ?? "snapshot",
                   debug: context.request?.debug ?? false,
                   queryPlans: context.request?.queryPlans,
+                  mysqlModule: context.request?.mysqlModule,
                 },
               }),
             },
@@ -333,7 +336,7 @@ export function createRunnerMachine() {
 export function createRunner(dependencies: RunnerDependencies) {
   const actor = createActor(createRunnerMachine(), { input: createResourceTransfer(dependencies) }).start();
 
-  function run(manifest: unknown, options: RunOptions = {}): Promise<ExecutionResult> {
+  function run(manifest: unknown, options: WorkerRunOptions = {}): Promise<ExecutionResult> {
     const timeoutMs = options.timeoutMs ?? 30_000;
 
     if (!Number.isFinite(timeoutMs) || timeoutMs <= 0 || timeoutMs > 120_000) {

@@ -50,13 +50,21 @@ const allowedOperations: Record<DatabaseDialect, ReadonlySet<string>> = {
 const InitMessageSchema = z.object({
   kind: z.literal("init"),
   dialect: z.optional(z.unknown()),
+  mysqlModule: z.optional(z.instanceof(WebAssembly.Module)),
   template: z.optional(z.instanceof(Blob)),
 });
 
-export function serveDatabase(workerScope: WorkerScope, openMysql?: OpenMysqlDatabase): void {
+export function serveDatabase(
+  workerScope: WorkerScope,
+  openMysql?: (module?: WebAssembly.Module) => ReturnType<OpenMysqlDatabase>,
+): void {
   const database = createActor(
     createDatabaseWorkerMachine({
-      createEngine: (dialect, template) => createDatabaseEngine(dialect, { databaseTemplate: template, openMysql }),
+      createEngine: (dialect, template, mysqlModule) =>
+        createDatabaseEngine(dialect, {
+          databaseTemplate: template,
+          openMysql: openMysql && (() => openMysql(mysqlModule)),
+        }),
       resolveRefusal(dialect, { operation, value }) {
         if (!allowedOperations[dialect].has(operation)) {
           return new Error(`Unsupported database operation: ${operation}`);
@@ -83,7 +91,12 @@ export function serveDatabase(workerScope: WorkerScope, openMysql?: OpenMysqlDat
     const initMessage = InitMessageSchema.safeParse(event.data);
 
     if (initMessage.success) {
-      database.send({ type: "client.init", dialect: initMessage.data.dialect, template: initMessage.data.template });
+      database.send({
+        type: "client.init",
+        dialect: initMessage.data.dialect,
+        mysqlModule: initMessage.data.mysqlModule,
+        template: initMessage.data.template,
+      });
 
       return;
     }

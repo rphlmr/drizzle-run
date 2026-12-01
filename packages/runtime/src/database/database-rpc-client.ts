@@ -17,6 +17,7 @@ export interface DatabaseWorkerTransport {
 export interface DatabaseWorkerClientOptions {
   onFailure?(cause: Error): void;
   template?: Blob;
+  mysqlModule?: WebAssembly.Module;
 }
 
 /** A call waiting for its reply, with the id it was sent under once the worker is ready */
@@ -331,7 +332,12 @@ export class DatabaseWorkerClient {
         (message) => this.#handleMessage(message),
         (cause) => this.#actor.send({ type: "worker.failed", error: toError(cause, "Database worker failed") }),
       );
-      transport.postMessage({ kind: "init", dialect, ...(options.template ? { template: options.template } : {}) });
+      transport.postMessage({
+        kind: "init",
+        dialect,
+        ...(options.mysqlModule ? { mysqlModule: options.mysqlModule } : {}),
+        ...(options.template ? { template: options.template } : {}),
+      });
     } catch (cause) {
       this.#actor.send({
         type: "worker.failed",

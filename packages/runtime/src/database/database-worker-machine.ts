@@ -23,7 +23,7 @@ export type QueuedDatabaseRequest =
 
 /** What the database worker's machine does to the engine and the worker it runs in */
 export interface DatabaseWorkerPorts {
-  createEngine(dialect: DatabaseDialect, template?: Blob): Promise<DatabaseEngine>;
+  createEngine(dialect: DatabaseDialect, template?: Blob, mysqlModule?: WebAssembly.Module): Promise<DatabaseEngine>;
   /** Returns the error that refuses `request` before it reaches the engine, such as an operation the dialect lacks. */
   resolveRefusal(dialect: DatabaseDialect, request: DatabaseRequest): Error | null;
   /** Runs one call on the engine and posts its answer; never rejects. */
@@ -39,12 +39,13 @@ export interface DatabaseWorkerPorts {
 
 /** What the database worker hears from its client */
 export type DatabaseWorkerEvent =
-  | { type: "client.init"; dialect: unknown; template?: Blob }
+  | { type: "client.init"; dialect: unknown; template?: Blob; mysqlModule?: WebAssembly.Module }
   | { type: "client.request"; message: unknown };
 
 interface DatabaseWorkerContext {
   dialect: DatabaseDialect | undefined;
   template?: Blob;
+  mysqlModule?: WebAssembly.Module;
   engine: DatabaseEngine | undefined;
   startupError: Error | undefined;
   queue: QueuedDatabaseRequest[];
@@ -69,9 +70,10 @@ export function createDatabaseWorkerMachine(ports: DatabaseWorkerPorts) {
       events: declareType<DatabaseWorkerEvent>(),
     },
     actors: {
-      createEngine: fromPromise<DatabaseEngine, { dialect: DatabaseDialect; template?: Blob }>(({ input }) =>
-        ports.createEngine(input.dialect, input.template),
-      ),
+      createEngine: fromPromise<
+        DatabaseEngine,
+        { dialect: DatabaseDialect; template?: Blob; mysqlModule?: WebAssembly.Module }
+      >(({ input }) => ports.createEngine(input.dialect, input.template, input.mysqlModule)),
       serve: fromPromise<void, { engine: DatabaseEngine; request: DatabaseRequest }>(({ input }) =>
         ports.serve(input.engine, input.request),
       ),
@@ -142,6 +144,7 @@ export function createDatabaseWorkerMachine(ports: DatabaseWorkerPorts) {
               actions: assign({
                 dialect: ({ event }) => DialectSchema.parse(event.dialect),
                 template: ({ event }) => event.template,
+                mysqlModule: ({ event }) => event.mysqlModule,
               }),
             },
             { actions: () => ports.postStartupError(new TypeError("Unsupported database dialect")) },
@@ -169,7 +172,7 @@ export function createDatabaseWorkerMachine(ports: DatabaseWorkerPorts) {
               throw new Error("Expected the database worker to know its dialect while starting");
             }
 
-            return { dialect: context.dialect, template: context.template };
+            return { dialect: context.dialect, template: context.template, mysqlModule: context.mysqlModule };
           },
           onDone: {
             target: "ready",
