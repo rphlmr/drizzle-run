@@ -22,40 +22,48 @@ describe("example families", () => {
     );
   });
 
-  it("should pair the PostgreSQL and SQLite versions of one example, PostgreSQL first", () => {
+  it("should group the PostgreSQL, SQLite and MySQL versions of one example, PostgreSQL first", () => {
     const pagination = findExampleFamily("pagination-sqlite")!;
 
     expect(pagination.key).toBe("pagination");
-    expect(pagination.versions.map(({ slug }) => slug)).toEqual(["pagination-postgresql", "pagination-sqlite"]);
+    expect(pagination.versions.map(({ slug }) => slug)).toEqual([
+      "pagination-postgresql",
+      "pagination-sqlite",
+      "pagination-mysql",
+    ]);
     expect(findExampleFamily("reusable-helpers-sqlite")?.versions.map(({ slug }) => slug)).toEqual([
       "reusable-helpers",
       "reusable-helpers-sqlite",
+      "reusable-helpers-mysql",
     ]);
     expect(findExampleFamily("postgresql-vs-sqlite")?.versions).toHaveLength(1);
+    expect(findExampleFamily("mysql-vs-sqlite")?.versions).toHaveLength(1);
   });
 
-  it("should open the reader's database, else the only version", () => {
+  it("should open the reader's database, else the first version", () => {
     const quickStart = findExampleFamily("quick-start")!;
     const transactions = findExampleFamily("transactions")!;
     const [only] = transactions.versions;
 
     expect(pickFamilyVersion(quickStart, "sqlite").slug).toBe("quick-start-sqlite");
     expect(pickFamilyVersion(quickStart, "postgresql").slug).toBe("quick-start-postgresql");
+    expect(pickFamilyVersion(quickStart, "mysql").slug).toBe("quick-start-mysql");
     expect(pickFamilyVersion(transactions, "sqlite")).toBe(only);
     expect(familyRuns(findExampleFamily("postgresql-vs-sqlite")!, "sqlite")).toBe(true);
   });
 
-  it("should drop the database from the title of a family with two versions", () => {
+  it("should drop the database from the title of a family with multiple versions", () => {
     const quickStart = findExampleFamily("quick-start")!;
 
     expect(quickStart.versions.map((version) => getFamilyTitle(quickStart, version))).toEqual([
+      "Quick start",
       "Quick start",
       "Quick start",
     ]);
 
     for (const family of listExampleFamilies().filter(({ versions }) => versions.length > 1)) {
       expect(new Set(family.versions.map((version) => getFamilyTitle(family, version))).size, family.key).toBe(1);
-      expect(getFamilyTitle(family, family.versions[0]), family.key).not.toMatch(/PostgreSQL|SQLite/);
+      expect(getFamilyTitle(family, family.versions[0]), family.key).not.toMatch(/PostgreSQL|SQLite|MySQL/);
     }
 
     const comparison = findExampleFamily("postgresql-vs-sqlite")!;

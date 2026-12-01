@@ -52,6 +52,7 @@ export const ORM_EXPORT_INVENTORY_INTERFACE = [
   "  readonly common: readonly string[];",
   "  readonly postgresql: readonly string[];",
   "  readonly sqlite: readonly string[];",
+  "  readonly mysql: readonly string[];",
   "  readonly validators: readonly string[];",
   "  readonly effect: {",
   "    readonly common: readonly string[];",
@@ -187,6 +188,9 @@ export function toOrmExportInventory({
   const sqlite = exportPaths.filter((exportPath) =>
     isInExportFamilyList(exportPath, ["./sqlite-core", "./libsql", "./up-migrations/sqlite"]),
   );
+  const mysql = exportPaths.filter((exportPath) =>
+    isInExportFamilyList(exportPath, ["./mysql-core", "./mysql2", "./mysql-proxy", "./up-migrations/mysql"]),
+  );
   const validators =
     releaseLine === "next"
       ? exportPaths.filter((exportPath) => isInExportFamilyList(exportPath, ORM_VALIDATOR_EXPORTS))
@@ -208,6 +212,7 @@ export function toOrmExportInventory({
     ...common,
     ...postgresql,
     ...sqlite,
+    ...mysql,
     ...validators,
     ...effect.common,
     ...effect.postgresql,
@@ -225,6 +230,7 @@ export function toOrmExportInventory({
     common: toSpecifiers(common),
     postgresql: toSpecifiers(postgresql),
     sqlite: toSpecifiers(sqlite),
+    mysql: toSpecifiers(mysql),
     validators: toSpecifiers(validators),
     effect: {
       common: toSpecifiers(effect.common),

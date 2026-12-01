@@ -1,0 +1,2039 @@
+{
+  "recordingVersion": 1,
+  "snapshotDigest": "c3c2e38e9ea0dc4f5df491220dcf13a1164366faf742ffb261f9db2e894fd2f9",
+  "recordedAt": "2026-12-01T08:42:55.016Z",
+  "sides": [
+    {
+      "version": 1,
+      "target": {
+        "dialect": "mysql"
+      },
+      "tuple": {
+        "id": "mysql-wasm__orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+        "target": {
+          "dialect": "mysql"
+        },
+        "ormVersion": "1.0.0-rc.6",
+        "kitVersion": "1.0.0-rc.6"
+      },
+      "random": {
+        "effectiveSeed": 2970279915,
+        "source": "generated",
+        "derivation": "crypto-u32-v1",
+        "generator": "mulberry32-v1"
+      },
+      "phases": [
+        {
+          "phase": "validate",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:47.561Z",
+          "durationMs": 0.06000000238418579
+        },
+        {
+          "phase": "resolve",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:47.561Z",
+          "durationMs": 0.004999995231628418
+        },
+        {
+          "phase": "load_artifacts",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:47.804Z",
+          "durationMs": 431.9650000035763
+        },
+        {
+          "phase": "compile",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:47.612Z",
+          "durationMs": 192.0750000178814
+        },
+        {
+          "phase": "evaluate_schema",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:48.237Z",
+          "durationMs": 60.18000000715256
+        },
+        {
+          "phase": "generate_bootstrap",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:48.297Z",
+          "durationMs": 2.9849999845027924
+        },
+        {
+          "phase": "apply_bootstrap",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:48.301Z",
+          "durationMs": 956.7099999785423
+        },
+        {
+          "phase": "seed",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:49.257Z",
+          "durationMs": 6.300000011920929
+        },
+        {
+          "phase": "run",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:49.264Z",
+          "durationMs": 16.875
+        },
+        {
+          "phase": "inspect",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:49.280Z",
+          "durationMs": 20.865000009536743
+        },
+        {
+          "phase": "plan",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:49.301Z",
+          "durationMs": 0.09000000357627869
+        },
+        {
+          "phase": "cleanup",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:49.302Z",
+          "durationMs": 852.6150000095367
+        }
+      ],
+      "diagnostics": [],
+      "sql": [
+        {
+          "sequence": 1,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `posts` (\n\t`id` int PRIMARY KEY,\n\t`author_id` int NOT NULL,\n\t`title` varchar(255) NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        },
+        {
+          "sequence": 2,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `users` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`bio` varchar(255),\n\t`active` boolean NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        },
+        {
+          "sequence": 3,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "ALTER TABLE `posts` ADD CONSTRAINT `posts_author_id_users_id_fkey` FOREIGN KEY (`author_id`) REFERENCES `users`(`id`);",
+          "parameters": [],
+          "outcome": "succeeded"
+        },
+        {
+          "sequence": 4,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `posts` (\n\t`id` int PRIMARY KEY,\n\t`author_id` int NOT NULL,\n\t`title` varchar(255) NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 928
+        },
+        {
+          "sequence": 5,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `users` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`bio` varchar(255),\n\t`active` boolean NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 7
+        },
+        {
+          "sequence": 6,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "ALTER TABLE `posts` ADD CONSTRAINT `posts_author_id_users_id_fkey` FOREIGN KEY (`author_id`) REFERENCES `users`(`id`);",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 20
+        },
+        {
+          "sequence": 7,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `users` (`id`, `name`, `bio`, `active`) values (?, ?, ?, ?), (?, ?, ?, ?)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": "Ada"
+            },
+            {
+              "type": "primitive",
+              "value": "Writes about SQL"
+            },
+            {
+              "type": "primitive",
+              "value": true
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": "Grace"
+            },
+            {
+              "type": "primitive",
+              "value": null
+            },
+            {
+              "type": "primitive",
+              "value": false
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "seed.ts",
+          "line": 5,
+          "durationMs": 3
+        },
+        {
+          "sequence": 8,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `posts` (`id`, `author_id`, `title`) values (?, ?, ?), (?, ?, ?), (?, ?, ?)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": "Small SQL helpers"
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": "Types that follow your query"
+            },
+            {
+              "type": "primitive",
+              "value": 3
+            },
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": "Compose your queries"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "seed.ts",
+          "line": 10,
+          "durationMs": 1.000244140625
+        },
+        {
+          "sequence": 9,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select json_object(?, `users`.`id`, ?, `users`.`name`, ?, `users`.`bio`, ?, cast(case when `users`.`active` is null then 'null' when `users`.`active` then 'true' else 'false' end as json)) from `users` order by `users`.`id`",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "id"
+            },
+            {
+              "type": "primitive",
+              "value": "displayName"
+            },
+            {
+              "type": "primitive",
+              "value": "bio"
+            },
+            {
+              "type": "primitive",
+              "value": "active"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 7,
+          "durationMs": 8
+        },
+        {
+          "sequence": 10,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `posts`.`id`, `posts`.`title`, length(`posts`.`title`), json_object(?, `users`.`id`, ?, `users`.`name`, ?, `users`.`bio`, ?, cast(case when `users`.`active` is null then 'null' when `users`.`active` then 'true' else 'false' end as json)) from `posts` inner join `users` on `posts`.`author_id` = `users`.`id` order by `posts`.`id`",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "id"
+            },
+            {
+              "type": "primitive",
+              "value": "displayName"
+            },
+            {
+              "type": "primitive",
+              "value": "bio"
+            },
+            {
+              "type": "primitive",
+              "value": "active"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 16,
+          "durationMs": 5.000244140625
+        }
+      ],
+      "logs": [],
+      "value": {
+        "type": "undefined"
+      },
+      "displays": [
+        {
+          "label": "Profiles",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "profile": {
+                      "type": "object",
+                      "value": {
+                        "id": {
+                          "type": "primitive",
+                          "value": 1
+                        },
+                        "bio": {
+                          "type": "primitive",
+                          "value": "Writes about SQL"
+                        },
+                        "active": {
+                          "type": "primitive",
+                          "value": true
+                        },
+                        "displayName": {
+                          "type": "primitive",
+                          "value": "Ada"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "profile": {
+                      "type": "object",
+                      "value": {
+                        "id": {
+                          "type": "primitive",
+                          "value": 2
+                        },
+                        "bio": {
+                          "type": "primitive",
+                          "value": null
+                        },
+                        "active": {
+                          "type": "primitive",
+                          "value": false
+                        },
+                        "displayName": {
+                          "type": "primitive",
+                          "value": "Grace"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 14
+        },
+        {
+          "label": "Post cards",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 1
+                    },
+                    "title": {
+                      "type": "primitive",
+                      "value": "Small SQL helpers"
+                    },
+                    "titleLength": {
+                      "type": "primitive",
+                      "value": 17
+                    },
+                    "author": {
+                      "type": "object",
+                      "value": {
+                        "profile": {
+                          "type": "object",
+                          "value": {
+                            "id": {
+                              "type": "primitive",
+                              "value": 1
+                            },
+                            "bio": {
+                              "type": "primitive",
+                              "value": "Writes about SQL"
+                            },
+                            "active": {
+                              "type": "primitive",
+                              "value": true
+                            },
+                            "displayName": {
+                              "type": "primitive",
+                              "value": "Ada"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 2
+                    },
+                    "title": {
+                      "type": "primitive",
+                      "value": "Types that follow your query"
+                    },
+                    "titleLength": {
+                      "type": "primitive",
+                      "value": 28
+                    },
+                    "author": {
+                      "type": "object",
+                      "value": {
+                        "profile": {
+                          "type": "object",
+                          "value": {
+                            "id": {
+                              "type": "primitive",
+                              "value": 2
+                            },
+                            "bio": {
+                              "type": "primitive",
+                              "value": null
+                            },
+                            "active": {
+                              "type": "primitive",
+                              "value": false
+                            },
+                            "displayName": {
+                              "type": "primitive",
+                              "value": "Grace"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 3
+                    },
+                    "title": {
+                      "type": "primitive",
+                      "value": "Compose your queries"
+                    },
+                    "titleLength": {
+                      "type": "primitive",
+                      "value": 20
+                    },
+                    "author": {
+                      "type": "object",
+                      "value": {
+                        "profile": {
+                          "type": "object",
+                          "value": {
+                            "id": {
+                              "type": "primitive",
+                              "value": 1
+                            },
+                            "bio": {
+                              "type": "primitive",
+                              "value": "Writes about SQL"
+                            },
+                            "active": {
+                              "type": "primitive",
+                              "value": true
+                            },
+                            "displayName": {
+                              "type": "primitive",
+                              "value": "Ada"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 29
+        }
+      ],
+      "events": [
+        {
+          "type": "sql",
+          "sequence": 1,
+          "payload": {
+            "sequence": 1,
+            "phase": "bootstrap",
+            "origin": "kit",
+            "kind": "generated",
+            "sql": "CREATE TABLE `posts` (\n\t`id` int PRIMARY KEY,\n\t`author_id` int NOT NULL,\n\t`title` varchar(255) NOT NULL\n);\n",
+            "parameters": [],
+            "outcome": "succeeded"
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 2,
+          "payload": {
+            "sequence": 2,
+            "phase": "bootstrap",
+            "origin": "kit",
+            "kind": "generated",
+            "sql": "CREATE TABLE `users` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`bio` varchar(255),\n\t`active` boolean NOT NULL\n);\n",
+            "parameters": [],
+            "outcome": "succeeded"
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 3,
+          "payload": {
+            "sequence": 3,
+            "phase": "bootstrap",
+            "origin": "kit",
+            "kind": "generated",
+            "sql": "ALTER TABLE `posts` ADD CONSTRAINT `posts_author_id_users_id_fkey` FOREIGN KEY (`author_id`) REFERENCES `users`(`id`);",
+            "parameters": [],
+            "outcome": "succeeded"
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 4,
+          "payload": {
+            "sequence": 4,
+            "phase": "bootstrap",
+            "origin": "adapter",
+            "kind": "executed",
+            "sql": "CREATE TABLE `posts` (\n\t`id` int PRIMARY KEY,\n\t`author_id` int NOT NULL,\n\t`title` varchar(255) NOT NULL\n);\n",
+            "parameters": [],
+            "outcome": "succeeded",
+            "durationMs": 928
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 5,
+          "payload": {
+            "sequence": 5,
+            "phase": "bootstrap",
+            "origin": "adapter",
+            "kind": "executed",
+            "sql": "CREATE TABLE `users` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`bio` varchar(255),\n\t`active` boolean NOT NULL\n);\n",
+            "parameters": [],
+            "outcome": "succeeded",
+            "durationMs": 7
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 6,
+          "payload": {
+            "sequence": 6,
+            "phase": "bootstrap",
+            "origin": "adapter",
+            "kind": "executed",
+            "sql": "ALTER TABLE `posts` ADD CONSTRAINT `posts_author_id_users_id_fkey` FOREIGN KEY (`author_id`) REFERENCES `users`(`id`);",
+            "parameters": [],
+            "outcome": "succeeded",
+            "durationMs": 20
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 7,
+          "payload": {
+            "sequence": 7,
+            "phase": "seed",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "insert into `users` (`id`, `name`, `bio`, `active`) values (?, ?, ?, ?), (?, ?, ?, ?)",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": 1
+              },
+              {
+                "type": "primitive",
+                "value": "Ada"
+              },
+              {
+                "type": "primitive",
+                "value": "Writes about SQL"
+              },
+              {
+                "type": "primitive",
+                "value": true
+              },
+              {
+                "type": "primitive",
+                "value": 2
+              },
+              {
+                "type": "primitive",
+                "value": "Grace"
+              },
+              {
+                "type": "primitive",
+                "value": null
+              },
+              {
+                "type": "primitive",
+                "value": false
+              }
+            ],
+            "outcome": "succeeded",
+            "source": "seed.ts",
+            "line": 5,
+            "durationMs": 3
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 8,
+          "payload": {
+            "sequence": 8,
+            "phase": "seed",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "insert into `posts` (`id`, `author_id`, `title`) values (?, ?, ?), (?, ?, ?), (?, ?, ?)",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": 1
+              },
+              {
+                "type": "primitive",
+                "value": 1
+              },
+              {
+                "type": "primitive",
+                "value": "Small SQL helpers"
+              },
+              {
+                "type": "primitive",
+                "value": 2
+              },
+              {
+                "type": "primitive",
+                "value": 2
+              },
+              {
+                "type": "primitive",
+                "value": "Types that follow your query"
+              },
+              {
+                "type": "primitive",
+                "value": 3
+              },
+              {
+                "type": "primitive",
+                "value": 1
+              },
+              {
+                "type": "primitive",
+                "value": "Compose your queries"
+              }
+            ],
+            "outcome": "succeeded",
+            "source": "seed.ts",
+            "line": 10,
+            "durationMs": 1.000244140625
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 9,
+          "payload": {
+            "sequence": 9,
+            "phase": "run",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "select json_object(?, `users`.`id`, ?, `users`.`name`, ?, `users`.`bio`, ?, cast(case when `users`.`active` is null then 'null' when `users`.`active` then 'true' else 'false' end as json)) from `users` order by `users`.`id`",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": "id"
+              },
+              {
+                "type": "primitive",
+                "value": "displayName"
+              },
+              {
+                "type": "primitive",
+                "value": "bio"
+              },
+              {
+                "type": "primitive",
+                "value": "active"
+              }
+            ],
+            "outcome": "succeeded",
+            "source": "query.ts",
+            "line": 7,
+            "durationMs": 8
+          }
+        },
+        {
+          "type": "display",
+          "sequence": 10,
+          "payload": {
+            "label": "Profiles",
+            "values": [
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "object",
+                    "value": {
+                      "profile": {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 1
+                          },
+                          "bio": {
+                            "type": "primitive",
+                            "value": "Writes about SQL"
+                          },
+                          "active": {
+                            "type": "primitive",
+                            "value": true
+                          },
+                          "displayName": {
+                            "type": "primitive",
+                            "value": "Ada"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "value": {
+                      "profile": {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 2
+                          },
+                          "bio": {
+                            "type": "primitive",
+                            "value": null
+                          },
+                          "active": {
+                            "type": "primitive",
+                            "value": false
+                          },
+                          "displayName": {
+                            "type": "primitive",
+                            "value": "Grace"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "source": "query.ts",
+            "line": 14
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 11,
+          "payload": {
+            "sequence": 10,
+            "phase": "run",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "select `posts`.`id`, `posts`.`title`, length(`posts`.`title`), json_object(?, `users`.`id`, ?, `users`.`name`, ?, `users`.`bio`, ?, cast(case when `users`.`active` is null then 'null' when `users`.`active` then 'true' else 'false' end as json)) from `posts` inner join `users` on `posts`.`author_id` = `users`.`id` order by `posts`.`id`",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": "id"
+              },
+              {
+                "type": "primitive",
+                "value": "displayName"
+              },
+              {
+                "type": "primitive",
+                "value": "bio"
+              },
+              {
+                "type": "primitive",
+                "value": "active"
+              }
+            ],
+            "outcome": "succeeded",
+            "source": "query.ts",
+            "line": 16,
+            "durationMs": 5.000244140625
+          }
+        },
+        {
+          "type": "display",
+          "sequence": 12,
+          "payload": {
+            "label": "Post cards",
+            "values": [
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "object",
+                    "value": {
+                      "id": {
+                        "type": "primitive",
+                        "value": 1
+                      },
+                      "title": {
+                        "type": "primitive",
+                        "value": "Small SQL helpers"
+                      },
+                      "titleLength": {
+                        "type": "primitive",
+                        "value": 17
+                      },
+                      "author": {
+                        "type": "object",
+                        "value": {
+                          "profile": {
+                            "type": "object",
+                            "value": {
+                              "id": {
+                                "type": "primitive",
+                                "value": 1
+                              },
+                              "bio": {
+                                "type": "primitive",
+                                "value": "Writes about SQL"
+                              },
+                              "active": {
+                                "type": "primitive",
+                                "value": true
+                              },
+                              "displayName": {
+                                "type": "primitive",
+                                "value": "Ada"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "value": {
+                      "id": {
+                        "type": "primitive",
+                        "value": 2
+                      },
+                      "title": {
+                        "type": "primitive",
+                        "value": "Types that follow your query"
+                      },
+                      "titleLength": {
+                        "type": "primitive",
+                        "value": 28
+                      },
+                      "author": {
+                        "type": "object",
+                        "value": {
+                          "profile": {
+                            "type": "object",
+                            "value": {
+                              "id": {
+                                "type": "primitive",
+                                "value": 2
+                              },
+                              "bio": {
+                                "type": "primitive",
+                                "value": null
+                              },
+                              "active": {
+                                "type": "primitive",
+                                "value": false
+                              },
+                              "displayName": {
+                                "type": "primitive",
+                                "value": "Grace"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "value": {
+                      "id": {
+                        "type": "primitive",
+                        "value": 3
+                      },
+                      "title": {
+                        "type": "primitive",
+                        "value": "Compose your queries"
+                      },
+                      "titleLength": {
+                        "type": "primitive",
+                        "value": 20
+                      },
+                      "author": {
+                        "type": "object",
+                        "value": {
+                          "profile": {
+                            "type": "object",
+                            "value": {
+                              "id": {
+                                "type": "primitive",
+                                "value": 1
+                              },
+                              "bio": {
+                                "type": "primitive",
+                                "value": "Writes about SQL"
+                              },
+                              "active": {
+                                "type": "primitive",
+                                "value": true
+                              },
+                              "displayName": {
+                                "type": "primitive",
+                                "value": "Ada"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "source": "query.ts",
+            "line": 29
+          }
+        }
+      ],
+      "cleanupErrors": [],
+      "cleanup": {
+        "guest": {
+          "mode": "graceful"
+        },
+        "database": {
+          "mode": "graceful"
+        }
+      },
+      "timings": {
+        "total": 2596,
+        "validate": 0.06000000238418579,
+        "resolve": 0.004999995231628418,
+        "load_artifacts": 431.9650000035763,
+        "compile": 192.0750000178814,
+        "evaluate_schema": 60.18000000715256,
+        "generate_bootstrap": 2.9849999845027924,
+        "apply_bootstrap": 956.7099999785423,
+        "seed": 6.300000011920929,
+        "run": 16.875,
+        "inspect": 20.865000009536743,
+        "plan": 0.09000000357627869,
+        "cleanup": 852.6150000095367
+      },
+      "ok": true,
+      "outcome": "succeeded"
+    },
+    {
+      "version": 1,
+      "target": {
+        "dialect": "mysql"
+      },
+      "tuple": {
+        "id": "mysql-wasm__orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+        "target": {
+          "dialect": "mysql"
+        },
+        "ormVersion": "1.0.0-rc.6",
+        "kitVersion": "1.0.0-rc.6"
+      },
+      "random": {
+        "effectiveSeed": 1636136776,
+        "source": "generated",
+        "derivation": "crypto-u32-v1",
+        "generator": "mulberry32-v1"
+      },
+      "phases": [
+        {
+          "phase": "validate",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:52.171Z",
+          "durationMs": 0.030000001192092896
+        },
+        {
+          "phase": "resolve",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:52.171Z",
+          "durationMs": 0.004999995231628418
+        },
+        {
+          "phase": "load_artifacts",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:52.313Z",
+          "durationMs": 399.75
+        },
+        {
+          "phase": "compile",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:52.224Z",
+          "durationMs": 89.31500002741814
+        },
+        {
+          "phase": "evaluate_schema",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:52.714Z",
+          "durationMs": 54.76500001549721
+        },
+        {
+          "phase": "generate_bootstrap",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:52.769Z",
+          "durationMs": 2.119999974966049
+        },
+        {
+          "phase": "apply_bootstrap",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:52.771Z",
+          "durationMs": 1061.8700000047684
+        },
+        {
+          "phase": "seed",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:53.833Z",
+          "durationMs": 4.235000014305115
+        },
+        {
+          "phase": "run",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:53.837Z",
+          "durationMs": 8.859999984502792
+        },
+        {
+          "phase": "inspect",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:53.846Z",
+          "durationMs": 12.030000001192093
+        },
+        {
+          "phase": "plan",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:53.858Z",
+          "durationMs": 0.06999999284744263
+        },
+        {
+          "phase": "cleanup",
+          "status": "succeeded",
+          "startedAt": "2026-12-01T08:42:53.859Z",
+          "durationMs": 897.8149999976158
+        }
+      ],
+      "diagnostics": [],
+      "sql": [
+        {
+          "sequence": 1,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `posts` (\n\t`id` int PRIMARY KEY,\n\t`author_id` int NOT NULL,\n\t`title` varchar(255) NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        },
+        {
+          "sequence": 2,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `users` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`bio` varchar(255),\n\t`active` boolean NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        },
+        {
+          "sequence": 3,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "ALTER TABLE `posts` ADD CONSTRAINT `posts_author_id_users_id_fkey` FOREIGN KEY (`author_id`) REFERENCES `users`(`id`);",
+          "parameters": [],
+          "outcome": "succeeded"
+        },
+        {
+          "sequence": 4,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `posts` (\n\t`id` int PRIMARY KEY,\n\t`author_id` int NOT NULL,\n\t`title` varchar(255) NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 1046.999755859375
+        },
+        {
+          "sequence": 5,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `users` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`bio` varchar(255),\n\t`active` boolean NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 3.000244140625
+        },
+        {
+          "sequence": 6,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "ALTER TABLE `posts` ADD CONSTRAINT `posts_author_id_users_id_fkey` FOREIGN KEY (`author_id`) REFERENCES `users`(`id`);",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 11
+        },
+        {
+          "sequence": 7,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `users` (`id`, `name`, `bio`, `active`) values (?, ?, ?, ?), (?, ?, ?, ?)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": "Ada"
+            },
+            {
+              "type": "primitive",
+              "value": "Writes about SQL"
+            },
+            {
+              "type": "primitive",
+              "value": true
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": "Grace"
+            },
+            {
+              "type": "primitive",
+              "value": null
+            },
+            {
+              "type": "primitive",
+              "value": false
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "seed.ts",
+          "line": 5,
+          "durationMs": 2
+        },
+        {
+          "sequence": 8,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `posts` (`id`, `author_id`, `title`) values (?, ?, ?), (?, ?, ?), (?, ?, ?)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": "Small SQL helpers"
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": "Types that follow your query"
+            },
+            {
+              "type": "primitive",
+              "value": 3
+            },
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": "Compose your queries"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "seed.ts",
+          "line": 10,
+          "durationMs": 1
+        },
+        {
+          "sequence": 9,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select (json_object(?, `d0`.`id`, ?, `d0`.`name`, ?, `d0`.`bio`, ?, cast(case when `d0`.`active` is null then 'null' when `d0`.`active` then 'true' else 'false' end as json))) as `profile` from `users` as `d0` order by `d0`.`id` asc",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "id"
+            },
+            {
+              "type": "primitive",
+              "value": "displayName"
+            },
+            {
+              "type": "primitive",
+              "value": "bio"
+            },
+            {
+              "type": "primitive",
+              "value": "active"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 6,
+          "durationMs": 2
+        },
+        {
+          "sequence": 10,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `d0`.`id` as `id`, `d0`.`title` as `title`, (length(`d0`.`title`)) as `titleLength`, `author`.`r` as `author` from `posts` as `d0` left join lateral(select json_object('profile', `profile`) as `r` from (select (json_object(?, `d1`.`id`, ?, `d1`.`name`, ?, `d1`.`bio`, ?, cast(case when `d1`.`active` is null then 'null' when `d1`.`active` then 'true' else 'false' end as json))) as `profile` from `users` as `d1` where `d0`.`author_id` = `d1`.`id` limit ?) as `t`) as `author` on true order by `d0`.`id` asc",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "id"
+            },
+            {
+              "type": "primitive",
+              "value": "displayName"
+            },
+            {
+              "type": "primitive",
+              "value": "bio"
+            },
+            {
+              "type": "primitive",
+              "value": "active"
+            },
+            {
+              "type": "primitive",
+              "value": 1
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 16,
+          "durationMs": 3
+        }
+      ],
+      "logs": [],
+      "value": {
+        "type": "undefined"
+      },
+      "displays": [
+        {
+          "label": "Profiles",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "profile": {
+                      "type": "object",
+                      "value": {
+                        "id": {
+                          "type": "primitive",
+                          "value": 1
+                        },
+                        "bio": {
+                          "type": "primitive",
+                          "value": "Writes about SQL"
+                        },
+                        "active": {
+                          "type": "primitive",
+                          "value": true
+                        },
+                        "displayName": {
+                          "type": "primitive",
+                          "value": "Ada"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "profile": {
+                      "type": "object",
+                      "value": {
+                        "id": {
+                          "type": "primitive",
+                          "value": 2
+                        },
+                        "bio": {
+                          "type": "primitive",
+                          "value": null
+                        },
+                        "active": {
+                          "type": "primitive",
+                          "value": false
+                        },
+                        "displayName": {
+                          "type": "primitive",
+                          "value": "Grace"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 14
+        },
+        {
+          "label": "Post cards",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 1
+                    },
+                    "title": {
+                      "type": "primitive",
+                      "value": "Small SQL helpers"
+                    },
+                    "titleLength": {
+                      "type": "primitive",
+                      "value": 17
+                    },
+                    "author": {
+                      "type": "object",
+                      "value": {
+                        "profile": {
+                          "type": "object",
+                          "value": {
+                            "id": {
+                              "type": "primitive",
+                              "value": 1
+                            },
+                            "bio": {
+                              "type": "primitive",
+                              "value": "Writes about SQL"
+                            },
+                            "active": {
+                              "type": "primitive",
+                              "value": true
+                            },
+                            "displayName": {
+                              "type": "primitive",
+                              "value": "Ada"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 2
+                    },
+                    "title": {
+                      "type": "primitive",
+                      "value": "Types that follow your query"
+                    },
+                    "titleLength": {
+                      "type": "primitive",
+                      "value": 28
+                    },
+                    "author": {
+                      "type": "object",
+                      "value": {
+                        "profile": {
+                          "type": "object",
+                          "value": {
+                            "id": {
+                              "type": "primitive",
+                              "value": 2
+                            },
+                            "bio": {
+                              "type": "primitive",
+                              "value": null
+                            },
+                            "active": {
+                              "type": "primitive",
+                              "value": false
+                            },
+                            "displayName": {
+                              "type": "primitive",
+                              "value": "Grace"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 3
+                    },
+                    "title": {
+                      "type": "primitive",
+                      "value": "Compose your queries"
+                    },
+                    "titleLength": {
+                      "type": "primitive",
+                      "value": 20
+                    },
+                    "author": {
+                      "type": "object",
+                      "value": {
+                        "profile": {
+                          "type": "object",
+                          "value": {
+                            "id": {
+                              "type": "primitive",
+                              "value": 1
+                            },
+                            "bio": {
+                              "type": "primitive",
+                              "value": "Writes about SQL"
+                            },
+                            "active": {
+                              "type": "primitive",
+                              "value": true
+                            },
+                            "displayName": {
+                              "type": "primitive",
+                              "value": "Ada"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 30
+        }
+      ],
+      "events": [
+        {
+          "type": "sql",
+          "sequence": 1,
+          "payload": {
+            "sequence": 1,
+            "phase": "bootstrap",
+            "origin": "kit",
+            "kind": "generated",
+            "sql": "CREATE TABLE `posts` (\n\t`id` int PRIMARY KEY,\n\t`author_id` int NOT NULL,\n\t`title` varchar(255) NOT NULL\n);\n",
+            "parameters": [],
+            "outcome": "succeeded"
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 2,
+          "payload": {
+            "sequence": 2,
+            "phase": "bootstrap",
+            "origin": "kit",
+            "kind": "generated",
+            "sql": "CREATE TABLE `users` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`bio` varchar(255),\n\t`active` boolean NOT NULL\n);\n",
+            "parameters": [],
+            "outcome": "succeeded"
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 3,
+          "payload": {
+            "sequence": 3,
+            "phase": "bootstrap",
+            "origin": "kit",
+            "kind": "generated",
+            "sql": "ALTER TABLE `posts` ADD CONSTRAINT `posts_author_id_users_id_fkey` FOREIGN KEY (`author_id`) REFERENCES `users`(`id`);",
+            "parameters": [],
+            "outcome": "succeeded"
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 4,
+          "payload": {
+            "sequence": 4,
+            "phase": "bootstrap",
+            "origin": "adapter",
+            "kind": "executed",
+            "sql": "CREATE TABLE `posts` (\n\t`id` int PRIMARY KEY,\n\t`author_id` int NOT NULL,\n\t`title` varchar(255) NOT NULL\n);\n",
+            "parameters": [],
+            "outcome": "succeeded",
+            "durationMs": 1046.999755859375
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 5,
+          "payload": {
+            "sequence": 5,
+            "phase": "bootstrap",
+            "origin": "adapter",
+            "kind": "executed",
+            "sql": "CREATE TABLE `users` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`bio` varchar(255),\n\t`active` boolean NOT NULL\n);\n",
+            "parameters": [],
+            "outcome": "succeeded",
+            "durationMs": 3.000244140625
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 6,
+          "payload": {
+            "sequence": 6,
+            "phase": "bootstrap",
+            "origin": "adapter",
+            "kind": "executed",
+            "sql": "ALTER TABLE `posts` ADD CONSTRAINT `posts_author_id_users_id_fkey` FOREIGN KEY (`author_id`) REFERENCES `users`(`id`);",
+            "parameters": [],
+            "outcome": "succeeded",
+            "durationMs": 11
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 7,
+          "payload": {
+            "sequence": 7,
+            "phase": "seed",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "insert into `users` (`id`, `name`, `bio`, `active`) values (?, ?, ?, ?), (?, ?, ?, ?)",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": 1
+              },
+              {
+                "type": "primitive",
+                "value": "Ada"
+              },
+              {
+                "type": "primitive",
+                "value": "Writes about SQL"
+              },
+              {
+                "type": "primitive",
+                "value": true
+              },
+              {
+                "type": "primitive",
+                "value": 2
+              },
+              {
+                "type": "primitive",
+                "value": "Grace"
+              },
+              {
+                "type": "primitive",
+                "value": null
+              },
+              {
+                "type": "primitive",
+                "value": false
+              }
+            ],
+            "outcome": "succeeded",
+            "source": "seed.ts",
+            "line": 5,
+            "durationMs": 2
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 8,
+          "payload": {
+            "sequence": 8,
+            "phase": "seed",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "insert into `posts` (`id`, `author_id`, `title`) values (?, ?, ?), (?, ?, ?), (?, ?, ?)",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": 1
+              },
+              {
+                "type": "primitive",
+                "value": 1
+              },
+              {
+                "type": "primitive",
+                "value": "Small SQL helpers"
+              },
+              {
+                "type": "primitive",
+                "value": 2
+              },
+              {
+                "type": "primitive",
+                "value": 2
+              },
+              {
+                "type": "primitive",
+                "value": "Types that follow your query"
+              },
+              {
+                "type": "primitive",
+                "value": 3
+              },
+              {
+                "type": "primitive",
+                "value": 1
+              },
+              {
+                "type": "primitive",
+                "value": "Compose your queries"
+              }
+            ],
+            "outcome": "succeeded",
+            "source": "seed.ts",
+            "line": 10,
+            "durationMs": 1
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 9,
+          "payload": {
+            "sequence": 9,
+            "phase": "run",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "select (json_object(?, `d0`.`id`, ?, `d0`.`name`, ?, `d0`.`bio`, ?, cast(case when `d0`.`active` is null then 'null' when `d0`.`active` then 'true' else 'false' end as json))) as `profile` from `users` as `d0` order by `d0`.`id` asc",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": "id"
+              },
+              {
+                "type": "primitive",
+                "value": "displayName"
+              },
+              {
+                "type": "primitive",
+                "value": "bio"
+              },
+              {
+                "type": "primitive",
+                "value": "active"
+              }
+            ],
+            "outcome": "succeeded",
+            "source": "query.ts",
+            "line": 6,
+            "durationMs": 2
+          }
+        },
+        {
+          "type": "display",
+          "sequence": 10,
+          "payload": {
+            "label": "Profiles",
+            "values": [
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "object",
+                    "value": {
+                      "profile": {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 1
+                          },
+                          "bio": {
+                            "type": "primitive",
+                            "value": "Writes about SQL"
+                          },
+                          "active": {
+                            "type": "primitive",
+                            "value": true
+                          },
+                          "displayName": {
+                            "type": "primitive",
+                            "value": "Ada"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "value": {
+                      "profile": {
+                        "type": "object",
+                        "value": {
+                          "id": {
+                            "type": "primitive",
+                            "value": 2
+                          },
+                          "bio": {
+                            "type": "primitive",
+                            "value": null
+                          },
+                          "active": {
+                            "type": "primitive",
+                            "value": false
+                          },
+                          "displayName": {
+                            "type": "primitive",
+                            "value": "Grace"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "source": "query.ts",
+            "line": 14
+          }
+        },
+        {
+          "type": "sql",
+          "sequence": 11,
+          "payload": {
+            "sequence": 10,
+            "phase": "run",
+            "origin": "drizzle",
+            "kind": "executed",
+            "sql": "select `d0`.`id` as `id`, `d0`.`title` as `title`, (length(`d0`.`title`)) as `titleLength`, `author`.`r` as `author` from `posts` as `d0` left join lateral(select json_object('profile', `profile`) as `r` from (select (json_object(?, `d1`.`id`, ?, `d1`.`name`, ?, `d1`.`bio`, ?, cast(case when `d1`.`active` is null then 'null' when `d1`.`active` then 'true' else 'false' end as json))) as `profile` from `users` as `d1` where `d0`.`author_id` = `d1`.`id` limit ?) as `t`) as `author` on true order by `d0`.`id` asc",
+            "parameters": [
+              {
+                "type": "primitive",
+                "value": "id"
+              },
+              {
+                "type": "primitive",
+                "value": "displayName"
+              },
+              {
+                "type": "primitive",
+                "value": "bio"
+              },
+              {
+                "type": "primitive",
+                "value": "active"
+              },
+              {
+                "type": "primitive",
+                "value": 1
+              }
+            ],
+            "outcome": "succeeded",
+            "source": "query.ts",
+            "line": 16,
+            "durationMs": 3
+          }
+        },
+        {
+          "type": "display",
+          "sequence": 12,
+          "payload": {
+            "label": "Post cards",
+            "values": [
+              {
+                "type": "array",
+                "value": [
+                  {
+                    "type": "object",
+                    "value": {
+                      "id": {
+                        "type": "primitive",
+                        "value": 1
+                      },
+                      "title": {
+                        "type": "primitive",
+                        "value": "Small SQL helpers"
+                      },
+                      "titleLength": {
+                        "type": "primitive",
+                        "value": 17
+                      },
+                      "author": {
+                        "type": "object",
+                        "value": {
+                          "profile": {
+                            "type": "object",
+                            "value": {
+                              "id": {
+                                "type": "primitive",
+                                "value": 1
+                              },
+                              "bio": {
+                                "type": "primitive",
+                                "value": "Writes about SQL"
+                              },
+                              "active": {
+                                "type": "primitive",
+                                "value": true
+                              },
+                              "displayName": {
+                                "type": "primitive",
+                                "value": "Ada"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "value": {
+                      "id": {
+                        "type": "primitive",
+                        "value": 2
+                      },
+                      "title": {
+                        "type": "primitive",
+                        "value": "Types that follow your query"
+                      },
+                      "titleLength": {
+                        "type": "primitive",
+                        "value": 28
+                      },
+                      "author": {
+                        "type": "object",
+                        "value": {
+                          "profile": {
+                            "type": "object",
+                            "value": {
+                              "id": {
+                                "type": "primitive",
+                                "value": 2
+                              },
+                              "bio": {
+                                "type": "primitive",
+                                "value": null
+                              },
+                              "active": {
+                                "type": "primitive",
+                                "value": false
+                              },
+                              "displayName": {
+                                "type": "primitive",
+                                "value": "Grace"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "value": {
+                      "id": {
+                        "type": "primitive",
+                        "value": 3
+                      },
+                      "title": {
+                        "type": "primitive",
+                        "value": "Compose your queries"
+                      },
+                      "titleLength": {
+                        "type": "primitive",
+                        "value": 20
+                      },
+                      "author": {
+                        "type": "object",
+                        "value": {
+                          "profile": {
+                            "type": "object",
+                            "value": {
+                              "id": {
+                                "type": "primitive",
+                                "value": 1
+                              },
+                              "bio": {
+                                "type": "primitive",
+                                "value": "Writes about SQL"
+                              },
+                              "active": {
+                                "type": "primitive",
+                                "value": true
+                              },
+                              "displayName": {
+                                "type": "primitive",
+                                "value": "Ada"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "source": "query.ts",
+            "line": 30
+          }
+        }
+      ],
+      "cleanupErrors": [],
+      "cleanup": {
+        "guest": {
+          "mode": "graceful"
+        },
+        "database": {
+          "mode": "graceful"
+        }
+      },
+      "timings": {
+        "total": 2588,
+        "validate": 0.030000001192092896,
+        "resolve": 0.004999995231628418,
+        "load_artifacts": 399.75,
+        "compile": 89.31500002741814,
+        "evaluate_schema": 54.76500001549721,
+        "generate_bootstrap": 2.119999974966049,
+        "apply_bootstrap": 1061.8700000047684,
+        "seed": 4.235000014305115,
+        "run": 8.859999984502792,
+        "inspect": 12.030000001192093,
+        "plan": 0.06999999284744263,
+        "cleanup": 897.8149999976158
+      },
+      "ok": true,
+      "outcome": "succeeded"
+    }
+  ],
+  "guests": [
+    {
+      "imageId": "orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "lockDigest": "sha256-99db00a50a41f930b3da5212c21e22923dcad3047c6048a580ab8dae33439ed5"
+    },
+    {
+      "imageId": "orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "lockDigest": "sha256-99db00a50a41f930b3da5212c21e22923dcad3047c6048a580ab8dae33439ed5"
+    }
+  ]
+}

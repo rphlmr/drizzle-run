@@ -1,3 +1,4 @@
+import type { Dialect } from "@drizzle-run/core/catalog";
 import type { PlaygroundSnapshot } from "@drizzle-run/core/contracts";
 import { describe, expect, it } from "vitest";
 
@@ -14,7 +15,7 @@ import { createD1SnapshotRepository } from "./snapshot-repository";
 
 const origin = "https://run.test";
 
-function makeSnapshotInput(name: string, dialect: "postgresql" | "sqlite" = "sqlite"): PlaygroundSnapshot {
+function makeSnapshotInput(name: string, dialect: Dialect = "sqlite"): PlaygroundSnapshot {
   return {
     snapshotVersion: 1,
     name,
@@ -640,6 +641,19 @@ describe("Community list route", () => {
     expect(ids).toHaveLength(5);
   });
 
+  it("should publish and filter MySQL playgrounds", async () => {
+    const env = makeEnvironment(new SqliteD1());
+    const { playgrounds, community } = createServices();
+    const sqliteId = await publish(env, playgrounds, makeSnapshotInput("SQLite project"));
+    const mysqlId = await publish(env, playgrounds, makeSnapshotInput("MySQL project", "mysql"));
+    for (const id of [sqliteId, mysqlId]) {
+      const response = await fetchWorker(makeListingRequest(id, { topic: "playground" }), env, { community });
+      expect(response.status).toBe(200);
+    }
+
+    expect((await list(env, community, "?db=mysql")).shares.map((share) => share.id)).toEqual([mysqlId]);
+  });
+
   it("should page with a cursor until the last page", async () => {
     const { env, community, ids } = await seedCommunity();
     const first = await list(env, community, "?limit=3");
@@ -660,7 +674,7 @@ describe("Community list route", () => {
 
     for (const query of [
       "?topic=gossip",
-      "?db=mysql",
+      "?db=mariadb",
       "?sort=popular",
       "?limit=0",
       "?limit=49",

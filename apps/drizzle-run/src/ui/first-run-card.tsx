@@ -29,6 +29,7 @@ export interface FirstRunCardProps {
 const databaseEngines: Record<RunManifestTarget["dialect"], string> = {
   postgresql: "PGlite",
   sqlite: "SQLite WASM",
+  mysql: "MySQL WASM",
 };
 
 /** Read by assistive tech once per change; the percent stays out so progress ticks are not announced. */

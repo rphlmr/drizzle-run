@@ -1,0 +1,1186 @@
+{
+  "recordingVersion": 1,
+  "snapshotDigest": "bde8f610abfe705dda2bc795ec05c38136e91deb9e4b205c8c43797e6e3597d8",
+  "recordedAt": "2026-12-01T08:41:00.997Z",
+  "result": {
+    "version": 1,
+    "target": {
+      "dialect": "mysql"
+    },
+    "tuple": {
+      "id": "mysql-wasm__orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "target": {
+        "dialect": "mysql"
+      },
+      "ormVersion": "1.0.0-rc.6",
+      "kitVersion": "1.0.0-rc.6"
+    },
+    "random": {
+      "effectiveSeed": 1838366207,
+      "source": "generated",
+      "derivation": "crypto-u32-v1",
+      "generator": "mulberry32-v1"
+    },
+    "phases": [
+      {
+        "phase": "validate",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:57.750Z",
+        "durationMs": 0.04499998688697815
+      },
+      {
+        "phase": "resolve",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:57.750Z",
+        "durationMs": 0.004999995231628418
+      },
+      {
+        "phase": "load_artifacts",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:58.000Z",
+        "durationMs": 520.4000000059605
+      },
+      {
+        "phase": "compile",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:57.835Z",
+        "durationMs": 164.6550000011921
+      },
+      {
+        "phase": "evaluate_schema",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:58.521Z",
+        "durationMs": 38.51500001549721
+      },
+      {
+        "phase": "generate_bootstrap",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:58.560Z",
+        "durationMs": 3.125
+      },
+      {
+        "phase": "apply_bootstrap",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:58.564Z",
+        "durationMs": 1222.574999988079
+      },
+      {
+        "phase": "seed",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:59.787Z",
+        "durationMs": 6.340000003576279
+      },
+      {
+        "phase": "run",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:59.794Z",
+        "durationMs": 23.685000002384186
+      },
+      {
+        "phase": "inspect",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:59.816Z",
+        "durationMs": 25.03499999642372
+      },
+      {
+        "phase": "plan",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:59.842Z",
+        "durationMs": 0.11499997973442078
+      },
+      {
+        "phase": "cleanup",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:59.842Z",
+        "durationMs": 875.5049999952316
+      }
+    ],
+    "diagnostics": [],
+    "sql": [
+      {
+        "sequence": 1,
+        "phase": "bootstrap",
+        "origin": "kit",
+        "kind": "generated",
+        "sql": "CREATE TABLE `inventory` (\n\t`warehouse` varchar(64) NOT NULL,\n\t`sku` varchar(64) NOT NULL,\n\t`quantity` int NOT NULL,\n\t`source` varchar(64) NOT NULL,\n\t`status` varchar(64) NOT NULL DEFAULT 'received',\n\tCONSTRAINT PRIMARY KEY(`warehouse`,`sku`)\n);\n",
+        "parameters": [],
+        "outcome": "succeeded"
+      },
+      {
+        "sequence": 2,
+        "phase": "bootstrap",
+        "origin": "adapter",
+        "kind": "executed",
+        "sql": "CREATE TABLE `inventory` (\n\t`warehouse` varchar(64) NOT NULL,\n\t`sku` varchar(64) NOT NULL,\n\t`quantity` int NOT NULL,\n\t`source` varchar(64) NOT NULL,\n\t`status` varchar(64) NOT NULL DEFAULT 'received',\n\tCONSTRAINT PRIMARY KEY(`warehouse`,`sku`)\n);\n",
+        "parameters": [],
+        "outcome": "succeeded",
+        "durationMs": 1221
+      },
+      {
+        "sequence": 3,
+        "phase": "seed",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "insert into `inventory` (`warehouse`, `sku`, `quantity`, `source`, `status`) values (?, ?, ?, ?, default), (?, ?, ?, ?, default), (?, ?, ?, ?, default)",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": "north"
+          },
+          {
+            "type": "primitive",
+            "value": "keyboard"
+          },
+          {
+            "type": "primitive",
+            "value": 12
+          },
+          {
+            "type": "primitive",
+            "value": "supplier"
+          },
+          {
+            "type": "primitive",
+            "value": "north"
+          },
+          {
+            "type": "primitive",
+            "value": "mouse"
+          },
+          {
+            "type": "primitive",
+            "value": 9
+          },
+          {
+            "type": "primitive",
+            "value": "supplier"
+          },
+          {
+            "type": "primitive",
+            "value": "south"
+          },
+          {
+            "type": "primitive",
+            "value": "keyboard"
+          },
+          {
+            "type": "primitive",
+            "value": 7
+          },
+          {
+            "type": "primitive",
+            "value": "supplier"
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "seed.ts",
+        "line": 4,
+        "durationMs": 5.000244140625
+      },
+      {
+        "sequence": 4,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "begin",
+        "parameters": [],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 17,
+        "durationMs": 1
+      },
+      {
+        "sequence": 5,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "insert into `inventory` (`warehouse`, `sku`, `quantity`, `source`, `status`) values (?, ?, ?, ?, default)",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": "north"
+          },
+          {
+            "type": "primitive",
+            "value": "cable"
+          },
+          {
+            "type": "primitive",
+            "value": 24
+          },
+          {
+            "type": "primitive",
+            "value": "supplier"
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 18,
+        "durationMs": 1.000244140625
+      },
+      {
+        "sequence": 6,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "insert into `inventory` (`warehouse`, `sku`, `quantity`, `source`, `status`) values (?, ?, ?, ?, default)",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": "north"
+          },
+          {
+            "type": "primitive",
+            "value": "keyboard"
+          },
+          {
+            "type": "primitive",
+            "value": 15
+          },
+          {
+            "type": "primitive",
+            "value": "supplier"
+          }
+        ],
+        "outcome": "failed",
+        "source": "query.ts",
+        "line": 18,
+        "durationMs": 2,
+        "error": {
+          "name": "Error",
+          "message": "Duplicate entry 'north-keyboard' for key 'inventory.PRIMARY'",
+          "stack": "Error: Duplicate entry 'north-keyboard' for key 'inventory.PRIMARY'\n    at queryError (quickjs/mysql-wasm/src/protocol.mjs:25:17)\n    at Worker.<anonymous> (quickjs/mysql-wasm/src/browser.mjs:23:36)"
+        }
+      },
+      {
+        "sequence": 7,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "rollback",
+        "parameters": [],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 18,
+        "durationMs": 0.999755859375
+      },
+      {
+        "sequence": 8,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "select `warehouse`, `sku`, `quantity`, `source`, `status` from `inventory` order by `inventory`.`warehouse`, `inventory`.`sku`",
+        "parameters": [],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 9,
+        "durationMs": 7
+      },
+      {
+        "sequence": 9,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "insert into `inventory` (`warehouse`, `sku`, `quantity`, `source`, `status`) values (?, ?, ?, ?, default)",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": "north"
+          },
+          {
+            "type": "primitive",
+            "value": "cable"
+          },
+          {
+            "type": "primitive",
+            "value": 24
+          },
+          {
+            "type": "primitive",
+            "value": "supplier"
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 27,
+        "durationMs": 1
+      },
+      {
+        "sequence": 10,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "insert into `inventory` (`warehouse`, `sku`, `quantity`, `source`, `status`) values (?, ?, ?, ?, default)",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": "north"
+          },
+          {
+            "type": "primitive",
+            "value": "keyboard"
+          },
+          {
+            "type": "primitive",
+            "value": 15
+          },
+          {
+            "type": "primitive",
+            "value": "supplier"
+          }
+        ],
+        "outcome": "failed",
+        "source": "query.ts",
+        "line": 27,
+        "durationMs": 1.000244140625,
+        "error": {
+          "name": "Error",
+          "message": "Duplicate entry 'north-keyboard' for key 'inventory.PRIMARY'",
+          "stack": "Error: Duplicate entry 'north-keyboard' for key 'inventory.PRIMARY'\n    at queryError (quickjs/mysql-wasm/src/protocol.mjs:25:17)\n    at Worker.<anonymous> (quickjs/mysql-wasm/src/browser.mjs:23:36)"
+        }
+      },
+      {
+        "sequence": 11,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "select `warehouse`, `sku`, `quantity`, `source`, `status` from `inventory` order by `inventory`.`warehouse`, `inventory`.`sku`",
+        "parameters": [],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 9,
+        "durationMs": 1
+      }
+    ],
+    "logs": [],
+    "value": {
+      "type": "undefined"
+    },
+    "displays": [
+      {
+        "label": "Atomic import rejected",
+        "values": [
+          {
+            "type": "primitive",
+            "value": "North already stocks this keyboard"
+          }
+        ],
+        "source": "query.ts",
+        "line": 22
+      },
+      {
+        "label": "Inventory after rollback",
+        "values": [
+          {
+            "type": "array",
+            "value": [
+              {
+                "type": "object",
+                "value": {
+                  "warehouse": {
+                    "type": "primitive",
+                    "value": "north"
+                  },
+                  "sku": {
+                    "type": "primitive",
+                    "value": "keyboard"
+                  },
+                  "quantity": {
+                    "type": "primitive",
+                    "value": 12
+                  },
+                  "source": {
+                    "type": "primitive",
+                    "value": "supplier"
+                  },
+                  "status": {
+                    "type": "primitive",
+                    "value": "received"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "warehouse": {
+                    "type": "primitive",
+                    "value": "north"
+                  },
+                  "sku": {
+                    "type": "primitive",
+                    "value": "mouse"
+                  },
+                  "quantity": {
+                    "type": "primitive",
+                    "value": 9
+                  },
+                  "source": {
+                    "type": "primitive",
+                    "value": "supplier"
+                  },
+                  "status": {
+                    "type": "primitive",
+                    "value": "received"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "warehouse": {
+                    "type": "primitive",
+                    "value": "south"
+                  },
+                  "sku": {
+                    "type": "primitive",
+                    "value": "keyboard"
+                  },
+                  "quantity": {
+                    "type": "primitive",
+                    "value": 7
+                  },
+                  "source": {
+                    "type": "primitive",
+                    "value": "supplier"
+                  },
+                  "status": {
+                    "type": "primitive",
+                    "value": "received"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": "query.ts",
+        "line": 24
+      },
+      {
+        "label": "Chunk rejected",
+        "values": [
+          {
+            "type": "primitive",
+            "value": "North already stocks this keyboard"
+          }
+        ],
+        "source": "query.ts",
+        "line": 30
+      },
+      {
+        "label": "Inventory after partial commit",
+        "values": [
+          {
+            "type": "array",
+            "value": [
+              {
+                "type": "object",
+                "value": {
+                  "warehouse": {
+                    "type": "primitive",
+                    "value": "north"
+                  },
+                  "sku": {
+                    "type": "primitive",
+                    "value": "cable"
+                  },
+                  "quantity": {
+                    "type": "primitive",
+                    "value": 24
+                  },
+                  "source": {
+                    "type": "primitive",
+                    "value": "supplier"
+                  },
+                  "status": {
+                    "type": "primitive",
+                    "value": "received"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "warehouse": {
+                    "type": "primitive",
+                    "value": "north"
+                  },
+                  "sku": {
+                    "type": "primitive",
+                    "value": "keyboard"
+                  },
+                  "quantity": {
+                    "type": "primitive",
+                    "value": 12
+                  },
+                  "source": {
+                    "type": "primitive",
+                    "value": "supplier"
+                  },
+                  "status": {
+                    "type": "primitive",
+                    "value": "received"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "warehouse": {
+                    "type": "primitive",
+                    "value": "north"
+                  },
+                  "sku": {
+                    "type": "primitive",
+                    "value": "mouse"
+                  },
+                  "quantity": {
+                    "type": "primitive",
+                    "value": 9
+                  },
+                  "source": {
+                    "type": "primitive",
+                    "value": "supplier"
+                  },
+                  "status": {
+                    "type": "primitive",
+                    "value": "received"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "warehouse": {
+                    "type": "primitive",
+                    "value": "south"
+                  },
+                  "sku": {
+                    "type": "primitive",
+                    "value": "keyboard"
+                  },
+                  "quantity": {
+                    "type": "primitive",
+                    "value": 7
+                  },
+                  "source": {
+                    "type": "primitive",
+                    "value": "supplier"
+                  },
+                  "status": {
+                    "type": "primitive",
+                    "value": "received"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": "query.ts",
+        "line": 32
+      }
+    ],
+    "events": [
+      {
+        "type": "sql",
+        "sequence": 1,
+        "payload": {
+          "sequence": 1,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `inventory` (\n\t`warehouse` varchar(64) NOT NULL,\n\t`sku` varchar(64) NOT NULL,\n\t`quantity` int NOT NULL,\n\t`source` varchar(64) NOT NULL,\n\t`status` varchar(64) NOT NULL DEFAULT 'received',\n\tCONSTRAINT PRIMARY KEY(`warehouse`,`sku`)\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 2,
+        "payload": {
+          "sequence": 2,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `inventory` (\n\t`warehouse` varchar(64) NOT NULL,\n\t`sku` varchar(64) NOT NULL,\n\t`quantity` int NOT NULL,\n\t`source` varchar(64) NOT NULL,\n\t`status` varchar(64) NOT NULL DEFAULT 'received',\n\tCONSTRAINT PRIMARY KEY(`warehouse`,`sku`)\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 1221
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 3,
+        "payload": {
+          "sequence": 3,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `inventory` (`warehouse`, `sku`, `quantity`, `source`, `status`) values (?, ?, ?, ?, default), (?, ?, ?, ?, default), (?, ?, ?, ?, default)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "north"
+            },
+            {
+              "type": "primitive",
+              "value": "keyboard"
+            },
+            {
+              "type": "primitive",
+              "value": 12
+            },
+            {
+              "type": "primitive",
+              "value": "supplier"
+            },
+            {
+              "type": "primitive",
+              "value": "north"
+            },
+            {
+              "type": "primitive",
+              "value": "mouse"
+            },
+            {
+              "type": "primitive",
+              "value": 9
+            },
+            {
+              "type": "primitive",
+              "value": "supplier"
+            },
+            {
+              "type": "primitive",
+              "value": "south"
+            },
+            {
+              "type": "primitive",
+              "value": "keyboard"
+            },
+            {
+              "type": "primitive",
+              "value": 7
+            },
+            {
+              "type": "primitive",
+              "value": "supplier"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "seed.ts",
+          "line": 4,
+          "durationMs": 5.000244140625
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 4,
+        "payload": {
+          "sequence": 4,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "begin",
+          "parameters": [],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 17,
+          "durationMs": 1
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 5,
+        "payload": {
+          "sequence": 5,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `inventory` (`warehouse`, `sku`, `quantity`, `source`, `status`) values (?, ?, ?, ?, default)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "north"
+            },
+            {
+              "type": "primitive",
+              "value": "cable"
+            },
+            {
+              "type": "primitive",
+              "value": 24
+            },
+            {
+              "type": "primitive",
+              "value": "supplier"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 18,
+          "durationMs": 1.000244140625
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 6,
+        "payload": {
+          "sequence": 6,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `inventory` (`warehouse`, `sku`, `quantity`, `source`, `status`) values (?, ?, ?, ?, default)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "north"
+            },
+            {
+              "type": "primitive",
+              "value": "keyboard"
+            },
+            {
+              "type": "primitive",
+              "value": 15
+            },
+            {
+              "type": "primitive",
+              "value": "supplier"
+            }
+          ],
+          "outcome": "failed",
+          "source": "query.ts",
+          "line": 18,
+          "durationMs": 2,
+          "error": {
+            "name": "Error",
+            "message": "Duplicate entry 'north-keyboard' for key 'inventory.PRIMARY'",
+            "stack": "Error: Duplicate entry 'north-keyboard' for key 'inventory.PRIMARY'\n    at queryError (quickjs/mysql-wasm/src/protocol.mjs:25:17)\n    at Worker.<anonymous> (quickjs/mysql-wasm/src/browser.mjs:23:36)"
+          }
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 7,
+        "payload": {
+          "sequence": 7,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "rollback",
+          "parameters": [],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 18,
+          "durationMs": 0.999755859375
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 8,
+        "payload": {
+          "label": "Atomic import rejected",
+          "values": [
+            {
+              "type": "primitive",
+              "value": "North already stocks this keyboard"
+            }
+          ],
+          "source": "query.ts",
+          "line": 22
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 9,
+        "payload": {
+          "sequence": 8,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `warehouse`, `sku`, `quantity`, `source`, `status` from `inventory` order by `inventory`.`warehouse`, `inventory`.`sku`",
+          "parameters": [],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 9,
+          "durationMs": 7
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 10,
+        "payload": {
+          "label": "Inventory after rollback",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "warehouse": {
+                      "type": "primitive",
+                      "value": "north"
+                    },
+                    "sku": {
+                      "type": "primitive",
+                      "value": "keyboard"
+                    },
+                    "quantity": {
+                      "type": "primitive",
+                      "value": 12
+                    },
+                    "source": {
+                      "type": "primitive",
+                      "value": "supplier"
+                    },
+                    "status": {
+                      "type": "primitive",
+                      "value": "received"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "warehouse": {
+                      "type": "primitive",
+                      "value": "north"
+                    },
+                    "sku": {
+                      "type": "primitive",
+                      "value": "mouse"
+                    },
+                    "quantity": {
+                      "type": "primitive",
+                      "value": 9
+                    },
+                    "source": {
+                      "type": "primitive",
+                      "value": "supplier"
+                    },
+                    "status": {
+                      "type": "primitive",
+                      "value": "received"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "warehouse": {
+                      "type": "primitive",
+                      "value": "south"
+                    },
+                    "sku": {
+                      "type": "primitive",
+                      "value": "keyboard"
+                    },
+                    "quantity": {
+                      "type": "primitive",
+                      "value": 7
+                    },
+                    "source": {
+                      "type": "primitive",
+                      "value": "supplier"
+                    },
+                    "status": {
+                      "type": "primitive",
+                      "value": "received"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 24
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 11,
+        "payload": {
+          "sequence": 9,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `inventory` (`warehouse`, `sku`, `quantity`, `source`, `status`) values (?, ?, ?, ?, default)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "north"
+            },
+            {
+              "type": "primitive",
+              "value": "cable"
+            },
+            {
+              "type": "primitive",
+              "value": 24
+            },
+            {
+              "type": "primitive",
+              "value": "supplier"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 27,
+          "durationMs": 1
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 12,
+        "payload": {
+          "sequence": 10,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `inventory` (`warehouse`, `sku`, `quantity`, `source`, `status`) values (?, ?, ?, ?, default)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "north"
+            },
+            {
+              "type": "primitive",
+              "value": "keyboard"
+            },
+            {
+              "type": "primitive",
+              "value": 15
+            },
+            {
+              "type": "primitive",
+              "value": "supplier"
+            }
+          ],
+          "outcome": "failed",
+          "source": "query.ts",
+          "line": 27,
+          "durationMs": 1.000244140625,
+          "error": {
+            "name": "Error",
+            "message": "Duplicate entry 'north-keyboard' for key 'inventory.PRIMARY'",
+            "stack": "Error: Duplicate entry 'north-keyboard' for key 'inventory.PRIMARY'\n    at queryError (quickjs/mysql-wasm/src/protocol.mjs:25:17)\n    at Worker.<anonymous> (quickjs/mysql-wasm/src/browser.mjs:23:36)"
+          }
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 13,
+        "payload": {
+          "label": "Chunk rejected",
+          "values": [
+            {
+              "type": "primitive",
+              "value": "North already stocks this keyboard"
+            }
+          ],
+          "source": "query.ts",
+          "line": 30
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 14,
+        "payload": {
+          "sequence": 11,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `warehouse`, `sku`, `quantity`, `source`, `status` from `inventory` order by `inventory`.`warehouse`, `inventory`.`sku`",
+          "parameters": [],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 9,
+          "durationMs": 1
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 15,
+        "payload": {
+          "label": "Inventory after partial commit",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "warehouse": {
+                      "type": "primitive",
+                      "value": "north"
+                    },
+                    "sku": {
+                      "type": "primitive",
+                      "value": "cable"
+                    },
+                    "quantity": {
+                      "type": "primitive",
+                      "value": 24
+                    },
+                    "source": {
+                      "type": "primitive",
+                      "value": "supplier"
+                    },
+                    "status": {
+                      "type": "primitive",
+                      "value": "received"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "warehouse": {
+                      "type": "primitive",
+                      "value": "north"
+                    },
+                    "sku": {
+                      "type": "primitive",
+                      "value": "keyboard"
+                    },
+                    "quantity": {
+                      "type": "primitive",
+                      "value": 12
+                    },
+                    "source": {
+                      "type": "primitive",
+                      "value": "supplier"
+                    },
+                    "status": {
+                      "type": "primitive",
+                      "value": "received"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "warehouse": {
+                      "type": "primitive",
+                      "value": "north"
+                    },
+                    "sku": {
+                      "type": "primitive",
+                      "value": "mouse"
+                    },
+                    "quantity": {
+                      "type": "primitive",
+                      "value": 9
+                    },
+                    "source": {
+                      "type": "primitive",
+                      "value": "supplier"
+                    },
+                    "status": {
+                      "type": "primitive",
+                      "value": "received"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "warehouse": {
+                      "type": "primitive",
+                      "value": "south"
+                    },
+                    "sku": {
+                      "type": "primitive",
+                      "value": "keyboard"
+                    },
+                    "quantity": {
+                      "type": "primitive",
+                      "value": 7
+                    },
+                    "source": {
+                      "type": "primitive",
+                      "value": "supplier"
+                    },
+                    "status": {
+                      "type": "primitive",
+                      "value": "received"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 32
+        }
+      }
+    ],
+    "cleanupErrors": [],
+    "cleanup": {
+      "guest": {
+        "mode": "graceful"
+      },
+      "database": {
+        "mode": "graceful"
+      }
+    },
+    "timings": {
+      "total": 2972,
+      "validate": 0.04499998688697815,
+      "resolve": 0.004999995231628418,
+      "load_artifacts": 520.4000000059605,
+      "compile": 164.6550000011921,
+      "evaluate_schema": 38.51500001549721,
+      "generate_bootstrap": 3.125,
+      "apply_bootstrap": 1222.574999988079,
+      "seed": 6.340000003576279,
+      "run": 23.685000002384186,
+      "inspect": 25.03499999642372,
+      "plan": 0.11499997973442078,
+      "cleanup": 875.5049999952316
+    },
+    "ok": true,
+    "outcome": "succeeded",
+    "transactions": [
+      {
+        "id": 1,
+        "phase": "run",
+        "outcome": "rolled_back",
+        "writes": "undone",
+        "statements": [
+          {
+            "sequence": 4,
+            "role": "begin"
+          },
+          {
+            "sequence": 5,
+            "role": "write"
+          },
+          {
+            "sequence": 6,
+            "role": "write"
+          },
+          {
+            "sequence": 7,
+            "role": "rollback"
+          }
+        ],
+        "durationMs": 7,
+        "source": "query.ts",
+        "line": 17,
+        "reason": "error",
+        "error": {
+          "name": "DrizzleQueryError",
+          "message": "Failed query: insert into `inventory` (`warehouse`, `sku`, `quantity`, `source`, `status`) values (?, ?, ?, ?, default)\nparams: north,keyboard,15,supplier"
+        }
+      }
+    ]
+  },
+  "guests": [
+    {
+      "imageId": "orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "lockDigest": "sha256-99db00a50a41f930b3da5212c21e22923dcad3047c6048a580ab8dae33439ed5"
+    }
+  ]
+}

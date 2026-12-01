@@ -1,0 +1,755 @@
+{
+  "recordingVersion": 1,
+  "snapshotDigest": "835f823be56f20cd3035fa14dbb09c86fdd9d1535fcd22298adc190c73313a2a",
+  "recordedAt": "2026-12-01T08:41:00.695Z",
+  "result": {
+    "version": 1,
+    "target": {
+      "dialect": "mysql"
+    },
+    "tuple": {
+      "id": "mysql-wasm__orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "target": {
+        "dialect": "mysql"
+      },
+      "ormVersion": "1.0.0-rc.6",
+      "kitVersion": "1.0.0-rc.6"
+    },
+    "random": {
+      "effectiveSeed": 1964684785,
+      "source": "generated",
+      "derivation": "crypto-u32-v1",
+      "generator": "mulberry32-v1"
+    },
+    "phases": [
+      {
+        "phase": "validate",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:56.915Z",
+        "durationMs": 0.04499998688697815
+      },
+      {
+        "phase": "resolve",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:56.915Z",
+        "durationMs": 0.010000020265579224
+      },
+      {
+        "phase": "load_artifacts",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:57.184Z",
+        "durationMs": 506.6299999952316
+      },
+      {
+        "phase": "compile",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:56.991Z",
+        "durationMs": 193.3949999809265
+      },
+      {
+        "phase": "evaluate_schema",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:57.692Z",
+        "durationMs": 40.0799999833107
+      },
+      {
+        "phase": "generate_bootstrap",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:57.732Z",
+        "durationMs": 2.979999989271164
+      },
+      {
+        "phase": "apply_bootstrap",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:57.735Z",
+        "durationMs": 1571.3900000154972
+      },
+      {
+        "phase": "seed",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:59.307Z",
+        "durationMs": 5.909999996423721
+      },
+      {
+        "phase": "run",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:59.314Z",
+        "durationMs": 53.53499999642372
+      },
+      {
+        "phase": "inspect",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:59.366Z",
+        "durationMs": 24.689999997615814
+      },
+      {
+        "phase": "plan",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:59.391Z",
+        "durationMs": 0.07500001788139343
+      },
+      {
+        "phase": "cleanup",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:40:59.392Z",
+        "durationMs": 841.2549999952316
+      }
+    ],
+    "diagnostics": [],
+    "sql": [
+      {
+        "sequence": 1,
+        "phase": "bootstrap",
+        "origin": "kit",
+        "kind": "generated",
+        "sql": "CREATE TABLE `inventory` (\n\t`warehouse` varchar(64) NOT NULL,\n\t`sku` varchar(64) NOT NULL,\n\t`quantity` int NOT NULL,\n\t`source` varchar(64) NOT NULL,\n\t`status` varchar(64) NOT NULL DEFAULT 'received',\n\tCONSTRAINT PRIMARY KEY(`warehouse`,`sku`)\n);\n",
+        "parameters": [],
+        "outcome": "succeeded"
+      },
+      {
+        "sequence": 2,
+        "phase": "bootstrap",
+        "origin": "adapter",
+        "kind": "executed",
+        "sql": "CREATE TABLE `inventory` (\n\t`warehouse` varchar(64) NOT NULL,\n\t`sku` varchar(64) NOT NULL,\n\t`quantity` int NOT NULL,\n\t`source` varchar(64) NOT NULL,\n\t`status` varchar(64) NOT NULL DEFAULT 'received',\n\tCONSTRAINT PRIMARY KEY(`warehouse`,`sku`)\n);\n",
+        "parameters": [],
+        "outcome": "succeeded",
+        "durationMs": 1570.999755859375
+      },
+      {
+        "sequence": 3,
+        "phase": "seed",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "insert into `inventory` (`warehouse`, `sku`, `quantity`, `source`, `status`) values (?, ?, ?, ?, default), (?, ?, ?, ?, default), (?, ?, ?, ?, default)",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": "north"
+          },
+          {
+            "type": "primitive",
+            "value": "keyboard"
+          },
+          {
+            "type": "primitive",
+            "value": 12
+          },
+          {
+            "type": "primitive",
+            "value": "supplier"
+          },
+          {
+            "type": "primitive",
+            "value": "north"
+          },
+          {
+            "type": "primitive",
+            "value": "mouse"
+          },
+          {
+            "type": "primitive",
+            "value": 9
+          },
+          {
+            "type": "primitive",
+            "value": "supplier"
+          },
+          {
+            "type": "primitive",
+            "value": "south"
+          },
+          {
+            "type": "primitive",
+            "value": "keyboard"
+          },
+          {
+            "type": "primitive",
+            "value": 7
+          },
+          {
+            "type": "primitive",
+            "value": "supplier"
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "seed.ts",
+        "line": 4,
+        "durationMs": 4
+      },
+      {
+        "sequence": 4,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "begin",
+        "parameters": [],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 10,
+        "durationMs": 1.999755859375
+      },
+      {
+        "sequence": 5,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "update `inventory` set `quantity` = ?, `status` = ? where ((`inventory`.`warehouse` = ?) and (`inventory`.`sku` = ?))",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 15
+          },
+          {
+            "type": "primitive",
+            "value": "recounted"
+          },
+          {
+            "type": "primitive",
+            "value": "north"
+          },
+          {
+            "type": "primitive",
+            "value": "keyboard"
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 13,
+        "durationMs": 6.000244140625
+      },
+      {
+        "sequence": 6,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "update `inventory` set `quantity` = ?, `status` = ? where ((`inventory`.`warehouse` = ?) and (`inventory`.`sku` = ?))",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 4
+          },
+          {
+            "type": "primitive",
+            "value": "recounted"
+          },
+          {
+            "type": "primitive",
+            "value": "north"
+          },
+          {
+            "type": "primitive",
+            "value": "mouse"
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 13,
+        "durationMs": 1.999755859375
+      },
+      {
+        "sequence": 7,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "commit",
+        "parameters": [],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 13,
+        "durationMs": 1.000244140625
+      },
+      {
+        "sequence": 8,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "select `warehouse`, `sku`, `quantity`, `source`, `status` from `inventory` order by `inventory`.`warehouse`, `inventory`.`sku`",
+        "parameters": [],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 23,
+        "durationMs": 8
+      }
+    ],
+    "logs": [],
+    "value": {
+      "type": "undefined"
+    },
+    "displays": [
+      {
+        "label": "Rows updated",
+        "values": [
+          {
+            "type": "primitive",
+            "value": 2
+          }
+        ],
+        "source": "query.ts",
+        "line": 22
+      },
+      {
+        "label": "Inventory",
+        "values": [
+          {
+            "type": "array",
+            "value": [
+              {
+                "type": "object",
+                "value": {
+                  "warehouse": {
+                    "type": "primitive",
+                    "value": "north"
+                  },
+                  "sku": {
+                    "type": "primitive",
+                    "value": "keyboard"
+                  },
+                  "quantity": {
+                    "type": "primitive",
+                    "value": 15
+                  },
+                  "source": {
+                    "type": "primitive",
+                    "value": "supplier"
+                  },
+                  "status": {
+                    "type": "primitive",
+                    "value": "recounted"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "warehouse": {
+                    "type": "primitive",
+                    "value": "north"
+                  },
+                  "sku": {
+                    "type": "primitive",
+                    "value": "mouse"
+                  },
+                  "quantity": {
+                    "type": "primitive",
+                    "value": 4
+                  },
+                  "source": {
+                    "type": "primitive",
+                    "value": "supplier"
+                  },
+                  "status": {
+                    "type": "primitive",
+                    "value": "recounted"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "warehouse": {
+                    "type": "primitive",
+                    "value": "south"
+                  },
+                  "sku": {
+                    "type": "primitive",
+                    "value": "keyboard"
+                  },
+                  "quantity": {
+                    "type": "primitive",
+                    "value": 7
+                  },
+                  "source": {
+                    "type": "primitive",
+                    "value": "supplier"
+                  },
+                  "status": {
+                    "type": "primitive",
+                    "value": "received"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": "query.ts",
+        "line": 23
+      }
+    ],
+    "events": [
+      {
+        "type": "sql",
+        "sequence": 1,
+        "payload": {
+          "sequence": 1,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `inventory` (\n\t`warehouse` varchar(64) NOT NULL,\n\t`sku` varchar(64) NOT NULL,\n\t`quantity` int NOT NULL,\n\t`source` varchar(64) NOT NULL,\n\t`status` varchar(64) NOT NULL DEFAULT 'received',\n\tCONSTRAINT PRIMARY KEY(`warehouse`,`sku`)\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 2,
+        "payload": {
+          "sequence": 2,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `inventory` (\n\t`warehouse` varchar(64) NOT NULL,\n\t`sku` varchar(64) NOT NULL,\n\t`quantity` int NOT NULL,\n\t`source` varchar(64) NOT NULL,\n\t`status` varchar(64) NOT NULL DEFAULT 'received',\n\tCONSTRAINT PRIMARY KEY(`warehouse`,`sku`)\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 1570.999755859375
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 3,
+        "payload": {
+          "sequence": 3,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `inventory` (`warehouse`, `sku`, `quantity`, `source`, `status`) values (?, ?, ?, ?, default), (?, ?, ?, ?, default), (?, ?, ?, ?, default)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "north"
+            },
+            {
+              "type": "primitive",
+              "value": "keyboard"
+            },
+            {
+              "type": "primitive",
+              "value": 12
+            },
+            {
+              "type": "primitive",
+              "value": "supplier"
+            },
+            {
+              "type": "primitive",
+              "value": "north"
+            },
+            {
+              "type": "primitive",
+              "value": "mouse"
+            },
+            {
+              "type": "primitive",
+              "value": 9
+            },
+            {
+              "type": "primitive",
+              "value": "supplier"
+            },
+            {
+              "type": "primitive",
+              "value": "south"
+            },
+            {
+              "type": "primitive",
+              "value": "keyboard"
+            },
+            {
+              "type": "primitive",
+              "value": 7
+            },
+            {
+              "type": "primitive",
+              "value": "supplier"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "seed.ts",
+          "line": 4,
+          "durationMs": 4
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 4,
+        "payload": {
+          "sequence": 4,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "begin",
+          "parameters": [],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 10,
+          "durationMs": 1.999755859375
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 5,
+        "payload": {
+          "sequence": 5,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "update `inventory` set `quantity` = ?, `status` = ? where ((`inventory`.`warehouse` = ?) and (`inventory`.`sku` = ?))",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 15
+            },
+            {
+              "type": "primitive",
+              "value": "recounted"
+            },
+            {
+              "type": "primitive",
+              "value": "north"
+            },
+            {
+              "type": "primitive",
+              "value": "keyboard"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 13,
+          "durationMs": 6.000244140625
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 6,
+        "payload": {
+          "sequence": 6,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "update `inventory` set `quantity` = ?, `status` = ? where ((`inventory`.`warehouse` = ?) and (`inventory`.`sku` = ?))",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 4
+            },
+            {
+              "type": "primitive",
+              "value": "recounted"
+            },
+            {
+              "type": "primitive",
+              "value": "north"
+            },
+            {
+              "type": "primitive",
+              "value": "mouse"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 13,
+          "durationMs": 1.999755859375
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 7,
+        "payload": {
+          "sequence": 7,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "commit",
+          "parameters": [],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 13,
+          "durationMs": 1.000244140625
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 8,
+        "payload": {
+          "label": "Rows updated",
+          "values": [
+            {
+              "type": "primitive",
+              "value": 2
+            }
+          ],
+          "source": "query.ts",
+          "line": 22
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 9,
+        "payload": {
+          "sequence": 8,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `warehouse`, `sku`, `quantity`, `source`, `status` from `inventory` order by `inventory`.`warehouse`, `inventory`.`sku`",
+          "parameters": [],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 23,
+          "durationMs": 8
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 10,
+        "payload": {
+          "label": "Inventory",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "warehouse": {
+                      "type": "primitive",
+                      "value": "north"
+                    },
+                    "sku": {
+                      "type": "primitive",
+                      "value": "keyboard"
+                    },
+                    "quantity": {
+                      "type": "primitive",
+                      "value": 15
+                    },
+                    "source": {
+                      "type": "primitive",
+                      "value": "supplier"
+                    },
+                    "status": {
+                      "type": "primitive",
+                      "value": "recounted"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "warehouse": {
+                      "type": "primitive",
+                      "value": "north"
+                    },
+                    "sku": {
+                      "type": "primitive",
+                      "value": "mouse"
+                    },
+                    "quantity": {
+                      "type": "primitive",
+                      "value": 4
+                    },
+                    "source": {
+                      "type": "primitive",
+                      "value": "supplier"
+                    },
+                    "status": {
+                      "type": "primitive",
+                      "value": "recounted"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "warehouse": {
+                      "type": "primitive",
+                      "value": "south"
+                    },
+                    "sku": {
+                      "type": "primitive",
+                      "value": "keyboard"
+                    },
+                    "quantity": {
+                      "type": "primitive",
+                      "value": 7
+                    },
+                    "source": {
+                      "type": "primitive",
+                      "value": "supplier"
+                    },
+                    "status": {
+                      "type": "primitive",
+                      "value": "received"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 23
+        }
+      }
+    ],
+    "cleanupErrors": [],
+    "cleanup": {
+      "guest": {
+        "mode": "graceful"
+      },
+      "database": {
+        "mode": "graceful"
+      }
+    },
+    "timings": {
+      "total": 3321,
+      "validate": 0.04499998688697815,
+      "resolve": 0.010000020265579224,
+      "load_artifacts": 506.6299999952316,
+      "compile": 193.3949999809265,
+      "evaluate_schema": 40.0799999833107,
+      "generate_bootstrap": 2.979999989271164,
+      "apply_bootstrap": 1571.3900000154972,
+      "seed": 5.909999996423721,
+      "run": 53.53499999642372,
+      "inspect": 24.689999997615814,
+      "plan": 0.07500001788139343,
+      "cleanup": 841.2549999952316
+    },
+    "ok": true,
+    "outcome": "succeeded",
+    "transactions": [
+      {
+        "id": 1,
+        "phase": "run",
+        "outcome": "committed",
+        "writes": "kept",
+        "statements": [
+          {
+            "sequence": 4,
+            "role": "begin"
+          },
+          {
+            "sequence": 5,
+            "role": "write"
+          },
+          {
+            "sequence": 6,
+            "role": "write"
+          },
+          {
+            "sequence": 7,
+            "role": "commit"
+          }
+        ],
+        "durationMs": 12,
+        "source": "query.ts",
+        "line": 10
+      }
+    ]
+  },
+  "guests": [
+    {
+      "imageId": "orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "lockDigest": "sha256-99db00a50a41f930b3da5212c21e22923dcad3047c6048a580ab8dae33439ed5"
+    }
+  ]
+}

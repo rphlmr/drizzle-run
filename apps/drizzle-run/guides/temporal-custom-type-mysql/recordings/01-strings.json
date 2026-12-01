@@ -1,0 +1,422 @@
+{
+  "recordingVersion": 1,
+  "snapshotDigest": "96d8a79fce7e76f87384a49e75223d2732e35b594a05985e4700a09d04ac6f82",
+  "recordedAt": "2026-12-01T08:42:44.085Z",
+  "result": {
+    "version": 1,
+    "target": {
+      "dialect": "mysql"
+    },
+    "tuple": {
+      "id": "mysql-wasm__orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "target": {
+        "dialect": "mysql"
+      },
+      "ormVersion": "1.0.0-rc.6",
+      "kitVersion": "1.0.0-rc.6"
+    },
+    "random": {
+      "effectiveSeed": 2218787233,
+      "source": "generated",
+      "derivation": "crypto-u32-v1",
+      "generator": "mulberry32-v1"
+    },
+    "phases": [
+      {
+        "phase": "validate",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:40.758Z",
+        "durationMs": 0.04999998211860657
+      },
+      {
+        "phase": "resolve",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:40.758Z",
+        "durationMs": 0.015000015497207642
+      },
+      {
+        "phase": "load_artifacts",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:40.986Z",
+        "durationMs": 451.03999999165535
+      },
+      {
+        "phase": "compile",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:40.816Z",
+        "durationMs": 169.5799999833107
+      },
+      {
+        "phase": "evaluate_schema",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:41.437Z",
+        "durationMs": 30.65999999642372
+      },
+      {
+        "phase": "generate_bootstrap",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:41.468Z",
+        "durationMs": 2.2249999940395355
+      },
+      {
+        "phase": "apply_bootstrap",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:41.471Z",
+        "durationMs": 1158.6400000154972
+      },
+      {
+        "phase": "seed",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:42.630Z",
+        "durationMs": 4.759999990463257
+      },
+      {
+        "phase": "run",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:42.635Z",
+        "durationMs": 7.46000000834465
+      },
+      {
+        "phase": "inspect",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:42.642Z",
+        "durationMs": 19.104999989271164
+      },
+      {
+        "phase": "plan",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:42.661Z",
+        "durationMs": 0.09000000357627869
+      },
+      {
+        "phase": "cleanup",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:42.662Z",
+        "durationMs": 905.9899999797344
+      }
+    ],
+    "diagnostics": [],
+    "sql": [
+      {
+        "sequence": 1,
+        "phase": "bootstrap",
+        "origin": "kit",
+        "kind": "generated",
+        "sql": "CREATE TABLE `bookings` (\n\t`id` int PRIMARY KEY,\n\t`title` varchar(255) NOT NULL,\n\t`starts_on` date NOT NULL,\n\t`follow_up` date\n);\n",
+        "parameters": [],
+        "outcome": "succeeded"
+      },
+      {
+        "sequence": 2,
+        "phase": "bootstrap",
+        "origin": "adapter",
+        "kind": "executed",
+        "sql": "CREATE TABLE `bookings` (\n\t`id` int PRIMARY KEY,\n\t`title` varchar(255) NOT NULL,\n\t`starts_on` date NOT NULL,\n\t`follow_up` date\n);\n",
+        "parameters": [],
+        "outcome": "succeeded",
+        "durationMs": 1158
+      },
+      {
+        "sequence": 3,
+        "phase": "seed",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "insert into `bookings` (`id`, `title`, `starts_on`, `follow_up`) values (?, ?, ?, ?), (?, ?, ?, ?)",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 1
+          },
+          {
+            "type": "primitive",
+            "value": "Workshop"
+          },
+          {
+            "type": "primitive",
+            "value": "2024-02-28"
+          },
+          {
+            "type": "primitive",
+            "value": null
+          },
+          {
+            "type": "primitive",
+            "value": 2
+          },
+          {
+            "type": "primitive",
+            "value": "Leap-day session"
+          },
+          {
+            "type": "primitive",
+            "value": "2024-02-29"
+          },
+          {
+            "type": "primitive",
+            "value": "2024-03-01"
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "seed.ts",
+        "line": 5,
+        "durationMs": 4
+      },
+      {
+        "sequence": 4,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "select `id`, `title`, `starts_on`, `follow_up` from `bookings` order by `bookings`.`id`",
+        "parameters": [],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 5,
+        "durationMs": 6.000244140625
+      }
+    ],
+    "logs": [],
+    "value": {
+      "type": "undefined"
+    },
+    "displays": [
+      {
+        "label": "String dates",
+        "values": [
+          {
+            "type": "array",
+            "value": [
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 1
+                  },
+                  "title": {
+                    "type": "primitive",
+                    "value": "Workshop"
+                  },
+                  "startsOn": {
+                    "type": "primitive",
+                    "value": "2024-02-28"
+                  },
+                  "followUp": {
+                    "type": "primitive",
+                    "value": null
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 2
+                  },
+                  "title": {
+                    "type": "primitive",
+                    "value": "Leap-day session"
+                  },
+                  "startsOn": {
+                    "type": "primitive",
+                    "value": "2024-02-29"
+                  },
+                  "followUp": {
+                    "type": "primitive",
+                    "value": "2024-03-01"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": "query.ts",
+        "line": 5
+      }
+    ],
+    "events": [
+      {
+        "type": "sql",
+        "sequence": 1,
+        "payload": {
+          "sequence": 1,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `bookings` (\n\t`id` int PRIMARY KEY,\n\t`title` varchar(255) NOT NULL,\n\t`starts_on` date NOT NULL,\n\t`follow_up` date\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 2,
+        "payload": {
+          "sequence": 2,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `bookings` (\n\t`id` int PRIMARY KEY,\n\t`title` varchar(255) NOT NULL,\n\t`starts_on` date NOT NULL,\n\t`follow_up` date\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 1158
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 3,
+        "payload": {
+          "sequence": 3,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `bookings` (`id`, `title`, `starts_on`, `follow_up`) values (?, ?, ?, ?), (?, ?, ?, ?)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": "Workshop"
+            },
+            {
+              "type": "primitive",
+              "value": "2024-02-28"
+            },
+            {
+              "type": "primitive",
+              "value": null
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": "Leap-day session"
+            },
+            {
+              "type": "primitive",
+              "value": "2024-02-29"
+            },
+            {
+              "type": "primitive",
+              "value": "2024-03-01"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "seed.ts",
+          "line": 5,
+          "durationMs": 4
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 4,
+        "payload": {
+          "sequence": 4,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `id`, `title`, `starts_on`, `follow_up` from `bookings` order by `bookings`.`id`",
+          "parameters": [],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 5,
+          "durationMs": 6.000244140625
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 5,
+        "payload": {
+          "label": "String dates",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 1
+                    },
+                    "title": {
+                      "type": "primitive",
+                      "value": "Workshop"
+                    },
+                    "startsOn": {
+                      "type": "primitive",
+                      "value": "2024-02-28"
+                    },
+                    "followUp": {
+                      "type": "primitive",
+                      "value": null
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 2
+                    },
+                    "title": {
+                      "type": "primitive",
+                      "value": "Leap-day session"
+                    },
+                    "startsOn": {
+                      "type": "primitive",
+                      "value": "2024-02-29"
+                    },
+                    "followUp": {
+                      "type": "primitive",
+                      "value": "2024-03-01"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 5
+        }
+      }
+    ],
+    "cleanupErrors": [],
+    "cleanup": {
+      "guest": {
+        "mode": "graceful"
+      },
+      "database": {
+        "mode": "graceful"
+      }
+    },
+    "timings": {
+      "total": 2813,
+      "validate": 0.04999998211860657,
+      "resolve": 0.015000015497207642,
+      "load_artifacts": 451.03999999165535,
+      "compile": 169.5799999833107,
+      "evaluate_schema": 30.65999999642372,
+      "generate_bootstrap": 2.2249999940395355,
+      "apply_bootstrap": 1158.6400000154972,
+      "seed": 4.759999990463257,
+      "run": 7.46000000834465,
+      "inspect": 19.104999989271164,
+      "plan": 0.09000000357627869,
+      "cleanup": 905.9899999797344
+    },
+    "ok": true,
+    "outcome": "succeeded"
+  },
+  "guests": [
+    {
+      "imageId": "orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "lockDigest": "sha256-99db00a50a41f930b3da5212c21e22923dcad3047c6048a580ab8dae33439ed5"
+    }
+  ]
+}

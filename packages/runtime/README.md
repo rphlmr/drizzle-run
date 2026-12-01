@@ -72,7 +72,7 @@ active children and prevents pending children from allocating an execution host.
 
 ## Execution and types
 
-The pinned catalog admits Legacy and rc.5 ORM/Kit images, including the Effect flavor, for PostgreSQL and SQLite.
+The pinned catalog admits Legacy, rc.5 and rc.6 ORM/Kit images for PostgreSQL, SQLite and MySQL. The Next images also offer the Effect flavor. MySQL projects use the mysql2 adapter, and its SQL engine is loaded when a run starts.
 Each execution owns a fresh QuickJS realm and temporary database. Schema, Kit, ORM, seed, and query share module
 identity inside that realm. The compiler binds approved imports to the selected image's dependency instances.
 

@@ -14,7 +14,7 @@ const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const guestsDir = join(rootDir, "guests");
 const runtimeManifestPath = join(rootDir, "packages/runtime/package.json");
 const guestCatalogPath = join(rootDir, "packages/core/src/releases/guest-catalog.generated.ts");
-const hostEngineNames = ["@electric-sql/pglite", "@sqlite.org/sqlite-wasm"];
+const hostEngineNames = ["@electric-sql/pglite", "@sqlite.org/sqlite-wasm", "mysql-wasm"];
 
 /**
  * Render the guest catalog
@@ -67,7 +67,7 @@ export async function renderGuestCatalog() {
   );
   const hostEngines = Object.fromEntries(
     hostEngineNames.map((name) => {
-      const version = runtimeManifest.dependencies?.[name];
+      const version = runtimeManifest.dependencies?.[name] ?? runtimeManifest.devDependencies?.[name];
 
       if (version === undefined) {
         throw new Error(`packages/runtime/package.json must depend on the host engine ${name}`);

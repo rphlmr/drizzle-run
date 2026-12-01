@@ -1,4 +1,4 @@
-import type { Dialect } from "@drizzle-run/core/catalog";
+import type { QueryPlansReport } from "@drizzle-run/core/contracts";
 import { serializeValue } from "@drizzle-run/core/contracts";
 import { describe, expect, it } from "vitest";
 
@@ -9,7 +9,7 @@ import { planQueries } from "./planner.ts";
 import { MAX_TIMED_COST } from "./postgres-adapter.ts";
 import { postgresTotalCost } from "./postgres-reading.ts";
 
-async function createBlogDatabase(dialect: Dialect): Promise<DatabaseEngine> {
+async function createBlogDatabase(dialect: QueryPlansReport["dialect"]): Promise<DatabaseEngine> {
   const engine = await createDatabaseEngine(dialect);
 
   for (const sql of BLOG_SCHEMA[dialect]) {
@@ -19,7 +19,11 @@ async function createBlogDatabase(dialect: Dialect): Promise<DatabaseEngine> {
   return engine;
 }
 
-async function queryRows(engine: DatabaseEngine, dialect: Dialect, sql: string): Promise<Record<string, unknown>[]> {
+async function queryRows(
+  engine: DatabaseEngine,
+  dialect: QueryPlansReport["dialect"],
+  sql: string,
+): Promise<Record<string, unknown>[]> {
   const request = dialect === "postgresql" ? { sql, params: [] } : { statement: sql };
   const result = (await engine.call("plan.query", request)) as { rows: Record<string, unknown>[] };
 

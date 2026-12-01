@@ -18,6 +18,7 @@ const STARTERS = [
     description: "A users table, seed data, and a short guide through your first run.",
   },
   { dialect: "sqlite", title: "SQLite", description: "The same starter project and guide on SQLite." },
+  { dialect: "mysql", title: "MySQL", description: "A first run with MySQL in the browser." },
 ] as const;
 
 /** The guided tour newcomers start from, offered before the blank starters. */

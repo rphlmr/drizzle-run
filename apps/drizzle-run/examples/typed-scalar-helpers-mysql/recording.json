@@ -1,0 +1,628 @@
+{
+  "recordingVersion": 1,
+  "snapshotDigest": "74482162befd7268aaa37b2f6e7e537cab7709a8a45a73d09e801e7894240749",
+  "recordedAt": "2026-12-01T08:42:08.834Z",
+  "result": {
+    "version": 1,
+    "target": {
+      "dialect": "mysql"
+    },
+    "tuple": {
+      "id": "mysql-wasm__orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "target": {
+        "dialect": "mysql"
+      },
+      "ormVersion": "1.0.0-rc.6",
+      "kitVersion": "1.0.0-rc.6"
+    },
+    "random": {
+      "effectiveSeed": 3452352470,
+      "source": "generated",
+      "derivation": "crypto-u32-v1",
+      "generator": "mulberry32-v1"
+    },
+    "phases": [
+      {
+        "phase": "validate",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:04.535Z",
+        "durationMs": 0.029999971389770508
+      },
+      {
+        "phase": "resolve",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:04.535Z",
+        "durationMs": 0.010000020265579224
+      },
+      {
+        "phase": "load_artifacts",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:04.841Z",
+        "durationMs": 490.3449999988079
+      },
+      {
+        "phase": "compile",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:04.606Z",
+        "durationMs": 234.65999999642372
+      },
+      {
+        "phase": "evaluate_schema",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:05.332Z",
+        "durationMs": 38.775000005960464
+      },
+      {
+        "phase": "generate_bootstrap",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:05.372Z",
+        "durationMs": 3.5049999952316284
+      },
+      {
+        "phase": "apply_bootstrap",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:05.376Z",
+        "durationMs": 2269.9900000095367
+      },
+      {
+        "phase": "seed",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:07.645Z",
+        "durationMs": 5.760000020265579
+      },
+      {
+        "phase": "run",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:07.651Z",
+        "durationMs": 43.375
+      },
+      {
+        "phase": "inspect",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:07.694Z",
+        "durationMs": 23.33500000834465
+      },
+      {
+        "phase": "plan",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:07.718Z",
+        "durationMs": 0.06000000238418579
+      },
+      {
+        "phase": "cleanup",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:07.718Z",
+        "durationMs": 845.1200000047684
+      }
+    ],
+    "diagnostics": [],
+    "sql": [
+      {
+        "sequence": 1,
+        "phase": "bootstrap",
+        "origin": "kit",
+        "kind": "generated",
+        "sql": "CREATE TABLE `authors` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL\n);\n",
+        "parameters": [],
+        "outcome": "succeeded"
+      },
+      {
+        "sequence": 2,
+        "phase": "bootstrap",
+        "origin": "kit",
+        "kind": "generated",
+        "sql": "CREATE TABLE `scores` (\n\t`id` int PRIMARY KEY,\n\t`author_id` int NOT NULL,\n\t`points` int\n);\n",
+        "parameters": [],
+        "outcome": "succeeded"
+      },
+      {
+        "sequence": 3,
+        "phase": "bootstrap",
+        "origin": "kit",
+        "kind": "generated",
+        "sql": "ALTER TABLE `scores` ADD CONSTRAINT `scores_author_id_authors_id_fkey` FOREIGN KEY (`author_id`) REFERENCES `authors`(`id`);",
+        "parameters": [],
+        "outcome": "succeeded"
+      },
+      {
+        "sequence": 4,
+        "phase": "bootstrap",
+        "origin": "adapter",
+        "kind": "executed",
+        "sql": "CREATE TABLE `authors` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL\n);\n",
+        "parameters": [],
+        "outcome": "succeeded",
+        "durationMs": 2246
+      },
+      {
+        "sequence": 5,
+        "phase": "bootstrap",
+        "origin": "adapter",
+        "kind": "executed",
+        "sql": "CREATE TABLE `scores` (\n\t`id` int PRIMARY KEY,\n\t`author_id` int NOT NULL,\n\t`points` int\n);\n",
+        "parameters": [],
+        "outcome": "succeeded",
+        "durationMs": 4.999755859375
+      },
+      {
+        "sequence": 6,
+        "phase": "bootstrap",
+        "origin": "adapter",
+        "kind": "executed",
+        "sql": "ALTER TABLE `scores` ADD CONSTRAINT `scores_author_id_authors_id_fkey` FOREIGN KEY (`author_id`) REFERENCES `authors`(`id`);",
+        "parameters": [],
+        "outcome": "succeeded",
+        "durationMs": 18.000244140625
+      },
+      {
+        "sequence": 7,
+        "phase": "seed",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "insert into `authors` (`id`, `name`) values (?, ?), (?, ?), (?, ?)",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 1
+          },
+          {
+            "type": "primitive",
+            "value": "Ada"
+          },
+          {
+            "type": "primitive",
+            "value": 2
+          },
+          {
+            "type": "primitive",
+            "value": "Grace"
+          },
+          {
+            "type": "primitive",
+            "value": 3
+          },
+          {
+            "type": "primitive",
+            "value": "Linus"
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "seed.ts",
+        "line": 5,
+        "durationMs": 3
+      },
+      {
+        "sequence": 8,
+        "phase": "seed",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "insert into `scores` (`id`, `author_id`, `points`) values (?, ?, ?), (?, ?, ?), (?, ?, ?)",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 1
+          },
+          {
+            "type": "primitive",
+            "value": 1
+          },
+          {
+            "type": "primitive",
+            "value": 10
+          },
+          {
+            "type": "primitive",
+            "value": 2
+          },
+          {
+            "type": "primitive",
+            "value": 1
+          },
+          {
+            "type": "primitive",
+            "value": null
+          },
+          {
+            "type": "primitive",
+            "value": 3
+          },
+          {
+            "type": "primitive",
+            "value": 3
+          },
+          {
+            "type": "primitive",
+            "value": 0
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "seed.ts",
+        "line": 10,
+        "durationMs": 0.999755859375
+      },
+      {
+        "sequence": 9,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "select `authors`.`name`, coalesce(max(`scores`.`points`), ?), count(`scores`.`id`) from `authors` left join `scores` on `scores`.`author_id` = `authors`.`id` group by `authors`.`id`, `authors`.`name` order by `authors`.`id`",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 0
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 7,
+        "durationMs": 11
+      }
+    ],
+    "logs": [],
+    "value": {
+      "type": "undefined"
+    },
+    "displays": [
+      {
+        "label": "Scores with a typed fallback",
+        "values": [
+          {
+            "type": "array",
+            "value": [
+              {
+                "type": "object",
+                "value": {
+                  "author": {
+                    "type": "primitive",
+                    "value": "Ada"
+                  },
+                  "bestScore": {
+                    "type": "primitive",
+                    "value": 10
+                  },
+                  "entries": {
+                    "type": "primitive",
+                    "value": 2
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "author": {
+                    "type": "primitive",
+                    "value": "Grace"
+                  },
+                  "bestScore": {
+                    "type": "primitive",
+                    "value": 0
+                  },
+                  "entries": {
+                    "type": "primitive",
+                    "value": 0
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "author": {
+                    "type": "primitive",
+                    "value": "Linus"
+                  },
+                  "bestScore": {
+                    "type": "primitive",
+                    "value": 0
+                  },
+                  "entries": {
+                    "type": "primitive",
+                    "value": 1
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": "query.ts",
+        "line": 18
+      }
+    ],
+    "events": [
+      {
+        "type": "sql",
+        "sequence": 1,
+        "payload": {
+          "sequence": 1,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `authors` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 2,
+        "payload": {
+          "sequence": 2,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `scores` (\n\t`id` int PRIMARY KEY,\n\t`author_id` int NOT NULL,\n\t`points` int\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 3,
+        "payload": {
+          "sequence": 3,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "ALTER TABLE `scores` ADD CONSTRAINT `scores_author_id_authors_id_fkey` FOREIGN KEY (`author_id`) REFERENCES `authors`(`id`);",
+          "parameters": [],
+          "outcome": "succeeded"
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 4,
+        "payload": {
+          "sequence": 4,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `authors` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 2246
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 5,
+        "payload": {
+          "sequence": 5,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `scores` (\n\t`id` int PRIMARY KEY,\n\t`author_id` int NOT NULL,\n\t`points` int\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 4.999755859375
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 6,
+        "payload": {
+          "sequence": 6,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "ALTER TABLE `scores` ADD CONSTRAINT `scores_author_id_authors_id_fkey` FOREIGN KEY (`author_id`) REFERENCES `authors`(`id`);",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 18.000244140625
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 7,
+        "payload": {
+          "sequence": 7,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `authors` (`id`, `name`) values (?, ?), (?, ?), (?, ?)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": "Ada"
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": "Grace"
+            },
+            {
+              "type": "primitive",
+              "value": 3
+            },
+            {
+              "type": "primitive",
+              "value": "Linus"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "seed.ts",
+          "line": 5,
+          "durationMs": 3
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 8,
+        "payload": {
+          "sequence": 8,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `scores` (`id`, `author_id`, `points`) values (?, ?, ?), (?, ?, ?), (?, ?, ?)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": 10
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": null
+            },
+            {
+              "type": "primitive",
+              "value": 3
+            },
+            {
+              "type": "primitive",
+              "value": 3
+            },
+            {
+              "type": "primitive",
+              "value": 0
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "seed.ts",
+          "line": 10,
+          "durationMs": 0.999755859375
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 9,
+        "payload": {
+          "sequence": 9,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `authors`.`name`, coalesce(max(`scores`.`points`), ?), count(`scores`.`id`) from `authors` left join `scores` on `scores`.`author_id` = `authors`.`id` group by `authors`.`id`, `authors`.`name` order by `authors`.`id`",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 0
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 7,
+          "durationMs": 11
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 10,
+        "payload": {
+          "label": "Scores with a typed fallback",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "author": {
+                      "type": "primitive",
+                      "value": "Ada"
+                    },
+                    "bestScore": {
+                      "type": "primitive",
+                      "value": 10
+                    },
+                    "entries": {
+                      "type": "primitive",
+                      "value": 2
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "author": {
+                      "type": "primitive",
+                      "value": "Grace"
+                    },
+                    "bestScore": {
+                      "type": "primitive",
+                      "value": 0
+                    },
+                    "entries": {
+                      "type": "primitive",
+                      "value": 0
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "author": {
+                      "type": "primitive",
+                      "value": "Linus"
+                    },
+                    "bestScore": {
+                      "type": "primitive",
+                      "value": 0
+                    },
+                    "entries": {
+                      "type": "primitive",
+                      "value": 1
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 18
+        }
+      }
+    ],
+    "cleanupErrors": [],
+    "cleanup": {
+      "guest": {
+        "mode": "graceful"
+      },
+      "database": {
+        "mode": "graceful"
+      }
+    },
+    "timings": {
+      "total": 4031,
+      "validate": 0.029999971389770508,
+      "resolve": 0.010000020265579224,
+      "load_artifacts": 490.3449999988079,
+      "compile": 234.65999999642372,
+      "evaluate_schema": 38.775000005960464,
+      "generate_bootstrap": 3.5049999952316284,
+      "apply_bootstrap": 2269.9900000095367,
+      "seed": 5.760000020265579,
+      "run": 43.375,
+      "inspect": 23.33500000834465,
+      "plan": 0.06000000238418579,
+      "cleanup": 845.1200000047684
+    },
+    "ok": true,
+    "outcome": "succeeded"
+  },
+  "guests": [
+    {
+      "imageId": "orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "lockDigest": "sha256-99db00a50a41f930b3da5212c21e22923dcad3047c6048a580ab8dae33439ed5"
+    }
+  ]
+}

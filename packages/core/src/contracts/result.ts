@@ -214,7 +214,13 @@ export interface DatabaseViewDescription {
 }
 
 /** The database after a run, in either dialect. */
-export type DatabaseDescription = PostgresDatabaseDescription | SqliteDatabaseDescription;
+export interface MysqlDatabaseDescription {
+  dialect: "mysql";
+  tables: readonly DatabaseTableDescription[];
+  views: readonly DatabaseViewDescription[];
+}
+
+export type DatabaseDescription = PostgresDatabaseDescription | SqliteDatabaseDescription | MysqlDatabaseDescription;
 
 /** A run error with the phase it happened in. */
 export interface ExecutionError extends SerializedError {

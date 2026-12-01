@@ -105,7 +105,12 @@ The host never evaluates project JavaScript. SQLite uses the official SQLite Was
 libSQL-compatible guest driver boundary. Browser and Node database workers each use a fresh memory-backed database;
 persistent VFS implementations are disabled. SQLite does not require OPFS or native database bindings.
 
-Only protocol bytes, progress, diagnostics, and serialized output cross the boundary. Dates, BigInts, bytes,
+MySQL uses an in-memory MySQL Community Server 9.7 WASM instance. The database worker loads its upstream
+module and worker assets on demand. The guest runs Drizzle's mysql2 adapter over the runtime's bounded query
+bridge. The bridge preserves positional rows and result headers, and leases the single connection for the
+duration of a transaction. MySQL's browser build requires the same cross-origin isolation as the browser SDK.
+
+Only database requests and replies, progress, diagnostics, and serialized output cross the boundary. Dates, BigInts, bytes,
 undefined values, transaction behavior, and database error codes must survive the boundary.
 
 ### Snapshot ownership

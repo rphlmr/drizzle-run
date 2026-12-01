@@ -28,6 +28,7 @@ const DIALECTS: readonly { value: DialectFilter; label: string }[] = [
   { value: "all", label: "All" },
   { value: "postgresql", label: "PostgreSQL" },
   { value: "sqlite", label: "SQLite" },
+  { value: "mysql", label: "MySQL" },
 ];
 
 const tabLinkClass = ({ isActive, isPending }: { isActive: boolean; isPending: boolean }) =>

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 
-import type { Dialect } from "@drizzle-run/core/catalog";
+import { DIALECTS, type Dialect } from "@drizzle-run/core/catalog";
 import { defineGuideManifest } from "@drizzle-run/core/guide";
 import { definePairManifest, PAIR_SIDES } from "@drizzle-run/core/pair";
 
@@ -10,7 +10,7 @@ import type { DrizzleRunGuideMeta, DrizzleRunStepMeta } from "./meta.ts";
 /** Use the same typed SQL helper in a selection and RQB extras. */
 export function createHelperApiGuide({ id, exampleId, dialect }: { id: string; exampleId: string; dialect: Dialect }) {
   const slug = `helper-apis-${dialect}`;
-  const helper = dialect === "sqlite" ? "jsonObject" : "jsonbBuildObject";
+  const helper = dialect === "postgresql" ? "jsonbBuildObject" : "jsonObject";
   const queries = [1, 2].map((side) =>
     readFileSync(new URL(`../examples/${slug}/sides/${side}/query.ts`, import.meta.url), "utf8"),
   );
@@ -23,7 +23,7 @@ export function createHelperApiGuide({ id, exampleId, dialect }: { id: string; e
     kind: "drizzle-run-guide",
     manifestVersion: 1,
     id,
-    title: `Typed helpers: SQL-like vs RQB (${dialect === "sqlite" ? "SQLite" : "PostgreSQL"})`,
+    title: `Typed helpers: SQL-like vs RQB (${DIALECTS[dialect].label})`,
     description: "Select typed JSON expressions with either API, then load nested author profiles.",
     project: definePairManifest({
       kind: "drizzle-run-pair",
@@ -75,13 +75,13 @@ export function createHelperApiGuide({ id, exampleId, dialect }: { id: string; e
         id: "03-contract",
         label: "Read the contract",
         title: "Keep the helper's representation rules",
-        body: `Open \`helpers.ts\`. The helper accepts built-in text, integer and boolean columns, plus JSON-compatible SQL expressions. Its type maps column data and nullability into a plain object. The \`& {}\` keeps that object expanded in editor hovers.\n\n${dialect === "sqlite" ? "SQLite needs explicit boolean conversion and a JSON text decoder. The helper's `.mapWith()` also runs when its expression is selected through RQB extras, including under the author relation." : "PostgreSQL returns the JSONB object through the driver. JSON construction does not run each nested column's decoder, so dates, bigint and custom types need an explicit representation."}\n\nA helper's \`SQL<T>\` type describes the result; it does not validate arbitrary JSON at runtime. Use \`with\` to load related records, and \`extras\` when a selected record needs a computed expression.`,
+        body: `Open \`helpers.ts\`. The helper accepts built-in text, integer and boolean columns, plus JSON-compatible SQL expressions. Its type maps column data and nullability into a plain object. The \`& {}\` keeps that object expanded in editor hovers.\n\n${dialect === "sqlite" ? "SQLite needs explicit boolean conversion and a JSON text decoder. The helper's `.mapWith()` also runs when its expression is selected through RQB extras, including under the author relation." : dialect === "mysql" ? "MySQL constructs a JSON value and the driver decodes it. The helper converts boolean columns explicitly because MySQL stores them as integers." : "PostgreSQL returns the JSONB object through the driver. JSON construction does not run each nested column's decoder, so dates, bigint and custom types need an explicit representation."}\n\nA helper's \`SQL<T>\` type describes the result; it does not validate arbitrary JSON at runtime. Use \`with\` to load related records, and \`extras\` when a selected record needs a computed expression.`,
         focus: { file: "helpers.ts", lines: [13, 27] },
         run: "none",
         links: [
           {
             label: "Build the helper step by step",
-            href: `/examples/${dialect === "sqlite" ? "reusable-helpers-sqlite" : "reusable-helpers"}`,
+            href: `/examples/${dialect === "postgresql" ? "reusable-helpers" : `reusable-helpers-${dialect}`}`,
           },
           { label: "Relational queries", href: "https://orm.drizzle.team/docs/rqb" },
           {

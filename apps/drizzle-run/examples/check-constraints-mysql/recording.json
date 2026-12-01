@@ -1,0 +1,700 @@
+{
+  "recordingVersion": 1,
+  "snapshotDigest": "954ea72acd454f66a7a0f7c53f17d7a0bc7db5a4d5e04075315566d37de021f6",
+  "recordedAt": "2026-12-01T08:42:15.882Z",
+  "result": {
+    "version": 1,
+    "target": {
+      "dialect": "mysql"
+    },
+    "tuple": {
+      "id": "mysql-wasm__orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "target": {
+        "dialect": "mysql"
+      },
+      "ormVersion": "1.0.0-rc.6",
+      "kitVersion": "1.0.0-rc.6"
+    },
+    "random": {
+      "effectiveSeed": 2797314274,
+      "source": "generated",
+      "derivation": "crypto-u32-v1",
+      "generator": "mulberry32-v1"
+    },
+    "phases": [
+      {
+        "phase": "validate",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:11.578Z",
+        "durationMs": 0.025000005960464478
+      },
+      {
+        "phase": "resolve",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:11.578Z",
+        "durationMs": 0.004999995231628418
+      },
+      {
+        "phase": "load_artifacts",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:11.850Z",
+        "durationMs": 476.2450000047684
+      },
+      {
+        "phase": "compile",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:11.654Z",
+        "durationMs": 195.16499999165535
+      },
+      {
+        "phase": "evaluate_schema",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:12.326Z",
+        "durationMs": 64.66000002622604
+      },
+      {
+        "phase": "generate_bootstrap",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:12.391Z",
+        "durationMs": 3.115000009536743
+      },
+      {
+        "phase": "apply_bootstrap",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:12.395Z",
+        "durationMs": 2245.494999974966
+      },
+      {
+        "phase": "seed",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:14.641Z",
+        "durationMs": 6.485000014305115
+      },
+      {
+        "phase": "run",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:14.648Z",
+        "durationMs": 19.58500000834465
+      },
+      {
+        "phase": "inspect",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:14.666Z",
+        "durationMs": 19.609999984502792
+      },
+      {
+        "phase": "plan",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:14.686Z",
+        "durationMs": 0.0650000274181366
+      },
+      {
+        "phase": "cleanup",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:14.687Z",
+        "durationMs": 895.5900000035763
+      }
+    ],
+    "diagnostics": [],
+    "sql": [
+      {
+        "sequence": 1,
+        "phase": "bootstrap",
+        "origin": "kit",
+        "kind": "generated",
+        "sql": "CREATE TABLE `products` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`price_cents` int NOT NULL,\n\t`discount_cents` int NOT NULL,\n\t`restock_threshold` int,\n\t`stock` int NOT NULL DEFAULT 0,\n\tCONSTRAINT `price_non_negative` CHECK(`products`.`price_cents` >= 0),\n\tCONSTRAINT `stock_non_negative` CHECK(`products`.`stock` >= 0),\n\tCONSTRAINT `discount_in_range` CHECK(`products`.`discount_cents` >= 0 and `products`.`discount_cents` <= `products`.`price_cents`),\n\tCONSTRAINT `threshold_non_negative` CHECK(`products`.`restock_threshold` >= 0)\n);\n",
+        "parameters": [],
+        "outcome": "succeeded"
+      },
+      {
+        "sequence": 2,
+        "phase": "bootstrap",
+        "origin": "adapter",
+        "kind": "executed",
+        "sql": "CREATE TABLE `products` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`price_cents` int NOT NULL,\n\t`discount_cents` int NOT NULL,\n\t`restock_threshold` int,\n\t`stock` int NOT NULL DEFAULT 0,\n\tCONSTRAINT `price_non_negative` CHECK(`products`.`price_cents` >= 0),\n\tCONSTRAINT `stock_non_negative` CHECK(`products`.`stock` >= 0),\n\tCONSTRAINT `discount_in_range` CHECK(`products`.`discount_cents` >= 0 and `products`.`discount_cents` <= `products`.`price_cents`),\n\tCONSTRAINT `threshold_non_negative` CHECK(`products`.`restock_threshold` >= 0)\n);\n",
+        "parameters": [],
+        "outcome": "succeeded",
+        "durationMs": 2244
+      },
+      {
+        "sequence": 3,
+        "phase": "seed",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "insert into `products` (`id`, `name`, `price_cents`, `discount_cents`, `restock_threshold`, `stock`) values (?, ?, ?, ?, default, default)",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 1
+          },
+          {
+            "type": "primitive",
+            "value": "SQL handbook"
+          },
+          {
+            "type": "primitive",
+            "value": 2000
+          },
+          {
+            "type": "primitive",
+            "value": 250
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "seed.ts",
+        "line": 5,
+        "durationMs": 6.000244140625
+      },
+      {
+        "sequence": 4,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "insert into `products` (`id`, `name`, `price_cents`, `discount_cents`, `restock_threshold`, `stock`) values (?, ?, ?, ?, default, ?)",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 2
+          },
+          {
+            "type": "primitive",
+            "value": "Invalid stock"
+          },
+          {
+            "type": "primitive",
+            "value": 1000
+          },
+          {
+            "type": "primitive",
+            "value": 0
+          },
+          {
+            "type": "primitive",
+            "value": -1
+          }
+        ],
+        "outcome": "failed",
+        "source": "query.ts",
+        "line": 29,
+        "durationMs": 2,
+        "error": {
+          "name": "Error",
+          "message": "Check constraint 'stock_non_negative' is violated.",
+          "stack": "Error: Check constraint 'stock_non_negative' is violated.\n    at queryError (quickjs/mysql-wasm/src/protocol.mjs:25:17)\n    at Worker.<anonymous> (quickjs/mysql-wasm/src/browser.mjs:23:36)"
+        }
+      },
+      {
+        "sequence": 5,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "update `products` set `discount_cents` = ? where `products`.`id` = ?",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 3000
+          },
+          {
+            "type": "primitive",
+            "value": 1
+          }
+        ],
+        "outcome": "failed",
+        "source": "query.ts",
+        "line": 38,
+        "durationMs": 4.00048828125,
+        "error": {
+          "name": "Error",
+          "message": "Check constraint 'discount_in_range' is violated.",
+          "stack": "Error: Check constraint 'discount_in_range' is violated.\n    at queryError (quickjs/mysql-wasm/src/protocol.mjs:25:17)\n    at Worker.<anonymous> (quickjs/mysql-wasm/src/browser.mjs:23:36)"
+        }
+      },
+      {
+        "sequence": 6,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "insert into `products` (`id`, `name`, `price_cents`, `discount_cents`, `restock_threshold`, `stock`) values (?, ?, ?, ?, ?, default)",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 3
+          },
+          {
+            "type": "primitive",
+            "value": "Pocket notes"
+          },
+          {
+            "type": "primitive",
+            "value": 500
+          },
+          {
+            "type": "primitive",
+            "value": 0
+          },
+          {
+            "type": "primitive",
+            "value": null
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 42,
+        "durationMs": 2
+      },
+      {
+        "sequence": 7,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "select `id`, `name`, `price_cents`, `discount_cents`, `restock_threshold`, `stock` from `products` order by `products`.`id`",
+        "parameters": [],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 46,
+        "durationMs": 7
+      }
+    ],
+    "logs": [],
+    "value": {
+      "type": "undefined"
+    },
+    "displays": [
+      {
+        "label": "stock_non_negative",
+        "values": [
+          {
+            "type": "object",
+            "value": {
+              "rejected": {
+                "type": "primitive",
+                "value": true
+              }
+            }
+          }
+        ],
+        "source": "query.ts",
+        "line": 15
+      },
+      {
+        "label": "discount_in_range",
+        "values": [
+          {
+            "type": "object",
+            "value": {
+              "rejected": {
+                "type": "primitive",
+                "value": true
+              }
+            }
+          }
+        ],
+        "source": "query.ts",
+        "line": 15
+      },
+      {
+        "label": "Stored products",
+        "values": [
+          {
+            "type": "array",
+            "value": [
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 1
+                  },
+                  "name": {
+                    "type": "primitive",
+                    "value": "SQL handbook"
+                  },
+                  "priceCents": {
+                    "type": "primitive",
+                    "value": 2000
+                  },
+                  "discountCents": {
+                    "type": "primitive",
+                    "value": 250
+                  },
+                  "restockThreshold": {
+                    "type": "primitive",
+                    "value": null
+                  },
+                  "stock": {
+                    "type": "primitive",
+                    "value": 0
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 3
+                  },
+                  "name": {
+                    "type": "primitive",
+                    "value": "Pocket notes"
+                  },
+                  "priceCents": {
+                    "type": "primitive",
+                    "value": 500
+                  },
+                  "discountCents": {
+                    "type": "primitive",
+                    "value": 0
+                  },
+                  "restockThreshold": {
+                    "type": "primitive",
+                    "value": null
+                  },
+                  "stock": {
+                    "type": "primitive",
+                    "value": 0
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": "query.ts",
+        "line": 46
+      }
+    ],
+    "events": [
+      {
+        "type": "sql",
+        "sequence": 1,
+        "payload": {
+          "sequence": 1,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `products` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`price_cents` int NOT NULL,\n\t`discount_cents` int NOT NULL,\n\t`restock_threshold` int,\n\t`stock` int NOT NULL DEFAULT 0,\n\tCONSTRAINT `price_non_negative` CHECK(`products`.`price_cents` >= 0),\n\tCONSTRAINT `stock_non_negative` CHECK(`products`.`stock` >= 0),\n\tCONSTRAINT `discount_in_range` CHECK(`products`.`discount_cents` >= 0 and `products`.`discount_cents` <= `products`.`price_cents`),\n\tCONSTRAINT `threshold_non_negative` CHECK(`products`.`restock_threshold` >= 0)\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 2,
+        "payload": {
+          "sequence": 2,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `products` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`price_cents` int NOT NULL,\n\t`discount_cents` int NOT NULL,\n\t`restock_threshold` int,\n\t`stock` int NOT NULL DEFAULT 0,\n\tCONSTRAINT `price_non_negative` CHECK(`products`.`price_cents` >= 0),\n\tCONSTRAINT `stock_non_negative` CHECK(`products`.`stock` >= 0),\n\tCONSTRAINT `discount_in_range` CHECK(`products`.`discount_cents` >= 0 and `products`.`discount_cents` <= `products`.`price_cents`),\n\tCONSTRAINT `threshold_non_negative` CHECK(`products`.`restock_threshold` >= 0)\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 2244
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 3,
+        "payload": {
+          "sequence": 3,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `products` (`id`, `name`, `price_cents`, `discount_cents`, `restock_threshold`, `stock`) values (?, ?, ?, ?, default, default)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": "SQL handbook"
+            },
+            {
+              "type": "primitive",
+              "value": 2000
+            },
+            {
+              "type": "primitive",
+              "value": 250
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "seed.ts",
+          "line": 5,
+          "durationMs": 6.000244140625
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 4,
+        "payload": {
+          "sequence": 4,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `products` (`id`, `name`, `price_cents`, `discount_cents`, `restock_threshold`, `stock`) values (?, ?, ?, ?, default, ?)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": "Invalid stock"
+            },
+            {
+              "type": "primitive",
+              "value": 1000
+            },
+            {
+              "type": "primitive",
+              "value": 0
+            },
+            {
+              "type": "primitive",
+              "value": -1
+            }
+          ],
+          "outcome": "failed",
+          "source": "query.ts",
+          "line": 29,
+          "durationMs": 2,
+          "error": {
+            "name": "Error",
+            "message": "Check constraint 'stock_non_negative' is violated.",
+            "stack": "Error: Check constraint 'stock_non_negative' is violated.\n    at queryError (quickjs/mysql-wasm/src/protocol.mjs:25:17)\n    at Worker.<anonymous> (quickjs/mysql-wasm/src/browser.mjs:23:36)"
+          }
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 5,
+        "payload": {
+          "label": "stock_non_negative",
+          "values": [
+            {
+              "type": "object",
+              "value": {
+                "rejected": {
+                  "type": "primitive",
+                  "value": true
+                }
+              }
+            }
+          ],
+          "source": "query.ts",
+          "line": 15
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 6,
+        "payload": {
+          "sequence": 5,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "update `products` set `discount_cents` = ? where `products`.`id` = ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 3000
+            },
+            {
+              "type": "primitive",
+              "value": 1
+            }
+          ],
+          "outcome": "failed",
+          "source": "query.ts",
+          "line": 38,
+          "durationMs": 4.00048828125,
+          "error": {
+            "name": "Error",
+            "message": "Check constraint 'discount_in_range' is violated.",
+            "stack": "Error: Check constraint 'discount_in_range' is violated.\n    at queryError (quickjs/mysql-wasm/src/protocol.mjs:25:17)\n    at Worker.<anonymous> (quickjs/mysql-wasm/src/browser.mjs:23:36)"
+          }
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 7,
+        "payload": {
+          "label": "discount_in_range",
+          "values": [
+            {
+              "type": "object",
+              "value": {
+                "rejected": {
+                  "type": "primitive",
+                  "value": true
+                }
+              }
+            }
+          ],
+          "source": "query.ts",
+          "line": 15
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 8,
+        "payload": {
+          "sequence": 6,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `products` (`id`, `name`, `price_cents`, `discount_cents`, `restock_threshold`, `stock`) values (?, ?, ?, ?, ?, default)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 3
+            },
+            {
+              "type": "primitive",
+              "value": "Pocket notes"
+            },
+            {
+              "type": "primitive",
+              "value": 500
+            },
+            {
+              "type": "primitive",
+              "value": 0
+            },
+            {
+              "type": "primitive",
+              "value": null
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 42,
+          "durationMs": 2
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 9,
+        "payload": {
+          "sequence": 7,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `id`, `name`, `price_cents`, `discount_cents`, `restock_threshold`, `stock` from `products` order by `products`.`id`",
+          "parameters": [],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 46,
+          "durationMs": 7
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 10,
+        "payload": {
+          "label": "Stored products",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 1
+                    },
+                    "name": {
+                      "type": "primitive",
+                      "value": "SQL handbook"
+                    },
+                    "priceCents": {
+                      "type": "primitive",
+                      "value": 2000
+                    },
+                    "discountCents": {
+                      "type": "primitive",
+                      "value": 250
+                    },
+                    "restockThreshold": {
+                      "type": "primitive",
+                      "value": null
+                    },
+                    "stock": {
+                      "type": "primitive",
+                      "value": 0
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 3
+                    },
+                    "name": {
+                      "type": "primitive",
+                      "value": "Pocket notes"
+                    },
+                    "priceCents": {
+                      "type": "primitive",
+                      "value": 500
+                    },
+                    "discountCents": {
+                      "type": "primitive",
+                      "value": 0
+                    },
+                    "restockThreshold": {
+                      "type": "primitive",
+                      "value": null
+                    },
+                    "stock": {
+                      "type": "primitive",
+                      "value": 0
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 46
+        }
+      }
+    ],
+    "cleanupErrors": [],
+    "cleanup": {
+      "guest": {
+        "mode": "graceful"
+      },
+      "database": {
+        "mode": "graceful"
+      }
+    },
+    "timings": {
+      "total": 4008,
+      "validate": 0.025000005960464478,
+      "resolve": 0.004999995231628418,
+      "load_artifacts": 476.2450000047684,
+      "compile": 195.16499999165535,
+      "evaluate_schema": 64.66000002622604,
+      "generate_bootstrap": 3.115000009536743,
+      "apply_bootstrap": 2245.494999974966,
+      "seed": 6.485000014305115,
+      "run": 19.58500000834465,
+      "inspect": 19.609999984502792,
+      "plan": 0.0650000274181366,
+      "cleanup": 895.5900000035763
+    },
+    "ok": true,
+    "outcome": "succeeded"
+  },
+  "guests": [
+    {
+      "imageId": "orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "lockDigest": "sha256-99db00a50a41f930b3da5212c21e22923dcad3047c6048a580ab8dae33439ed5"
+    }
+  ]
+}

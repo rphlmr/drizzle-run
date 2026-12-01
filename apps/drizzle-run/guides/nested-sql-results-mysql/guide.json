@@ -1,0 +1,118 @@
+{
+  "kind": "drizzle-run-guide",
+  "manifestVersion": 1,
+  "id": "28b51054-59d9-4ac7-a7fe-93e80f957f40",
+  "title": "Build nested SQL results on MySQL",
+  "description": "Use JSON objects and independent aggregates to return one row per file.",
+  "project": {
+    "kind": "drizzle-run",
+    "manifestVersion": 1,
+    "target": {
+      "dialect": "mysql"
+    },
+    "dependencies": {
+      "drizzle-orm": "1.0.0-rc.6",
+      "drizzle-kit": "1.0.0-rc.6"
+    },
+    "files": {
+      "schema.ts": "import { defineRelations } from \"drizzle-orm\";\nimport { int, mysqlTable, primaryKey, varchar } from \"drizzle-orm/mysql-core\";\n\nexport const users = mysqlTable(\"users\", {\n  id: int(\"id\").primaryKey(),\n  name: varchar(\"name\", { length: 255 }).notNull(),\n});\n\nexport const files = mysqlTable(\"files\", {\n  id: int(\"id\").primaryKey(),\n  name: varchar(\"name\", { length: 255 }).notNull(),\n});\n\nexport const comments = mysqlTable(\"comments\", {\n  id: int(\"id\").primaryKey(),\n  fileId: int(\"file_id\").notNull().references(() => files.id),\n  authorId: int(\"author_id\").notNull().references(() => users.id),\n  text: varchar(\"text\", { length: 255 }),\n});\n\nexport const tags = mysqlTable(\"tags\", {\n  id: int(\"id\").primaryKey(),\n  name: varchar(\"name\", { length: 255 }).notNull(),\n});\n\nexport const fileTags = mysqlTable(\"file_tags\", {\n  fileId: int(\"file_id\").notNull().references(() => files.id),\n  tagId: int(\"tag_id\").notNull().references(() => tags.id),\n}, (table) => [primaryKey({ columns: [table.fileId, table.tagId] })]);\n\nexport const relations = defineRelations({ users, files, comments, tags, fileTags }, (r) => ({\n  files: {\n    comments: r.many.comments(),\n    tags: r.many.tags({\n      from: r.files.id.through(r.fileTags.fileId),\n      to: r.tags.id.through(r.fileTags.tagId),\n    }),\n  },\n  comments: {\n    file: r.one.files({ from: r.comments.fileId, to: r.files.id }),\n    author: r.one.users({ from: r.comments.authorId, to: r.users.id }),\n  },\n}));\n",
+      "seed.ts": "import { db } from \"@drizzle-run/runtime/context\";\n\nimport { comments, files, fileTags, tags, users } from \"./schema\";\n\nawait db.insert(users).values([{ id: 1, name: \"Ada\" }, { id: 2, name: \"Grace\" }]);\nawait db.insert(files).values([\n  { id: 1, name: \"Launch notes\" },\n  { id: 2, name: \"Empty draft\" },\n  { id: 3, name: \"Design sketch\" },\n]);\nawait db.insert(comments).values([\n  { id: 1, fileId: 1, authorId: 1, text: \"Ready to review\" },\n  { id: 2, fileId: 1, authorId: 2, text: null },\n  { id: 3, fileId: 3, authorId: 1, text: \"Keep this version\" },\n]);\nawait db.insert(tags).values([\n  { id: 1, name: \"release\" },\n  { id: 2, name: \"review\" },\n  { id: 3, name: \"team\" },\n]);\nawait db.insert(fileTags).values([\n  { fileId: 1, tagId: 1 },\n  { fileId: 1, tagId: 2 },\n  { fileId: 1, tagId: 3 },\n  { fileId: 3, tagId: 2 },\n]);\n",
+      "query.ts": "import { db } from \"@drizzle-run/runtime/context\";\nimport { eq } from \"drizzle-orm\";\n\nimport { comments, files, fileTags, tags } from \"./schema\";\n\nconst joined = await db.select({\n  file: files.name,\n  commentId: comments.id,\n  text: comments.text,\n  tag: tags.name,\n}).from(files)\n  .leftJoin(comments, eq(comments.fileId, files.id))\n  .leftJoin(fileTags, eq(fileTags.fileId, files.id))\n  .leftJoin(tags, eq(tags.id, fileTags.tagId))\n  .orderBy(files.id, comments.id, tags.id);\n\n$.display(\"Joined rows\", joined);\n"
+    },
+    "entrypoints": {
+      "schema": "schema.ts",
+      "seed": "seed.ts",
+      "run": "query.ts"
+    }
+  },
+  "steps": [
+    {
+      "type": "walkthrough",
+      "id": "01-joins",
+      "label": "Joined rows",
+      "title": "See why the file repeats",
+      "body": "Each comment pairs with each tag for the same file. Run the query to see six rows for the file with two comments and three tags.",
+      "focus": {
+        "file": "query.ts",
+        "lines": [
+          6,
+          15
+        ]
+      },
+      "run": "required",
+      "highlight": {
+        "displays": [
+          "Joined rows"
+        ]
+      },
+      "meta": {
+        "summary": "Join both child tables and inspect the repeated rows."
+      }
+    },
+    {
+      "type": "walkthrough",
+      "id": "02-object",
+      "label": "JSON object",
+      "title": "Nest a comment and its author",
+      "body": "Use `json_object` for the comment and a second call for its author. A real comment can have null text. The comment ID still identifies it. The TypeScript type on `sql<Comment>` describes the result shape.",
+      "edits": [
+        {
+          "file": "query.ts",
+          "write": "import { db } from \"@drizzle-run/runtime/context\";\nimport { eq, sql } from \"drizzle-orm\";\nimport { comments, files, users } from \"./schema\";\n\ntype Comment = { id: number; text: string | null; author: { id: number; name: string } };\n\nconst rows = await db.select({\n  file: files.name,\n  comment: sql<Comment>`json_object(\n    'id', ${comments.id}, 'text', ${comments.text},\n    'author', json_object('id', ${users.id}, 'name', ${users.name})\n  )`,\n}).from(files)\n  .innerJoin(comments, eq(comments.fileId, files.id))\n  .innerJoin(users, eq(comments.authorId, users.id))\n  .orderBy(files.id, comments.id);\n\n$.display(\"One object per comment\", rows);\n"
+        }
+      ],
+      "run": "required",
+      "highlight": {
+        "displays": [
+          "One object per comment"
+        ]
+      },
+      "meta": {
+        "summary": "Build one JSON object per comment."
+      }
+    },
+    {
+      "type": "walkthrough",
+      "id": "03-aggregate",
+      "label": "Arrays",
+      "title": "Group each child table before joining",
+      "body": "Each subquery uses `json_arrayagg` to produce one array per file. Join the arrays back to the files and use `coalesce` with `json_array()` for empty groups. MySQL's grouped aggregate leaves element order unspecified, so the example sorts the arrays by ID after reading.",
+      "edits": [
+        {
+          "file": "query.ts",
+          "write": "import { db } from \"@drizzle-run/runtime/context\";\nimport { eq, exists, sql } from \"drizzle-orm\";\n\nimport { comments, files, fileTags, tags, users } from \"./schema\";\n\n// sql<T> describes the result; it does not validate JSON or decode nested dates.\n// These objects contain only integer IDs, text and null.\ntype Comment = Pick<typeof comments.$inferSelect, \"id\" | \"text\"> & {\n  author: Pick<typeof users.$inferSelect, \"id\" | \"name\">;\n};\ntype Tag = Pick<typeof tags.$inferSelect, \"id\" | \"name\">;\n\nconst commentsByFile = db\n  .select({\n    fileId: comments.fileId,\n    comments: sql<Comment[]>`json_arrayagg(\n      json_object(\n        'id', ${comments.id},\n        'text', ${comments.text},\n        'author', json_object('id', ${users.id}, 'name', ${users.name})\n      ))`.as(\"comments\"),\n  })\n  .from(comments)\n  .innerJoin(users, eq(comments.authorId, users.id))\n  .groupBy(comments.fileId)\n  .as(\"comments_by_file\");\n\nconst tagsByFile = db\n  .select({\n    fileId: fileTags.fileId,\n    tags: sql<Tag[]>`json_arrayagg(\n      json_object('id', ${tags.id}, 'name', ${tags.name}))`.as(\"tags\"),\n  })\n  .from(fileTags)\n  .innerJoin(tags, eq(fileTags.tagId, tags.id))\n  .groupBy(fileTags.fileId)\n  .as(\"tags_by_file\");\n\nconst selection = {\n  id: files.id,\n  name: files.name,\n  // A missing group becomes null after the LEFT JOIN, so coalesce here.\n  comments: sql<Comment[]>`coalesce(${commentsByFile.comments}, json_array())`,\n  tags: sql<Tag[]>`coalesce(${tagsByFile.tags}, json_array())`,\n};\n\nconst allFiles = await db.select(selection).from(files)\n  .leftJoin(commentsByFile, eq(commentsByFile.fileId, files.id))\n  .leftJoin(tagsByFile, eq(tagsByFile.fileId, files.id))\n  .orderBy(files.id);\n\nfunction orderChildren(rows: typeof allFiles) {\n  for (const file of rows) {\n    file.comments.sort((left, right) => left.id - right.id);\n    file.tags.sort((left, right) => left.id - right.id);\n  }\n  return rows;\n}\n\n$.display(\"Files with comments and tags\", orderChildren(allFiles));\n\n// Filter the files by membership, without trimming the returned tag arrays.\nconst tagId = 1;\nconst matchingTag = db.select({ fileId: fileTags.fileId }).from(fileTags)\n  .where(sql`${fileTags.fileId} = ${files.id} and ${fileTags.tagId} = ${tagId}`);\n\nconst matchingFiles = await db.select(selection).from(files)\n  .leftJoin(commentsByFile, eq(commentsByFile.fileId, files.id))\n  .leftJoin(tagsByFile, eq(tagsByFile.fileId, files.id))\n  .where(exists(matchingTag))\n  .orderBy(files.id);\n\n$.display(\"Files tagged release, with all their tags\", orderChildren(matchingFiles));\n"
+        }
+      ],
+      "run": "required",
+      "highlight": {
+        "displays": [
+          "Files with comments and tags"
+        ]
+      },
+      "meta": {
+        "summary": "Read a single row per file with both child arrays."
+      }
+    },
+    {
+      "type": "walkthrough",
+      "id": "04-filter",
+      "label": "Membership",
+      "title": "Keep all tags on matching files",
+      "body": "The `exists` subquery filters the outer files by tag membership. The aggregate still runs over all tags on each matching file. Run again to compare the two result cards.",
+      "run": "required",
+      "highlight": {
+        "displays": [
+          "Files tagged release, with all their tags"
+        ]
+      },
+      "meta": {
+        "summary": "Filter files by membership and keep their full arrays."
+      }
+    }
+  ],
+  "meta": {
+    "slug": "nested-sql-results-mysql",
+    "status": "published",
+    "example": "10480069-d560-5d6b-a5c5-41fdbe798d1a"
+  }
+}

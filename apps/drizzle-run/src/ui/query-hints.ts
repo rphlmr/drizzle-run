@@ -47,6 +47,13 @@ const hintsByDialect: Record<Dialect, readonly [RegExp, QueryHint][]> = {
     [/\bnull value in column "[^"]+".* violates not-null constraint\b/, requiredValue],
     [/\bviolates foreign key constraint\b/, missingReference],
   ],
+  mysql: [
+    [/Table '[^']+' doesn't exist/, missingTable],
+    [/Unknown column '/, missingColumn],
+    [/Duplicate entry /, uniqueValue],
+    [/Column '[^']+' cannot be null/, requiredValue],
+    [/foreign key constraint fails/, missingReference],
+  ],
   sqlite: [
     [/\bno such table: /, missingTable],
     [/\bno such column: |\bhas no column named /, missingColumn],

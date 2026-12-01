@@ -55,6 +55,7 @@ const DATABASES: readonly { value: "all" | CommunityDialect; label: string }[] =
   { value: "all", label: "Any database" },
   { value: "postgresql", label: "PostgreSQL" },
   { value: "sqlite", label: "SQLite" },
+  { value: "mysql", label: "MySQL" },
 ];
 
 const TOPIC_FILTERS: readonly { value: CommunityTopic; label: string }[] = [

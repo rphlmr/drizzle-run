@@ -1,0 +1,1280 @@
+{
+  "recordingVersion": 1,
+  "snapshotDigest": "263ffbd3e8af69b253d5f1b7cff0f0562fa0d655f6bb5c9dbdecd06a24709b98",
+  "recordedAt": "2026-12-01T08:42:08.864Z",
+  "result": {
+    "version": 1,
+    "target": {
+      "dialect": "mysql"
+    },
+    "tuple": {
+      "id": "mysql-wasm__orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "target": {
+        "dialect": "mysql"
+      },
+      "ormVersion": "1.0.0-rc.6",
+      "kitVersion": "1.0.0-rc.6"
+    },
+    "random": {
+      "effectiveSeed": 108336830,
+      "source": "generated",
+      "derivation": "crypto-u32-v1",
+      "generator": "mulberry32-v1"
+    },
+    "phases": [
+      {
+        "phase": "validate",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:04.545Z",
+        "durationMs": 0.04000002145767212
+      },
+      {
+        "phase": "resolve",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:04.545Z",
+        "durationMs": 0.004999995231628418
+      },
+      {
+        "phase": "load_artifacts",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:04.820Z",
+        "durationMs": 493.4500000178814
+      },
+      {
+        "phase": "compile",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:04.609Z",
+        "durationMs": 210.09999999403954
+      },
+      {
+        "phase": "evaluate_schema",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:05.313Z",
+        "durationMs": 38.09499999880791
+      },
+      {
+        "phase": "generate_bootstrap",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:05.352Z",
+        "durationMs": 2.354999989271164
+      },
+      {
+        "phase": "apply_bootstrap",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:05.355Z",
+        "durationMs": 2276.300000011921
+      },
+      {
+        "phase": "seed",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:07.631Z",
+        "durationMs": 5.280000001192093
+      },
+      {
+        "phase": "run",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:07.637Z",
+        "durationMs": 59.50499999523163
+      },
+      {
+        "phase": "inspect",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:07.695Z",
+        "durationMs": 19.67500001192093
+      },
+      {
+        "phase": "plan",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:07.715Z",
+        "durationMs": 0.06000000238418579
+      },
+      {
+        "phase": "cleanup",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:07.716Z",
+        "durationMs": 847.8149999976158
+      }
+    ],
+    "diagnostics": [],
+    "sql": [
+      {
+        "sequence": 1,
+        "phase": "bootstrap",
+        "origin": "kit",
+        "kind": "generated",
+        "sql": "CREATE TABLE `users` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`preferences` json NOT NULL DEFAULT ('{}')\n);\n",
+        "parameters": [],
+        "outcome": "succeeded"
+      },
+      {
+        "sequence": 2,
+        "phase": "bootstrap",
+        "origin": "adapter",
+        "kind": "executed",
+        "sql": "CREATE TABLE `users` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`preferences` json NOT NULL DEFAULT ('{}')\n);\n",
+        "parameters": [],
+        "outcome": "succeeded",
+        "durationMs": 2275.000244140625
+      },
+      {
+        "sequence": 3,
+        "phase": "seed",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "insert into `users` (`id`, `name`, `preferences`) values (?, ?, ?), (?, ?, ?), (?, ?, ?)",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 1
+          },
+          {
+            "type": "primitive",
+            "value": "Ada"
+          },
+          {
+            "type": "primitive",
+            "value": "{\"theme\":\"dark\",\"notifications\":{\"email\":true,\"sms\":true}}"
+          },
+          {
+            "type": "primitive",
+            "value": 2
+          },
+          {
+            "type": "primitive",
+            "value": "Grace"
+          },
+          {
+            "type": "primitive",
+            "value": "{\"theme\":\"light\",\"notifications\":{}}"
+          },
+          {
+            "type": "primitive",
+            "value": 3
+          },
+          {
+            "type": "primitive",
+            "value": "Linus"
+          },
+          {
+            "type": "primitive",
+            "value": "{\"theme\":\"dark\"}"
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "seed.ts",
+        "line": 5,
+        "durationMs": 4.999755859375
+      },
+      {
+        "sequence": 4,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "select `id`, `name`, `preferences` from `users` order by `users`.`id`",
+        "parameters": [],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 6,
+        "durationMs": 8.999755859375
+      },
+      {
+        "sequence": 5,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "update `users` set `preferences` = json_set(`users`.`preferences`, ?, cast(? as json)) where `users`.`id` = ?",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": "$.notifications.email"
+          },
+          {
+            "type": "primitive",
+            "value": "false"
+          },
+          {
+            "type": "primitive",
+            "value": 1
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 16,
+        "durationMs": 5
+      },
+      {
+        "sequence": 6,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "select `id`, `name`, `preferences` from `users` where `users`.`id` = ?",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 1
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 20,
+        "durationMs": 2
+      },
+      {
+        "sequence": 7,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "update `users` set `preferences` = json_set(`users`.`preferences`, ?, cast(? as json)) where `users`.`id` = ?",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": "$.notifications.email"
+          },
+          {
+            "type": "primitive",
+            "value": "false"
+          },
+          {
+            "type": "primitive",
+            "value": 3
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 16,
+        "durationMs": 1
+      },
+      {
+        "sequence": 8,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "select `id`, `name`, `preferences` from `users` where `users`.`id` = ?",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 3
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 20,
+        "durationMs": 1.000244140625
+      },
+      {
+        "sequence": 9,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "update `users` set `preferences` = json_set(`users`.`preferences`, '$.notifications', json_object('email', cast(? as json))) where `users`.`id` = ?",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": "false"
+          },
+          {
+            "type": "primitive",
+            "value": 3
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 24,
+        "durationMs": 1
+      },
+      {
+        "sequence": 10,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "select `id`, `name`, `preferences` from `users` where `users`.`id` = ?",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 3
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 31,
+        "durationMs": 2
+      },
+      {
+        "sequence": 11,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "select `id`, `name`, `preferences` from `users` order by `users`.`id`",
+        "parameters": [],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 32,
+        "durationMs": 2
+      }
+    ],
+    "logs": [],
+    "value": {
+      "type": "undefined"
+    },
+    "displays": [
+      {
+        "label": "Before",
+        "values": [
+          {
+            "type": "array",
+            "value": [
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 1
+                  },
+                  "name": {
+                    "type": "primitive",
+                    "value": "Ada"
+                  },
+                  "preferences": {
+                    "type": "object",
+                    "value": {
+                      "theme": {
+                        "type": "primitive",
+                        "value": "dark"
+                      },
+                      "notifications": {
+                        "type": "object",
+                        "value": {
+                          "sms": {
+                            "type": "primitive",
+                            "value": true
+                          },
+                          "email": {
+                            "type": "primitive",
+                            "value": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 2
+                  },
+                  "name": {
+                    "type": "primitive",
+                    "value": "Grace"
+                  },
+                  "preferences": {
+                    "type": "object",
+                    "value": {
+                      "theme": {
+                        "type": "primitive",
+                        "value": "light"
+                      },
+                      "notifications": {
+                        "type": "object",
+                        "value": {}
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 3
+                  },
+                  "name": {
+                    "type": "primitive",
+                    "value": "Linus"
+                  },
+                  "preferences": {
+                    "type": "object",
+                    "value": {
+                      "theme": {
+                        "type": "primitive",
+                        "value": "dark"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": "query.ts",
+        "line": 6
+      },
+      {
+        "label": "Ada keeps her other preferences",
+        "values": [
+          {
+            "type": "array",
+            "value": [
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 1
+                  },
+                  "name": {
+                    "type": "primitive",
+                    "value": "Ada"
+                  },
+                  "preferences": {
+                    "type": "object",
+                    "value": {
+                      "theme": {
+                        "type": "primitive",
+                        "value": "dark"
+                      },
+                      "notifications": {
+                        "type": "object",
+                        "value": {
+                          "sms": {
+                            "type": "primitive",
+                            "value": true
+                          },
+                          "email": {
+                            "type": "primitive",
+                            "value": false
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": "query.ts",
+        "line": 20
+      },
+      {
+        "label": "Linus still has no notifications object",
+        "values": [
+          {
+            "type": "array",
+            "value": [
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 3
+                  },
+                  "name": {
+                    "type": "primitive",
+                    "value": "Linus"
+                  },
+                  "preferences": {
+                    "type": "object",
+                    "value": {
+                      "theme": {
+                        "type": "primitive",
+                        "value": "dark"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": "query.ts",
+        "line": 20
+      },
+      {
+        "label": "Linus gets the missing parent",
+        "values": [
+          {
+            "type": "array",
+            "value": [
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 3
+                  },
+                  "name": {
+                    "type": "primitive",
+                    "value": "Linus"
+                  },
+                  "preferences": {
+                    "type": "object",
+                    "value": {
+                      "theme": {
+                        "type": "primitive",
+                        "value": "dark"
+                      },
+                      "notifications": {
+                        "type": "object",
+                        "value": {
+                          "email": {
+                            "type": "primitive",
+                            "value": false
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": "query.ts",
+        "line": 31
+      },
+      {
+        "label": "After, including unchanged Grace",
+        "values": [
+          {
+            "type": "array",
+            "value": [
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 1
+                  },
+                  "name": {
+                    "type": "primitive",
+                    "value": "Ada"
+                  },
+                  "preferences": {
+                    "type": "object",
+                    "value": {
+                      "theme": {
+                        "type": "primitive",
+                        "value": "dark"
+                      },
+                      "notifications": {
+                        "type": "object",
+                        "value": {
+                          "sms": {
+                            "type": "primitive",
+                            "value": true
+                          },
+                          "email": {
+                            "type": "primitive",
+                            "value": false
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 2
+                  },
+                  "name": {
+                    "type": "primitive",
+                    "value": "Grace"
+                  },
+                  "preferences": {
+                    "type": "object",
+                    "value": {
+                      "theme": {
+                        "type": "primitive",
+                        "value": "light"
+                      },
+                      "notifications": {
+                        "type": "object",
+                        "value": {}
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 3
+                  },
+                  "name": {
+                    "type": "primitive",
+                    "value": "Linus"
+                  },
+                  "preferences": {
+                    "type": "object",
+                    "value": {
+                      "theme": {
+                        "type": "primitive",
+                        "value": "dark"
+                      },
+                      "notifications": {
+                        "type": "object",
+                        "value": {
+                          "email": {
+                            "type": "primitive",
+                            "value": false
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": "query.ts",
+        "line": 32
+      }
+    ],
+    "events": [
+      {
+        "type": "sql",
+        "sequence": 1,
+        "payload": {
+          "sequence": 1,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `users` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`preferences` json NOT NULL DEFAULT ('{}')\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 2,
+        "payload": {
+          "sequence": 2,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `users` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`preferences` json NOT NULL DEFAULT ('{}')\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 2275.000244140625
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 3,
+        "payload": {
+          "sequence": 3,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `users` (`id`, `name`, `preferences`) values (?, ?, ?), (?, ?, ?), (?, ?, ?)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": "Ada"
+            },
+            {
+              "type": "primitive",
+              "value": "{\"theme\":\"dark\",\"notifications\":{\"email\":true,\"sms\":true}}"
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": "Grace"
+            },
+            {
+              "type": "primitive",
+              "value": "{\"theme\":\"light\",\"notifications\":{}}"
+            },
+            {
+              "type": "primitive",
+              "value": 3
+            },
+            {
+              "type": "primitive",
+              "value": "Linus"
+            },
+            {
+              "type": "primitive",
+              "value": "{\"theme\":\"dark\"}"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "seed.ts",
+          "line": 5,
+          "durationMs": 4.999755859375
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 4,
+        "payload": {
+          "sequence": 4,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `id`, `name`, `preferences` from `users` order by `users`.`id`",
+          "parameters": [],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 6,
+          "durationMs": 8.999755859375
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 5,
+        "payload": {
+          "label": "Before",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 1
+                    },
+                    "name": {
+                      "type": "primitive",
+                      "value": "Ada"
+                    },
+                    "preferences": {
+                      "type": "object",
+                      "value": {
+                        "theme": {
+                          "type": "primitive",
+                          "value": "dark"
+                        },
+                        "notifications": {
+                          "type": "object",
+                          "value": {
+                            "sms": {
+                              "type": "primitive",
+                              "value": true
+                            },
+                            "email": {
+                              "type": "primitive",
+                              "value": true
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 2
+                    },
+                    "name": {
+                      "type": "primitive",
+                      "value": "Grace"
+                    },
+                    "preferences": {
+                      "type": "object",
+                      "value": {
+                        "theme": {
+                          "type": "primitive",
+                          "value": "light"
+                        },
+                        "notifications": {
+                          "type": "object",
+                          "value": {}
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 3
+                    },
+                    "name": {
+                      "type": "primitive",
+                      "value": "Linus"
+                    },
+                    "preferences": {
+                      "type": "object",
+                      "value": {
+                        "theme": {
+                          "type": "primitive",
+                          "value": "dark"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 6
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 6,
+        "payload": {
+          "sequence": 5,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "update `users` set `preferences` = json_set(`users`.`preferences`, ?, cast(? as json)) where `users`.`id` = ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "$.notifications.email"
+            },
+            {
+              "type": "primitive",
+              "value": "false"
+            },
+            {
+              "type": "primitive",
+              "value": 1
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 16,
+          "durationMs": 5
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 7,
+        "payload": {
+          "sequence": 6,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `id`, `name`, `preferences` from `users` where `users`.`id` = ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 1
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 20,
+          "durationMs": 2
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 8,
+        "payload": {
+          "label": "Ada keeps her other preferences",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 1
+                    },
+                    "name": {
+                      "type": "primitive",
+                      "value": "Ada"
+                    },
+                    "preferences": {
+                      "type": "object",
+                      "value": {
+                        "theme": {
+                          "type": "primitive",
+                          "value": "dark"
+                        },
+                        "notifications": {
+                          "type": "object",
+                          "value": {
+                            "sms": {
+                              "type": "primitive",
+                              "value": true
+                            },
+                            "email": {
+                              "type": "primitive",
+                              "value": false
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 20
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 9,
+        "payload": {
+          "sequence": 7,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "update `users` set `preferences` = json_set(`users`.`preferences`, ?, cast(? as json)) where `users`.`id` = ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "$.notifications.email"
+            },
+            {
+              "type": "primitive",
+              "value": "false"
+            },
+            {
+              "type": "primitive",
+              "value": 3
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 16,
+          "durationMs": 1
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 10,
+        "payload": {
+          "sequence": 8,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `id`, `name`, `preferences` from `users` where `users`.`id` = ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 3
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 20,
+          "durationMs": 1.000244140625
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 11,
+        "payload": {
+          "label": "Linus still has no notifications object",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 3
+                    },
+                    "name": {
+                      "type": "primitive",
+                      "value": "Linus"
+                    },
+                    "preferences": {
+                      "type": "object",
+                      "value": {
+                        "theme": {
+                          "type": "primitive",
+                          "value": "dark"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 20
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 12,
+        "payload": {
+          "sequence": 9,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "update `users` set `preferences` = json_set(`users`.`preferences`, '$.notifications', json_object('email', cast(? as json))) where `users`.`id` = ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "false"
+            },
+            {
+              "type": "primitive",
+              "value": 3
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 24,
+          "durationMs": 1
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 13,
+        "payload": {
+          "sequence": 10,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `id`, `name`, `preferences` from `users` where `users`.`id` = ?",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 3
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 31,
+          "durationMs": 2
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 14,
+        "payload": {
+          "label": "Linus gets the missing parent",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 3
+                    },
+                    "name": {
+                      "type": "primitive",
+                      "value": "Linus"
+                    },
+                    "preferences": {
+                      "type": "object",
+                      "value": {
+                        "theme": {
+                          "type": "primitive",
+                          "value": "dark"
+                        },
+                        "notifications": {
+                          "type": "object",
+                          "value": {
+                            "email": {
+                              "type": "primitive",
+                              "value": false
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 31
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 15,
+        "payload": {
+          "sequence": 11,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `id`, `name`, `preferences` from `users` order by `users`.`id`",
+          "parameters": [],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 32,
+          "durationMs": 2
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 16,
+        "payload": {
+          "label": "After, including unchanged Grace",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 1
+                    },
+                    "name": {
+                      "type": "primitive",
+                      "value": "Ada"
+                    },
+                    "preferences": {
+                      "type": "object",
+                      "value": {
+                        "theme": {
+                          "type": "primitive",
+                          "value": "dark"
+                        },
+                        "notifications": {
+                          "type": "object",
+                          "value": {
+                            "sms": {
+                              "type": "primitive",
+                              "value": true
+                            },
+                            "email": {
+                              "type": "primitive",
+                              "value": false
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 2
+                    },
+                    "name": {
+                      "type": "primitive",
+                      "value": "Grace"
+                    },
+                    "preferences": {
+                      "type": "object",
+                      "value": {
+                        "theme": {
+                          "type": "primitive",
+                          "value": "light"
+                        },
+                        "notifications": {
+                          "type": "object",
+                          "value": {}
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 3
+                    },
+                    "name": {
+                      "type": "primitive",
+                      "value": "Linus"
+                    },
+                    "preferences": {
+                      "type": "object",
+                      "value": {
+                        "theme": {
+                          "type": "primitive",
+                          "value": "dark"
+                        },
+                        "notifications": {
+                          "type": "object",
+                          "value": {
+                            "email": {
+                              "type": "primitive",
+                              "value": false
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 32
+        }
+      }
+    ],
+    "cleanupErrors": [],
+    "cleanup": {
+      "guest": {
+        "mode": "graceful"
+      },
+      "database": {
+        "mode": "graceful"
+      }
+    },
+    "timings": {
+      "total": 4024,
+      "validate": 0.04000002145767212,
+      "resolve": 0.004999995231628418,
+      "load_artifacts": 493.4500000178814,
+      "compile": 210.09999999403954,
+      "evaluate_schema": 38.09499999880791,
+      "generate_bootstrap": 2.354999989271164,
+      "apply_bootstrap": 2276.300000011921,
+      "seed": 5.280000001192093,
+      "run": 59.50499999523163,
+      "inspect": 19.67500001192093,
+      "plan": 0.06000000238418579,
+      "cleanup": 847.8149999976158
+    },
+    "ok": true,
+    "outcome": "succeeded"
+  },
+  "guests": [
+    {
+      "imageId": "orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "lockDigest": "sha256-99db00a50a41f930b3da5212c21e22923dcad3047c6048a580ab8dae33439ed5"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ export interface DialectDescriptor {
   /** The catalog id of the database target, which names the adapter it runs on. */
   targetId: string;
   /** The Effect SQL client the `effect` guest flavor adds for it. */
-  effectSqlClient: string;
+  effectSqlClient: string | null;
   /** The orm.drizzle.team docs path prefix of its pages: "" or "sqlite/". */
   docsPathPrefix: string;
   /** The `schema.ts` a new project starts with. */
@@ -48,6 +48,16 @@ export const DIALECTS = {
     starterSchema:
       'import { sqliteTable, integer, text } from "drizzle-orm/sqlite-core";\n\nexport const users = sqliteTable("users", {\n  id: integer("id").primaryKey(),\n  name: text("name").notNull(),\n});\n',
     queryPlans: { estimatesCost: false, alwaysTimesQueries: true },
+  },
+  mysql: {
+    label: "MySQL",
+    shortName: "MySQL",
+    targetId: "mysql-wasm",
+    effectSqlClient: null,
+    docsPathPrefix: "mysql/",
+    starterSchema:
+      'import { mysqlTable, int, varchar } from "drizzle-orm/mysql-core";\n\nexport const users = mysqlTable("users", {\n  id: int().autoincrement().primaryKey(),\n  name: varchar({ length: 255 }).notNull(),\n});\n',
+    queryPlans: { estimatesCost: false, alwaysTimesQueries: false },
   },
 } as const satisfies Record<string, DialectDescriptor>;
 

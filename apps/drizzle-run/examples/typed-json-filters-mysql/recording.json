@@ -1,0 +1,710 @@
+{
+  "recordingVersion": 1,
+  "snapshotDigest": "dfb8b88f7211288d86eb6c2bc0eb9c0f084cc856380732754ff19ac1f363a823",
+  "recordedAt": "2026-12-01T08:42:10.383Z",
+  "result": {
+    "version": 1,
+    "target": {
+      "dialect": "mysql"
+    },
+    "tuple": {
+      "id": "mysql-wasm__orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "target": {
+        "dialect": "mysql"
+      },
+      "ormVersion": "1.0.0-rc.6",
+      "kitVersion": "1.0.0-rc.6"
+    },
+    "random": {
+      "effectiveSeed": 1079243557,
+      "source": "generated",
+      "derivation": "crypto-u32-v1",
+      "generator": "mulberry32-v1"
+    },
+    "phases": [
+      {
+        "phase": "validate",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:07.063Z",
+        "durationMs": 0.04499998688697815
+      },
+      {
+        "phase": "resolve",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:07.063Z",
+        "durationMs": 0.005000025033950806
+      },
+      {
+        "phase": "load_artifacts",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:07.355Z",
+        "durationMs": 457.06999999284744
+      },
+      {
+        "phase": "compile",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:07.146Z",
+        "durationMs": 208.0799999833107
+      },
+      {
+        "phase": "evaluate_schema",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:07.812Z",
+        "durationMs": 34.375
+      },
+      {
+        "phase": "generate_bootstrap",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:07.847Z",
+        "durationMs": 2.615000009536743
+      },
+      {
+        "phase": "apply_bootstrap",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:07.850Z",
+        "durationMs": 1201.0700000226498
+      },
+      {
+        "phase": "seed",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:09.051Z",
+        "durationMs": 5.814999997615814
+      },
+      {
+        "phase": "run",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:09.058Z",
+        "durationMs": 45.28000000119209
+      },
+      {
+        "phase": "inspect",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:09.102Z",
+        "durationMs": 19.724999994039536
+      },
+      {
+        "phase": "plan",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:09.122Z",
+        "durationMs": 0.06000000238418579
+      },
+      {
+        "phase": "cleanup",
+        "status": "succeeded",
+        "startedAt": "2026-12-01T08:42:09.123Z",
+        "durationMs": 879.0200000107288
+      }
+    ],
+    "diagnostics": [],
+    "sql": [
+      {
+        "sequence": 1,
+        "phase": "bootstrap",
+        "origin": "kit",
+        "kind": "generated",
+        "sql": "CREATE TABLE `products` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`attributes` json NOT NULL\n);\n",
+        "parameters": [],
+        "outcome": "succeeded"
+      },
+      {
+        "sequence": 2,
+        "phase": "bootstrap",
+        "origin": "adapter",
+        "kind": "executed",
+        "sql": "CREATE TABLE `products` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`attributes` json NOT NULL\n);\n",
+        "parameters": [],
+        "outcome": "succeeded",
+        "durationMs": 1200
+      },
+      {
+        "sequence": 3,
+        "phase": "seed",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "insert into `products` (`id`, `name`, `attributes`) values (?, ?, ?), (?, ?, ?), (?, ?, ?), (?, ?, ?), (?, ?, ?)",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": 1
+          },
+          {
+            "type": "primitive",
+            "value": "Blue shirt"
+          },
+          {
+            "type": "primitive",
+            "value": "{\"color\":\"blue\",\"sizes\":[\"S\",\"M\"]}"
+          },
+          {
+            "type": "primitive",
+            "value": 2
+          },
+          {
+            "type": "primitive",
+            "value": "Blue coat"
+          },
+          {
+            "type": "primitive",
+            "value": "{\"color\":\"blue\",\"sizes\":[\"L\"]}"
+          },
+          {
+            "type": "primitive",
+            "value": 3
+          },
+          {
+            "type": "primitive",
+            "value": "Red shirt"
+          },
+          {
+            "type": "primitive",
+            "value": "{\"color\":\"red\",\"sizes\":[\"M\"]}"
+          },
+          {
+            "type": "primitive",
+            "value": 4
+          },
+          {
+            "type": "primitive",
+            "value": "Gift card"
+          },
+          {
+            "type": "primitive",
+            "value": "{}"
+          },
+          {
+            "type": "primitive",
+            "value": 5
+          },
+          {
+            "type": "primitive",
+            "value": "Uncoloured sample"
+          },
+          {
+            "type": "primitive",
+            "value": "{\"color\":null}"
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "seed.ts",
+        "line": 5,
+        "durationMs": 5
+      },
+      {
+        "sequence": 4,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "select `name`, case when json_type(json_extract(`products`.`attributes`, ?)) = 'NULL' then null else json_unquote(json_extract(`products`.`attributes`, ?)) end from `products` order by `products`.`id`",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": "$.\"color\""
+          },
+          {
+            "type": "primitive",
+            "value": "$.\"color\""
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 10,
+        "durationMs": 8.999755859375
+      },
+      {
+        "sequence": 5,
+        "phase": "run",
+        "origin": "drizzle",
+        "kind": "executed",
+        "sql": "select `id`, `name`, `attributes` from `products` where ((case when json_type(json_extract(`products`.`attributes`, ?)) = 'NULL' then null else json_unquote(json_extract(`products`.`attributes`, ?)) end = ?) and (coalesce(json_contains(`products`.`attributes`, ?, ?), 0))) order by `products`.`id`",
+        "parameters": [
+          {
+            "type": "primitive",
+            "value": "$.\"color\""
+          },
+          {
+            "type": "primitive",
+            "value": "$.\"color\""
+          },
+          {
+            "type": "primitive",
+            "value": "blue"
+          },
+          {
+            "type": "primitive",
+            "value": "\"M\""
+          },
+          {
+            "type": "primitive",
+            "value": "$.\"sizes\""
+          }
+        ],
+        "outcome": "succeeded",
+        "source": "query.ts",
+        "line": 13,
+        "durationMs": 4
+      }
+    ],
+    "logs": [],
+    "value": {
+      "type": "undefined"
+    },
+    "displays": [
+      {
+        "label": "Selected colors",
+        "values": [
+          {
+            "type": "array",
+            "value": [
+              {
+                "type": "object",
+                "value": {
+                  "name": {
+                    "type": "primitive",
+                    "value": "Blue shirt"
+                  },
+                  "color": {
+                    "type": "primitive",
+                    "value": "blue"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "name": {
+                    "type": "primitive",
+                    "value": "Blue coat"
+                  },
+                  "color": {
+                    "type": "primitive",
+                    "value": "blue"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "name": {
+                    "type": "primitive",
+                    "value": "Red shirt"
+                  },
+                  "color": {
+                    "type": "primitive",
+                    "value": "red"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "name": {
+                    "type": "primitive",
+                    "value": "Gift card"
+                  },
+                  "color": {
+                    "type": "primitive",
+                    "value": null
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "value": {
+                  "name": {
+                    "type": "primitive",
+                    "value": "Uncoloured sample"
+                  },
+                  "color": {
+                    "type": "primitive",
+                    "value": null
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": "query.ts",
+        "line": 10
+      },
+      {
+        "label": "Blue products available in M",
+        "values": [
+          {
+            "type": "array",
+            "value": [
+              {
+                "type": "object",
+                "value": {
+                  "id": {
+                    "type": "primitive",
+                    "value": 1
+                  },
+                  "name": {
+                    "type": "primitive",
+                    "value": "Blue shirt"
+                  },
+                  "attributes": {
+                    "type": "object",
+                    "value": {
+                      "color": {
+                        "type": "primitive",
+                        "value": "blue"
+                      },
+                      "sizes": {
+                        "type": "array",
+                        "value": [
+                          {
+                            "type": "primitive",
+                            "value": "S"
+                          },
+                          {
+                            "type": "primitive",
+                            "value": "M"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "source": "query.ts",
+        "line": 17
+      }
+    ],
+    "events": [
+      {
+        "type": "sql",
+        "sequence": 1,
+        "payload": {
+          "sequence": 1,
+          "phase": "bootstrap",
+          "origin": "kit",
+          "kind": "generated",
+          "sql": "CREATE TABLE `products` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`attributes` json NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded"
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 2,
+        "payload": {
+          "sequence": 2,
+          "phase": "bootstrap",
+          "origin": "adapter",
+          "kind": "executed",
+          "sql": "CREATE TABLE `products` (\n\t`id` int PRIMARY KEY,\n\t`name` varchar(255) NOT NULL,\n\t`attributes` json NOT NULL\n);\n",
+          "parameters": [],
+          "outcome": "succeeded",
+          "durationMs": 1200
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 3,
+        "payload": {
+          "sequence": 3,
+          "phase": "seed",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "insert into `products` (`id`, `name`, `attributes`) values (?, ?, ?), (?, ?, ?), (?, ?, ?), (?, ?, ?), (?, ?, ?)",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": 1
+            },
+            {
+              "type": "primitive",
+              "value": "Blue shirt"
+            },
+            {
+              "type": "primitive",
+              "value": "{\"color\":\"blue\",\"sizes\":[\"S\",\"M\"]}"
+            },
+            {
+              "type": "primitive",
+              "value": 2
+            },
+            {
+              "type": "primitive",
+              "value": "Blue coat"
+            },
+            {
+              "type": "primitive",
+              "value": "{\"color\":\"blue\",\"sizes\":[\"L\"]}"
+            },
+            {
+              "type": "primitive",
+              "value": 3
+            },
+            {
+              "type": "primitive",
+              "value": "Red shirt"
+            },
+            {
+              "type": "primitive",
+              "value": "{\"color\":\"red\",\"sizes\":[\"M\"]}"
+            },
+            {
+              "type": "primitive",
+              "value": 4
+            },
+            {
+              "type": "primitive",
+              "value": "Gift card"
+            },
+            {
+              "type": "primitive",
+              "value": "{}"
+            },
+            {
+              "type": "primitive",
+              "value": 5
+            },
+            {
+              "type": "primitive",
+              "value": "Uncoloured sample"
+            },
+            {
+              "type": "primitive",
+              "value": "{\"color\":null}"
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "seed.ts",
+          "line": 5,
+          "durationMs": 5
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 4,
+        "payload": {
+          "sequence": 4,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `name`, case when json_type(json_extract(`products`.`attributes`, ?)) = 'NULL' then null else json_unquote(json_extract(`products`.`attributes`, ?)) end from `products` order by `products`.`id`",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "$.\"color\""
+            },
+            {
+              "type": "primitive",
+              "value": "$.\"color\""
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 10,
+          "durationMs": 8.999755859375
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 5,
+        "payload": {
+          "label": "Selected colors",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "name": {
+                      "type": "primitive",
+                      "value": "Blue shirt"
+                    },
+                    "color": {
+                      "type": "primitive",
+                      "value": "blue"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "name": {
+                      "type": "primitive",
+                      "value": "Blue coat"
+                    },
+                    "color": {
+                      "type": "primitive",
+                      "value": "blue"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "name": {
+                      "type": "primitive",
+                      "value": "Red shirt"
+                    },
+                    "color": {
+                      "type": "primitive",
+                      "value": "red"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "name": {
+                      "type": "primitive",
+                      "value": "Gift card"
+                    },
+                    "color": {
+                      "type": "primitive",
+                      "value": null
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "value": {
+                    "name": {
+                      "type": "primitive",
+                      "value": "Uncoloured sample"
+                    },
+                    "color": {
+                      "type": "primitive",
+                      "value": null
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 10
+        }
+      },
+      {
+        "type": "sql",
+        "sequence": 6,
+        "payload": {
+          "sequence": 5,
+          "phase": "run",
+          "origin": "drizzle",
+          "kind": "executed",
+          "sql": "select `id`, `name`, `attributes` from `products` where ((case when json_type(json_extract(`products`.`attributes`, ?)) = 'NULL' then null else json_unquote(json_extract(`products`.`attributes`, ?)) end = ?) and (coalesce(json_contains(`products`.`attributes`, ?, ?), 0))) order by `products`.`id`",
+          "parameters": [
+            {
+              "type": "primitive",
+              "value": "$.\"color\""
+            },
+            {
+              "type": "primitive",
+              "value": "$.\"color\""
+            },
+            {
+              "type": "primitive",
+              "value": "blue"
+            },
+            {
+              "type": "primitive",
+              "value": "\"M\""
+            },
+            {
+              "type": "primitive",
+              "value": "$.\"sizes\""
+            }
+          ],
+          "outcome": "succeeded",
+          "source": "query.ts",
+          "line": 13,
+          "durationMs": 4
+        }
+      },
+      {
+        "type": "display",
+        "sequence": 7,
+        "payload": {
+          "label": "Blue products available in M",
+          "values": [
+            {
+              "type": "array",
+              "value": [
+                {
+                  "type": "object",
+                  "value": {
+                    "id": {
+                      "type": "primitive",
+                      "value": 1
+                    },
+                    "name": {
+                      "type": "primitive",
+                      "value": "Blue shirt"
+                    },
+                    "attributes": {
+                      "type": "object",
+                      "value": {
+                        "color": {
+                          "type": "primitive",
+                          "value": "blue"
+                        },
+                        "sizes": {
+                          "type": "array",
+                          "value": [
+                            {
+                              "type": "primitive",
+                              "value": "S"
+                            },
+                            {
+                              "type": "primitive",
+                              "value": "M"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "source": "query.ts",
+          "line": 17
+        }
+      }
+    ],
+    "cleanupErrors": [],
+    "cleanup": {
+      "guest": {
+        "mode": "graceful"
+      },
+      "database": {
+        "mode": "graceful"
+      }
+    },
+    "timings": {
+      "total": 2940,
+      "validate": 0.04499998688697815,
+      "resolve": 0.005000025033950806,
+      "load_artifacts": 457.06999999284744,
+      "compile": 208.0799999833107,
+      "evaluate_schema": 34.375,
+      "generate_bootstrap": 2.615000009536743,
+      "apply_bootstrap": 1201.0700000226498,
+      "seed": 5.814999997615814,
+      "run": 45.28000000119209,
+      "inspect": 19.724999994039536,
+      "plan": 0.06000000238418579,
+      "cleanup": 879.0200000107288
+    },
+    "ok": true,
+    "outcome": "succeeded"
+  },
+  "guests": [
+    {
+      "imageId": "orm-1.0.0-rc.6__kit-1.0.0-rc.6",
+      "lockDigest": "sha256-99db00a50a41f930b3da5212c21e22923dcad3047c6048a580ab8dae33439ed5"
+    }
+  ]
+}

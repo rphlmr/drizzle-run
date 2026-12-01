@@ -5,6 +5,7 @@ import { GUEST_IMAGES, HOST_ENGINES, ORM_EXPORT_INVENTORY, RELEASE_PAIRS } from 
 export const DATABASE_TARGETS = {
   "postgresql-pglite": { dialect: "postgresql" },
   "sqlite-wasm": { dialect: "sqlite" },
+  "mysql-wasm": { dialect: "mysql" },
 } as const satisfies Record<string, RunManifestTarget>;
 
 /**

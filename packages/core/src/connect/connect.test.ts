@@ -479,7 +479,7 @@ describe("tool inputs", () => {
       ok: true,
       call: { name: "create_project", input: { name: "Bank", dialect: "sqlite" } },
     });
-    expect(parseToolInput("create_project", { name: "Bank", dialect: "mysql" })).toMatchObject({ ok: false });
+    expect(parseToolInput("create_project", { name: "Bank", dialect: "mariadb" })).toMatchObject({ ok: false });
   });
 
   it("should list each tool's input schema with the limits its parser checks", () => {
@@ -541,7 +541,7 @@ describe("tool inputs", () => {
       ok: true,
       call: { name: "switch_release", input: { orm_version: "1.0.0-rc.5", side: 1, database: "sqlite" } },
     });
-    expect(parseToolInput("switch_release", { orm_version: "1.0.0-rc.5", database: "mysql" })).toMatchObject({
+    expect(parseToolInput("switch_release", { orm_version: "1.0.0-rc.5", database: "mariadb" })).toMatchObject({
       ok: false,
     });
   });

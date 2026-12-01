@@ -16,7 +16,7 @@ import { phoneSheetClass, phoneSheetProps } from "./phone-sheet";
 
 type Dialect = RunManifestTarget["dialect"];
 
-const SHORT_LABELS: Record<Dialect, string> = { postgresql: "PG", sqlite: "SQLite" };
+const SHORT_LABELS: Record<Dialect, string> = { postgresql: "PG", sqlite: "SQLite", mysql: "MySQL" };
 
 export interface DialectMenuProps<T extends Dialect> {
   label: string;

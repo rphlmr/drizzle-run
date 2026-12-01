@@ -1,4 +1,4 @@
-import type { Dialect } from "@drizzle-run/core/catalog";
+import { DIALECTS, type Dialect } from "@drizzle-run/core/catalog";
 import { defineGuideManifest } from "@drizzle-run/core/guide";
 import { defineRunManifest } from "@drizzle-run/core/manifest";
 
@@ -15,11 +15,11 @@ const naiveQuery =
 export function createPaginationGuide({ id, exampleId, dialect }: { id: string; exampleId: string; dialect: Dialect }) {
   const slug = `pagination-${dialect}`;
   const other = dialect === "postgresql" ? "sqlite" : "postgresql";
-  const database = dialect === "postgresql" ? "PostgreSQL" : "SQLite";
+  const database = DIALECTS[dialect].label;
   const storage =
     dialect === "postgresql"
       ? "PostgreSQL stores `createdAt` as `timestamptz`; string mode keeps the database timestamp available for the cursor."
-      : "SQLite stores `createdAt` as text. This example writes fixed-width UTC ISO strings only, so text ordering follows time. Mixing offsets or formats would break that assumption.";
+      : `${database} stores \`createdAt\` as text. This example writes fixed-width UTC ISO strings only, so text ordering follows time. Mixing offsets or formats would break that assumption.`;
 
   return defineGuideManifest<DrizzleRunGuideMeta, DrizzleRunStepMeta>()({
     kind: "drizzle-run-guide",

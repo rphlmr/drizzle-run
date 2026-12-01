@@ -201,6 +201,7 @@ export interface FactsInput {
 const databases: Record<RunManifest["target"]["dialect"], string> = {
   postgresql: "PGlite · PostgreSQL",
   sqlite: "SQLite WASM · SQLite",
+  mysql: "MySQL WASM · MySQL",
 };
 
 /**

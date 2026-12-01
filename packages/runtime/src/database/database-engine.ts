@@ -14,6 +14,7 @@ import type { InStatement, InValue } from "@libsql/client";
 import { sumBy } from "es-toolkit";
 import * as z from "zod/mini";
 
+import { createMysqlEngine, type OpenMysqlDatabase } from "./mysql-engine.ts";
 import type { SqliteClient, SqliteTransaction } from "./sqlite-client.ts";
 
 /** The database a run targets */
@@ -140,9 +141,14 @@ const SqliteMigrateRequestSchema = z.object({ statements: z.array(SqlStatementSc
  */
 export async function createDatabaseEngine(
   dialect: DatabaseDialect,
-  options: { databaseTemplate?: Blob } = {},
+  options: { databaseTemplate?: Blob; openMysql?: OpenMysqlDatabase } = {},
 ): Promise<DatabaseEngine> {
-  const { databaseTemplate } = options;
+  const { databaseTemplate, openMysql } = options;
+  if (dialect === "mysql") {
+    if (!openMysql) throw new Error("The MySQL engine is unavailable in this database worker");
+
+    return createMysqlEngine(openMysql);
+  }
   if (dialect === "postgresql") {
     const [{ PGlite }, { vector }] = await Promise.all([
       import("@electric-sql/pglite"),
@@ -560,17 +566,19 @@ export function serializeDatabaseError(value: unknown): SerializedDatabaseError 
     rawCode?: unknown;
     extendedCode?: unknown;
     resultCode?: unknown;
+    errno?: unknown;
+    sqlstate?: unknown;
   };
 
-  if (error.code !== undefined) {
-    details.code = stringValue(error.code);
+  if (error.code !== undefined || typeof error.sqlstate === "string") {
+    details.code = stringValue(error.code ?? error.sqlstate);
   }
 
   if (typeof error.extendedCode === "string") {
     details.extendedCode = error.extendedCode;
   }
 
-  const rawCode = error.rawCode ?? error.resultCode;
+  const rawCode = error.rawCode ?? error.resultCode ?? error.errno;
 
   if (typeof rawCode === "string" || typeof rawCode === "number") {
     details.rawCode = rawCode;

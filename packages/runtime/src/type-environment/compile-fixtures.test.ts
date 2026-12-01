@@ -16,7 +16,14 @@ beforeAll(serveLocalRuntimeAssets);
 afterAll(() => vi.unstubAllGlobals());
 
 describe("API comparison guide types", () => {
-  it.each(["pagination-apis-postgresql", "pagination-apis-sqlite", "helper-apis-postgresql", "helper-apis-sqlite"])(
+  it.each([
+    "pagination-apis-postgresql",
+    "pagination-apis-sqlite",
+    "pagination-apis-mysql",
+    "helper-apis-postgresql",
+    "helper-apis-sqlite",
+    "helper-apis-mysql",
+  ])(
     "should type-check both APIs at every runnable step of %s",
     async (slug) => {
       const guide = parseGuideManifest(

@@ -1,6 +1,6 @@
 import { createPostgresSession } from "../packages/runtime/src/quickjs/postgres-session.ts";
+import { callDatabase } from "./quickjs-database.ts";
 import type { createRunObservation } from "./quickjs-observation.ts";
-import { callDatabase } from "./quickjs-sqlite.ts";
 
 /** Share transaction admission and protocol observation across the main and Effect clients. */
 export function createPostgresGuestSession(observation: ReturnType<typeof createRunObservation>) {

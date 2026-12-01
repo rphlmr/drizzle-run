@@ -1,4 +1,5 @@
 import {
+  DATABASE_TARGETS,
   GUEST_FLAVORS,
   GUEST_IMAGES,
   HOST_ENGINES,
@@ -23,10 +24,11 @@ import {
 } from "./types.ts";
 
 const ALL_TUPLE_IDS = SUPPORTED_RUNTIME_TUPLES.map((tuple) => tuple.id);
-const ALL_TARGETS = ["postgresql-pglite", "sqlite-wasm"] as const;
+const ALL_TARGETS = Object.keys(DATABASE_TARGETS) as DatabaseTargetId[];
 const HOST_ENGINE_TARGETS = {
   "@electric-sql/pglite": "postgresql-pglite",
   "@sqlite.org/sqlite-wasm": "sqlite-wasm",
+  "mysql-wasm": "mysql-wasm",
 } as const satisfies Record<keyof typeof HOST_ENGINES, DatabaseTargetId>;
 
 function toArtifactFileStem(packageName: string, version: string): string {
@@ -138,17 +140,17 @@ function createOrmModules(
     const tupleIds = SUPPORTED_RUNTIME_TUPLES.filter(
       (tuple) => tuple.ormVersion === version && databaseTargetId(tuple.target) === target,
     ).map((tuple) => tuple.id);
-    const targetSpecifiers = target === "postgresql-pglite" ? exportInventory.postgresql : exportInventory.sqlite;
+    if (tupleIds.length === 0) return [];
+
+    const dialect = DATABASE_TARGETS[target].dialect;
+    const targetSpecifiers = exportInventory[dialect];
     const integrationSpecifiers = releaseLine === "next" ? exportInventory.validators : [];
     const slimSpecifiers = [...exportInventory.common, ...targetSpecifiers, ...integrationSpecifiers];
 
     return guestFlavors.map((guestFlavor) => {
       const effectSpecifiers =
         guestFlavor === "effect"
-          ? [
-              ...exportInventory.effect.common,
-              ...(target === "postgresql-pglite" ? exportInventory.effect.postgresql : exportInventory.effect.sqlite),
-            ]
+          ? [...exportInventory.effect.common, ...(dialect === "mysql" ? [] : exportInventory.effect[dialect])]
           : [];
 
       return createApprovedModule({
@@ -362,7 +364,7 @@ export function assertApprovedSpecifier(guest: GuestSelection, specifier: string
     throw new Error(`${specifier} is not supported for Drizzle ORM 1.x tuples; use its drizzle-orm integration`);
   }
 
-  if (specifier === "@electric-sql/pglite" || specifier === "@sqlite.org/sqlite-wasm") {
+  if (Object.hasOwn(HOST_ENGINES, specifier)) {
     throw new Error(`${specifier} is package-internal; use ${RUNTIME_CONTEXT_SPECIFIER}`);
   }
 

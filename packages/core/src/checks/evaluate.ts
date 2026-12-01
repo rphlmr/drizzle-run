@@ -43,11 +43,11 @@ function findTable(result: CheckedResult, name: string): DatabaseTableDescriptio
 
   const qualifier = name.includes(".") ? name.slice(0, name.lastIndexOf(".")) : undefined;
   const tables =
-    database.dialect === "sqlite"
-      ? database.tables
-      : database.schemas
+    database.dialect === "postgresql"
+      ? database.schemas
           .filter((schema) => qualifier === undefined || schema.name === qualifier)
-          .flatMap((schema) => schema.tables);
+          .flatMap((schema) => schema.tables)
+      : database.tables;
 
   return tables.find((table) => table.name === toTableName(name));
 }

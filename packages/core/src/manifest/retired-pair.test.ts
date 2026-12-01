@@ -69,7 +69,7 @@ describe("manifests on a removed ORM/Kit pair", () => {
     expect(findRetiredPair(supportedManifest)).toBeUndefined();
     expect(findRetiredPair(brokenManifest)).toBeUndefined();
     expect(findRetiredPair("manifest")).toBeUndefined();
-    expect(findRetiredPair({ ...makeRetiredManifest(), target: { dialect: "mysql" } })).toBeUndefined();
+    expect(findRetiredPair({ ...makeRetiredManifest(), target: { dialect: "mariadb" } })).toBeUndefined();
     expect(findRetiredPair(taggedManifest)).toBeUndefined();
   });
 
