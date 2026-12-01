@@ -1,10 +1,11 @@
 # Drizzle Run
 
 A browser playground for [Drizzle ORM](https://orm.drizzle.team). Write a schema, a seed and queries, press Run, and
-see the results, the SQL and what happened, against a real PostgreSQL or SQLite database running in your browser.
+see the results, the SQL and what happened, against a real PostgreSQL, SQLite or MySQL database running in your browser.
 
 - **Real releases.** Each run uses unmodified `drizzle-orm` and `drizzle-kit` packages at exact versions, on a
-  PostgreSQL ([PGlite](https://pglite.dev)) or SQLite ([SQLite Wasm](https://sqlite.org/wasm/)) database.
+  PostgreSQL ([PGlite](https://pglite.dev)), SQLite ([SQLite Wasm](https://sqlite.org/wasm/)) or MySQL
+  ([mysql-wasm](https://github.com/benmerckx/mysql-wasm) by @benmerckx) database.
 - **Your code runs in the browser.** Code runs in an isolated QuickJS-WASI guest, with a
   fresh database for every run.
 - **Local or Cloud.** Keep projects in this browser, or sign in with GitHub and save them to your account.
