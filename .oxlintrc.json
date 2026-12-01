@@ -112,6 +112,12 @@
       }
     },
     {
+      // RC6 re-exports DrizzlePostgresClient through the conditional "#postgres/effect" package import.
+      // Oxlint cannot resolve that namespace, but the Effect guest does.
+      "files": ["apps/drizzle-run/examples/drizzle-with-effect/files/query.ts"],
+      "rules": { "import/namespace": "off" }
+    },
+    {
       // The rail splitter is a focusable window splitter with a value; an <hr> takes neither focus nor a value.
       "files": ["apps/drizzle-run/src/ui/rail-resize-handle.tsx"],
       "rules": {
