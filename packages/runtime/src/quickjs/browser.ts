@@ -44,7 +44,9 @@ export async function createBrowserRunner({
     loadAsset("quickjs.wasm").then(async (response) => new Uint8Array(await response.arrayBuffer())),
     loadAsset("encoding.so").then(async (response) => new Uint8Array(await response.arrayBuffer())),
     loadAsset("url.so").then(async (response) => new Uint8Array(await response.arrayBuffer())),
-    loadAsset("postgres-template.tar.gz").then((response) => response.blob()),
+    selection.dialect === "postgresql"
+      ? loadAsset("postgres-template.tar.gz").then((response) => response.blob())
+      : undefined,
     loadAsset("esbuild.wasm").then((response) => WebAssembly.compileStreaming(response)),
     loadAsset(`${guestAssetPrefix(selection)}/catalog.json`).then(async (response) =>
       CatalogSchema.parse(await response.json()),
