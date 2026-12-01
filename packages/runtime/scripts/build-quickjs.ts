@@ -356,9 +356,15 @@ for (const image of images) {
 
 // Keep the upstream engine and its worker assets in their own directory and load it only on a MySQL run.
 const mysqlPackage = resolve(dirname(fileURLToPath(import.meta.resolve("mysql-wasm"))), "..");
-for (const name of ["package.json", "src", "dist"]) {
-  await cp(resolve(mysqlPackage, name), resolve(outputDirectory, "mysql-wasm", name), { recursive: true });
+const mysqlOutput = resolve(outputDirectory, "mysql-wasm");
+for (const name of ["src", "dist"]) {
+  await cp(resolve(mysqlPackage, name), resolve(mysqlOutput, name), { recursive: true });
 }
+// These files load by URL. Retain the package identity and module type without npm entrypoints.
+const mysqlMetadata = z
+  .object({ name: z.string(), version: z.string(), type: z.literal("module"), license: z.string() })
+  .parse(JSON.parse(await readFile(resolve(mysqlPackage, "package.json"), "utf8")));
+await writeFile(resolve(mysqlOutput, "package.json"), `${JSON.stringify(mysqlMetadata, null, 2)}\n`);
 
 await Promise.all([
   ...["quickjs.wasm", "encoding.so", "url.so"].map((name) =>
