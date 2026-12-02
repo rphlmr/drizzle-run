@@ -1,5 +1,16 @@
 # @drizzle-run/react
 
+## 0.2.6
+
+### Patch Changes
+
+- Updated dependencies [8867caa]
+- Updated dependencies [5e71d68]
+- Updated dependencies [5a74c9e]
+  - @drizzle-run/runtime@0.5.0
+  - @drizzle-run/core@0.6.0
+  - @drizzle-run/orchestration@0.2.5
+
 ## 0.2.5
 
 ### Patch Changes
