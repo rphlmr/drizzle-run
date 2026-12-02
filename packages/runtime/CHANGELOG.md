@@ -1,5 +1,18 @@
 # @drizzle-run/runtime
 
+## 0.5.0
+
+### Minor Changes
+
+- 5a74c9e: Add MySQL projects and a WebAssembly MySQL backend for browser and Node runtimes. Add MySQL guides, examples, and recorded runs. MySQL uses message-based worker wakeups on Safari to avoid a timeout on the first run.
+
+### Patch Changes
+
+- 8867caa: Reduce MySQL startup latency in browsers by bundling the startup imports, downloading the engine data and initial data directory in parallel, and starting the database worker while QuickJS prepares the project schema.
+- 5e71d68: Finish in-memory MySQL runs faster in the browser by releasing the database worker once its queued queries have completed. Start downloading and compiling the MySQL engine when Run is pressed and reuse the compiled module across workers and subsequent runs. Limit the MySQL shared memory reservation on iOS so small projects can start, and keep both guide actions visible on narrow screens.
+- Updated dependencies [5a74c9e]
+  - @drizzle-run/core@0.6.0
+
 ## 0.4.2
 
 ### Patch Changes

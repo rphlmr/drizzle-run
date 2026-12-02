@@ -1,5 +1,11 @@
 # @drizzle-run/core
 
+## 0.6.0
+
+### Minor Changes
+
+- 5a74c9e: Add MySQL projects and a WebAssembly MySQL backend for browser and Node runtimes. Add MySQL guides, examples, and recorded runs. MySQL uses message-based worker wakeups on Safari to avoid a timeout on the first run.
+
 ## 0.5.0
 
 ### Minor Changes

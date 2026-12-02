@@ -1,5 +1,23 @@
 # @drizzle-run/app
 
+## 0.4.0
+
+### Minor Changes
+
+- 5a74c9e: Add MySQL projects and a WebAssembly MySQL backend for browser and Node runtimes. Add MySQL guides, examples, and recorded runs. MySQL uses message-based worker wakeups on Safari to avoid a timeout on the first run.
+
+### Patch Changes
+
+- 60f0c08: Update the app's Drizzle ORM and Drizzle Kit dependencies to 1.0.0-rc.6 for the local store and Cloudflare D1.
+- 5e71d68: Finish in-memory MySQL runs faster in the browser by releasing the database worker once its queued queries have completed. Start downloading and compiling the MySQL engine when Run is pressed and reuse the compiled module across workers and subsequent runs. Limit the MySQL shared memory reservation on iOS so small projects can start, and keep both guide actions visible on narrow screens.
+- Updated dependencies [8867caa]
+- Updated dependencies [5e71d68]
+- Updated dependencies [5a74c9e]
+  - @drizzle-run/runtime@0.5.0
+  - @drizzle-run/core@0.6.0
+  - @drizzle-run/react@0.2.6
+  - @drizzle-run/orchestration@0.2.5
+
 ## 0.3.4
 
 ### Patch Changes
