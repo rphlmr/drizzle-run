@@ -76,8 +76,10 @@ export async function executeWorkerRun({
   request: { manifest, assets, template: dependencyTemplate, mode, debug, queryPlans },
   send,
   createDatabase,
+  startMysqlEarly = false,
 }: {
   request: WorkerRequest;
+  startMysqlEarly?: boolean;
   send: (message: WorkerMessage, transfer?: ArrayBuffer[]) => void;
   createDatabase: (
     dialect: WorkerRequest["manifest"]["target"]["dialect"],
@@ -91,6 +93,7 @@ export async function executeWorkerRun({
   const modules = new Map<string, string>();
   let context: Awaited<ReturnType<typeof createExecutionVm>> | undefined;
   let database: (DatabaseEngine & { terminate(): Promise<void> }) | undefined;
+  let bootstrapStarted = false;
   let sql: string[] = [];
   let schemaKeys: SchemaTableKeys[] = [];
   let value: SerializedValue = { type: "undefined" };
@@ -183,6 +186,10 @@ export async function executeWorkerRun({
 
   const effects: Record<ExecutionPhase, () => Promise<void>> = {
     async compile() {
+      if (startMysqlEarly && manifest.target.dialect === "mysql") {
+        database = createDatabase("mysql");
+      }
+
       compiled = await compileManifest({
         manifest,
         compilerBytes: assets.compilerBytes,
@@ -398,7 +405,8 @@ export async function executeWorkerRun({
       await evaluate("for (const statement of __sql) __observation.generated(statement);", "runtime:generated");
     },
     async database() {
-      database = createDatabase(manifest.target.dialect, assets.databaseTemplate);
+      database ??= createDatabase(manifest.target.dialect, assets.databaseTemplate);
+      bootstrapStarted = true;
       memory.databaseRestored = manifest.target.dialect === "postgresql" && Boolean(assets.databaseTemplate);
       memory.databaseTemplateBytes = assets.databaseTemplate?.size ?? 0;
       await evaluate(
@@ -565,7 +573,12 @@ export async function executeWorkerRun({
 
       if (database) {
         try {
-          await database.close();
+          if (bootstrapStarted) {
+            await database.close();
+          } else {
+            // Discard the unused in-memory database without waiting for it to start.
+            await database.terminate();
+          }
         } catch (cause) {
           cleanupDiagnostics.push(`Database: ${toExecutionError({ cause, phase: "cleanup" }).message}`);
           cleanup.database = { mode: "forced", reason: "database_close_failed" };
