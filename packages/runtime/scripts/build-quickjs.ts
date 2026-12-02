@@ -360,6 +360,19 @@ const mysqlOutput = resolve(outputDirectory, "mysql-wasm");
 for (const name of ["src", "dist"]) {
   await cp(resolve(mysqlPackage, name), resolve(mysqlOutput, name), { recursive: true });
 }
+// Bundle each browser entry separately so starting MySQL does not wait on a chain of network imports.
+// Emscripten starts pthread workers from its own module URL, so keep that file external.
+await build({
+  entryPoints: ["browser.mjs", "browser-worker.mjs"].map((name) => resolve(mysqlPackage, "src", name)),
+  outdir: resolve(mysqlOutput, "src"),
+  outExtension: { ".js": ".mjs" },
+  bundle: true,
+  format: "esm",
+  platform: "browser",
+  target: "es2025",
+  external: ["../dist/browser/mysqld.js"],
+});
+
 // These files load by URL. Retain the package identity and module type without npm entrypoints.
 const mysqlMetadata = z
   .object({ name: z.string(), version: z.string(), type: z.literal("module"), license: z.string() })

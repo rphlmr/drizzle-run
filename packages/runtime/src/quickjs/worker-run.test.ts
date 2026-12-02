@@ -6,7 +6,10 @@ import * as databaseEngine from "../database/database-engine.ts";
 import * as planner from "../query-plans/planner.ts";
 import { stopCompiler } from "./compiler.ts";
 import { decodeResult } from "./contract.ts";
+import { loadNodeAssets } from "./node-assets.ts";
+import { selectGuest } from "./selection.ts";
 import { createExecutionVm } from "./vm.ts";
+import { executeWorkerRun } from "./worker-run.ts";
 
 vi.mock("esbuild-wasm", () => vi.importActual("esbuild-wasm/lib/browser.js"));
 vi.stubGlobal("self", globalThis);
@@ -172,6 +175,30 @@ describe("executeWorkerRun real execution", () => {
     expect(result.timings).toHaveProperty("cleanupMs");
     expect(databaseClosed).toBe(false);
   }, 30_000);
+
+  it("should terminate a prestarted MySQL worker if compilation fails before bootstrap", async () => {
+    const manifest = { ...makeSqliteWorkerManifest(), target: { dialect: "mysql" as const } };
+    manifest.files["run.ts"] = 'import "node:fs";';
+    const assets = await loadNodeAssets({
+      directory: new URL("../../dist/quickjs/", import.meta.url),
+      selection: selectGuest(manifest),
+    });
+    const database = { call: vi.fn(), close: vi.fn(), terminate: vi.fn(async () => {}) };
+    const createDatabase = vi.fn(() => database);
+
+    const result = await executeWorkerRun({
+      request: { manifest, assets, mode: "fresh", debug: false },
+      send() {},
+      createDatabase,
+      startMysqlEarly: true,
+    });
+
+    expect(result).toMatchObject({ status: "error", error: { phase: "compile", code: "compile_error" } });
+    expect(createDatabase).toHaveBeenCalledExactlyOnceWith("mysql");
+    expect(database.terminate).toHaveBeenCalledOnce();
+    expect(database.call).not.toHaveBeenCalled();
+    expect(database.close).not.toHaveBeenCalled();
+  });
 
   it.each([
     { label: "thrown error", source: 'throw new Error("guest sentinel");', message: "guest sentinel" },

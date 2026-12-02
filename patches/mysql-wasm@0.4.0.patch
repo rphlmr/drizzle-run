@@ -49,15 +49,16 @@ diff --git a/src/browser.mjs b/src/browser.mjs
 diff --git a/src/browser-worker.mjs b/src/browser-worker.mjs
 --- a/src/browser-worker.mjs
 +++ b/src/browser-worker.mjs
-@@ -61,4 +61,4 @@
+@@ -61,2 +61,2 @@
 -async function openDatabase({ dataDir, load }) {
 +async function openDatabase({ dataDir, load, wasmModule }) {
    const name = dataDir.startsWith('idb://') ? dataDir.slice(6) : null;
-   if (dataDir !== 'memory://' && !name) {
-     throw new TypeError('Browser dataDir must be memory:// or idb://name');
-@@ -66,7 +66,14 @@
-   const release = name ? await holdStorageLock(name) : () => {};
+@@ -67,9 +67,20 @@
    try {
++    const assets = fetchBytes(assetsUrl).then(readAssets);
++    const template = !name && !load ? fetchBytes(datadirUrl) : undefined;
++    // Initialization may fail before openEngine reaches the template.
++    void template?.catch(() => {});
      const engine = await openEngine({
 -      createEngine,
 +      createEngine: wasmModule
@@ -69,5 +70,10 @@ diff --git a/src/browser-worker.mjs b/src/browser-worker.mjs
 +          })
 +        : createEngine,
        locateFile: (file, directory) => file === 'mysqld.wasm' ? wasmUrl : directory + file,
-       assets: fetchBytes(assetsUrl).then(readAssets),
+-      assets: fetchBytes(assetsUrl).then(readAssets),
++      assets,
        storage: name ? indexedDB(name) : undefined,
+       load,
+-      template: () => fetchBytes(datadirUrl),
++      template: () => template ?? fetchBytes(datadirUrl),
+     });

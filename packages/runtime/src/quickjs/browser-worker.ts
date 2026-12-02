@@ -20,6 +20,7 @@ async function executeRequest(inputMessage: unknown) {
   const request = WorkerRequestSchema.parse(inputMessage);
   const result = await executeWorkerRun({
     request,
+    startMysqlEarly: true,
     send: (reply, transfer = []) => postMessage(reply, { transfer }),
     createDatabase(dialect, template) {
       const workerUrl = new URL("./database-worker.js", import.meta.url);
